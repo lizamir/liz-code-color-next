@@ -22,7 +22,29 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/dev/" },
-  openGraph: { title: `${TITLE} | ${SITE.person}`, description: DESCRIPTION, url: "/dev/" },
+  // A page-level openGraph replaces the layout's whole openGraph object, so the image is repeated here.
+  openGraph: {
+    type: "website",
+    locale: "he_IL",
+    siteName: SITE.name,
+    title: `${TITLE} | ${SITE.person}`,
+    description: DESCRIPTION,
+    url: "/dev/",
+    images: [
+      {
+        url: "/og-card.png",
+        width: 1200,
+        height: 630,
+        alt: "כרטיס הביקור של ליז חג׳ג׳: מפתחת Full-Stack, יישום AI ואוטומציות",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${TITLE} | ${SITE.person}`,
+    description: DESCRIPTION,
+    images: ["/og-card.png"],
+  },
 };
 
 const BOTTOM = [
