@@ -78,7 +78,8 @@ export default function Hero() {
       </div>
 
       <a
-        className="absolute start-[4vw] [inset-block-end:22px] grid justify-items-center gap-2 tracking-[0.22em] text-muted [font:700_0.72rem_var(--font-display)] [writing-mode:vertical-rl] tablet:hidden"
+        // physical sides on purpose: vertical writing turns logical insets sideways
+        className="absolute bottom-[4vw] left-1/2 grid [translate:-50%_0] justify-items-center gap-2 tracking-[0.22em] text-muted [font:700_0.72rem_var(--font-display)] [writing-mode:vertical-rl] tablet:hidden"
         href="#work"
         aria-label="לגלול לעבודות"
       >
