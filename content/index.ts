@@ -14,3 +14,4 @@ export * from "./career";
 export * from "./automation";
 export * from "./brief";
 export * from "./projects";
+export * from "./content-engine";

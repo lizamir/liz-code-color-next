@@ -24,6 +24,8 @@ export type Project = {
   gallery?: { src: string; alt: string; w: number; h: number }[];
   /** A recorded demo shown at the top of the project page instead of the device mockup. */
   demo?: { src: string; still: string; alt: string; w: number; h: number; href: string; caption: string };
+  /** A project-specific section on its page (components/features/<showcase>). */
+  showcase?: "content-engine";
   /** When set, the project opens the CV as a highlighted lead project. */
   cv?: { headline: string; bullets: string[] };
 };

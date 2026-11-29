@@ -29,6 +29,11 @@ describe("Lammy's answers", () => {
     expect(link?.kind === "link" && decodeURIComponent(link.href)).toContain("מה מזג האוויר מחר?");
   });
 
+  it("knows where she comes from and links to the content engine", () => {
+    const r = answer("מאיפה את?");
+    expect(r.actions?.some((a) => a.kind === "link" && a.href === "/work/content-engine/")).toBe(true);
+  });
+
   it("asks back on an empty question", () => {
     expect(answer("   ").mood).toBe("thinking");
   });

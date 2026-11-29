@@ -3,6 +3,13 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com), and versions follow [SemVer](https://semver.org).
 
+## [1.4.0] - 2026-11-29
+
+### Added
+
+- A new project, **Content Engine · Lammy**: the brand kit and daily content engine built in n8n. Its page shows both workflows as one animated diagram (the nine stations light up in order) and four real drafts from one day's run as swipeable Instagram-style carousels, copied from the engine's summary email.
+- Lammy now knows where she comes from and links to the content engine page.
+
 ## [1.3.0] - 2026-11-29
 
 ### Added

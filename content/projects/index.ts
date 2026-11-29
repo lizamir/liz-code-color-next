@@ -4,6 +4,7 @@ import type { Category, Project } from "./types";
 import { moked } from "./moked";
 import { ganli } from "./ganli";
 import { telegramBot } from "./telegram-bot";
+import { contentEngine } from "./content-engine";
 import { communityOs } from "./community-os";
 import { glowStudio } from "./glow-studio";
 import { signatureEngine } from "./signature-engine";
@@ -18,4 +19,13 @@ export const CATEGORIES: { id: "all" | Category; label: string }[] = [
   { id: "ai", label: "AI ואוטומציה" },
 ];
 
-export const PROJECTS: Project[] = [moked, ganli, telegramBot, communityOs, glowStudio, signatureEngine, contentDesign];
+export const PROJECTS: Project[] = [
+  moked,
+  ganli,
+  telegramBot,
+  contentEngine,
+  communityOs,
+  glowStudio,
+  signatureEngine,
+  contentDesign,
+];

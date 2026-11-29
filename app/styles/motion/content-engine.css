@@ -1,0 +1,60 @@
+/* The content engine diagram (components/features/content-engine/FlowDiagram): a light travels through the
+   stations in order, each one glowing at its turn (--i of --n), like an item moving through the workflow. */
+
+@keyframes engine-turn {
+  0%,
+  100% {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: none;
+  }
+  4%,
+  9% {
+    background: color-mix(in srgb, var(--accent) 38%, transparent);
+    border-color: var(--accent-light);
+    transform: translateY(-3px);
+  }
+  16% {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: none;
+  }
+}
+
+@keyframes engine-no {
+  0%,
+  100% {
+    background: transparent;
+    color: inherit;
+  }
+  4%,
+  9% {
+    background: var(--accent-light);
+    color: var(--deep);
+  }
+  16% {
+    background: transparent;
+    color: inherit;
+  }
+}
+
+.engine-station {
+  /* one full pass takes 0.9s per station; each waits for its turn */
+  animation: engine-turn calc(var(--n) * 0.9s) var(--ease-out) infinite;
+  animation-delay: calc(var(--i) * 0.9s);
+}
+.engine-station .engine-no {
+  animation: engine-no calc(var(--n) * 0.9s) var(--ease-out) infinite;
+  animation-delay: calc(var(--i) * 0.9s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engine-station,
+  .engine-station .engine-no {
+    animation: none;
+  }
+}
+.a11y-nomotion .engine-station,
+.a11y-nomotion .engine-station .engine-no {
+  animation: none;
+}

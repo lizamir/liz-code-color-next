@@ -12,6 +12,7 @@ import CaseHero from "@/components/case-study/CaseHero";
 import CaseNext from "@/components/case-study/CaseNext";
 import CaseStory from "@/components/case-study/CaseStory";
 import CaseTech from "@/components/case-study/CaseTech";
+import ContentEngine from "@/components/features/content-engine/ContentEngine";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -67,6 +68,8 @@ export default async function CaseStudy({ params }: Props) {
           )}
 
           <CaseStory p={p} />
+
+          {p.showcase === "content-engine" && <ContentEngine />}
 
           <CaseTech stack={p.stack} code={code} />
 
