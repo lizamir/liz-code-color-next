@@ -3,6 +3,17 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com), and versions follow [SemVer](https://semver.org).
 
+## [1.3.0] - 2026-11-29
+
+### Added
+
+- Lammy, the site's 3D guide (Three.js, built in code from her character sheet): she greets first-time visitors once, gives a 7-stop tour of the home page, and answers questions in a chat. Every answer comes from the site's own content; what she doesn't know goes to Liz on WhatsApp with the question written.
+- Scroll-linked 3D (`lib/scroll-fx`): the page slides over the hero like a curtain while the hero sinks back, a 3D gallery of real project screenshots, a project deck that tips back as cards stack, and text that fills word by word.
+
+### Accessibility
+
+- All the new motion stands still with reduced motion or the accessibility switch; Lammy then stays still but keeps answering. Desktop-only 3D; phones get a plain swipeable gallery.
+
 ## [1.2.0] - 2026-11-08
 
 ### Changed

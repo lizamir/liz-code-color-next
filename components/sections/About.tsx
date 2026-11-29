@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Arrow from "@/components/ui/Arrow";
 import GhostWord from "@/components/ui/GhostWord";
+import FillText from "@/components/motion/FillText";
 import { aboutCopy, aboutLinks, aboutText, aboutTitle } from "./aboutClasses";
 
 /** The business site's about: short and personal. The career details live on /dev/ and /resume/. */
@@ -19,9 +20,10 @@ export default function About() {
             <br />
             אני <em>ליז.</em>
           </h2>
-          <p className="big-text">
-            אני בונה אתרים ודפי נחיתה לעסקים, ומחברת אותם לוואטסאפ, ליומן ולכלים שחוסכים לכם זמן.
-          </p>
+          <FillText
+            className="big-text"
+            text="אני בונה אתרים ודפי נחיתה לעסקים, ומחברת אותם לוואטסאפ, ליומן ולכלים שחוסכים לכם זמן."
+          />
           <p className={aboutText}>
             יש לי מעל 4 שנות ניסיון בפיתוח, אבל מה שחשוב לי באמת הוא להבין את העסק שלכם לפני שמתחילים לבנות: מי הלקוחות,
             מה הם מחפשים, ומה יגרום להם לפנות.

@@ -36,5 +36,7 @@
 @import "./motion/chat-and-steps.css" layer(components);
 @import "./motion/micro-interactions.css" layer(components);
 @import "./motion/automation.css" layer(components);
+@import "./motion/lammy.css" layer(components);
+@import "./motion/scroll-fx.css" layer(components);
 
 @import "./accessibility-modes.css" layer(a11y);

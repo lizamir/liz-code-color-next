@@ -16,6 +16,9 @@ import Reveal from "@/components/motion/Reveal";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import Motion from "@/components/motion/Motion";
 import BottomNav from "@/components/layout/BottomNav";
+import Lammy from "@/components/features/lammy/Lammy";
+import WorkGallery from "@/components/features/work-gallery/WorkGallery";
+import ScrollFx from "@/components/motion/ScrollFx";
 
 /** The business site: what I build for business owners, in their words. The technical side lives on /dev/. */
 export default function Home() {
@@ -24,24 +27,30 @@ export default function Home() {
       <div className="grain" aria-hidden="true" />
       <ScrollProgress />
       <Header />
-      <main id="main">
+      <main id="main" className="curtain-host">
         <Hero />
-        <Ribbon />
-        <ForWho />
-        <Services />
-        <Work />
-        <BrandWorlds />
-        <Automation />
-        <Testimonials />
-        <Process />
-        <About />
-        <Faq />
-        <Contact />
+        {/* everything after the hero slides over it like a curtain (lib/scroll-fx/curtain) */}
+        <div className="curtain">
+          <WorkGallery />
+          <Ribbon />
+          <ForWho />
+          <Services />
+          <Work />
+          <BrandWorlds />
+          <Automation />
+          <Testimonials />
+          <Process />
+          <About />
+          <Faq />
+          <Contact />
+        </div>
       </main>
       <Footer />
       <BottomNav />
       <Reveal />
       <Motion />
+      <ScrollFx />
+      <Lammy />
     </>
   );
 }

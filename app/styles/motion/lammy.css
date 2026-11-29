@@ -1,0 +1,51 @@
+/* Lammy, the site's guide: her bubbles pop in, her typing dots bounce, and the section she talks about gets
+   a soft frame. The widget's layout is Tailwind (components/features/lammy/lammyClasses.ts). */
+
+@keyframes lammy-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lammy-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes lammy-spot {
+  from {
+    outline-color: color-mix(in srgb, var(--accent) 0%, transparent);
+    outline-offset: 18px;
+  }
+  to {
+    outline-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    outline-offset: -10px;
+  }
+}
+
+/* the section Lammy is talking about during the tour */
+.lammy-spot {
+  outline: 2px dashed var(--accent);
+  outline-offset: -10px;
+  border-radius: 28px;
+  animation: lammy-spot 0.7s var(--ease-spring) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lammy-spot {
+    animation: none;
+  }
+}

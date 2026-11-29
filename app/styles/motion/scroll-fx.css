@@ -1,0 +1,113 @@
+/* ───────────── Scroll-linked 3D (lib/scroll-fx) ─────────────
+   The scripts only write numbers (--sink, --cover, --turn, --shift…); every look is decided here.
+   All of it is desktop-only and stands still with reduced motion or the accessibility switch. */
+
+/* The curtain: everything after the hero slides up over it, with a rounded top and the same drafting grid. */
+.curtain {
+  position: relative;
+  z-index: 2;
+  margin-top: -44px;
+  border-radius: 44px 44px 0 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid) var(--grid);
+  background-position: center top;
+  box-shadow: 0 -34px 70px -46px rgba(44, 21, 32, 0.45);
+}
+
+@media (min-width: 901px) {
+  /* the hero stays put (after scrolling to its end) and sinks back while the curtain covers it */
+  .curtain-host .hero {
+    position: sticky;
+    top: var(--hero-stick, 0px);
+  }
+  .curtain-host .hero > .container {
+    transform-origin: 50% 100%;
+    transform: perspective(1400px) translateY(calc(var(--sink, 0) * -46px)) rotateX(calc(var(--sink, 0) * 9deg))
+      scale(calc(1 - var(--sink, 0) * 0.08));
+    opacity: calc(1 - var(--sink, 0) * 0.65);
+  }
+
+  /* the project deck: a card tips back, shrinks and dims as the next card slides over it */
+  .pw {
+    transform-origin: 50% 0%;
+    transform: perspective(1600px) rotateX(calc(var(--cover, 0) * 7deg)) scale(calc(1 - var(--cover, 0) * 0.06));
+    filter: brightness(calc(1 - var(--cover, 0) * 0.06));
+  }
+
+  /* the 3D gallery: the row slides, each tile turns by its distance from the middle */
+  .gallery-stage {
+    perspective: 1500px;
+    perspective-origin: 50% 40%;
+  }
+  .gallery-track {
+    transform: translateX(var(--shift, 0px)) rotateX(calc(var(--lean-y, 0) * -3deg))
+      rotateY(calc(var(--lean-x, 0) * 4deg));
+    transform-style: preserve-3d;
+    transition: transform 0.25s var(--ease-out);
+    will-change: transform;
+  }
+  .gallery-tile {
+    transform: rotateY(calc(var(--turn, 0) * -32deg)) translateZ(calc(var(--near, 1) * 70px - 40px))
+      scale(calc(0.9 + var(--near, 1) * 0.1));
+    opacity: calc(0.55 + var(--near, 1) * 0.45);
+    transition:
+      box-shadow 0.3s,
+      border-color 0.3s;
+  }
+  .gallery-tile:hover {
+    border-color: var(--accent);
+    box-shadow: 0 40px 70px -30px rgba(194, 69, 111, 0.45);
+  }
+  .gallery-tile img {
+    transition: transform 0.6s var(--ease-out);
+  }
+  .gallery-tile:hover img {
+    transform: scale(1.04);
+  }
+}
+
+/* Words that fill in as you scroll: muted (already AA) → ink, with a soft lift. */
+.fill-text [data-w] {
+  color: var(--muted);
+  transition: color 0.35s var(--ease-out);
+}
+.fill-text [data-w].on {
+  color: var(--ink);
+}
+
+/* Still: no stickiness, no 3D, every word filled. */
+@media (prefers-reduced-motion: reduce) {
+  .curtain-host .hero {
+    position: relative;
+    top: auto;
+  }
+  .curtain-host .hero > .container,
+  .pw,
+  .gallery-track,
+  .gallery-tile {
+    transform: none;
+    opacity: 1;
+    filter: none;
+  }
+  .fill-text [data-w] {
+    color: inherit;
+  }
+}
+.a11y-nomotion .curtain-host .hero {
+  position: relative;
+  top: auto;
+}
+.a11y-nomotion .curtain-host .hero > .container,
+.a11y-nomotion .pw,
+.a11y-nomotion .gallery-track,
+.a11y-nomotion .gallery-tile {
+  transform: none;
+  opacity: 1;
+  filter: none;
+}
+.a11y-nomotion .fill-text [data-w] {
+  color: inherit;
+}
