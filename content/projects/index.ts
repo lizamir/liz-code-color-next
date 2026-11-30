@@ -2,6 +2,7 @@
 
 import type { Category, Project } from "./types";
 import { moked } from "./moked";
+import { maagalStudio } from "./maagal-studio";
 import { ganli } from "./ganli";
 import { telegramBot } from "./telegram-bot";
 import { contentEngine } from "./content-engine";
@@ -21,6 +22,7 @@ export const CATEGORIES: { id: "all" | Category; label: string }[] = [
 
 export const PROJECTS: Project[] = [
   moked,
+  maagalStudio,
   ganli,
   telegramBot,
   contentEngine,

@@ -3,7 +3,7 @@ import type { Project } from "./types";
 export const ganli: Project = {
   slug: "ganli",
   mock: "ganli",
-  no: "02",
+  no: "03",
   title: "גנלי",
   kicker: "מיתוג, אתר ומערכת ניהול לגן",
   summary:
