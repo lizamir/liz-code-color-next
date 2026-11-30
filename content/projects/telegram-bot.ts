@@ -3,7 +3,7 @@ import type { Project } from "./types";
 export const telegramBot: Project = {
   slug: "telegram-bot",
   mock: "bot",
-  no: "04",
+  no: "08",
   title: "AI AGENT · TELEGRAM",
   kicker: "סוכן שירות לקוחות ב‑n8n",
   summary:
@@ -12,6 +12,7 @@ export const telegramBot: Project = {
   year: "2026",
   role: ["אפיון", "בניית סוכן AI", "אוטומציה", "כתיבת הנחיות"],
   stack: ["n8n", "Telegram", "Claude (OpenRouter)", "Google Calendar", "Google Sheets", "Gmail"],
+  archived: true,
   cover: "/mock/bot-d.webp",
   coverAlt: "עמוד הבוט: כותרת ״סוכן שירות לקוחות שעובד 24/7 בטלגרם״ עם קוד QR",
   tone: "teal",

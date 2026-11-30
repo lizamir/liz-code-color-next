@@ -17,6 +17,8 @@ export type Project = {
   coverAlt: string;
   tone: "violet" | "pink" | "lime" | "teal" | "sun";
   featured?: boolean;
+  /** Kept for the CV and its own page, but left out of the public work list. */
+  archived?: boolean;
   links: { href: string; label: string; external?: boolean }[];
   challenge: string;
   approach: string[];

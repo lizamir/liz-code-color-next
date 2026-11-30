@@ -3,7 +3,7 @@ import type { Project } from "./types";
 export const moked: Project = {
   slug: "moked",
   mock: "moked",
-  no: "01",
+  no: "04",
   title: "MOKED · AI AGENT",
   kicker: "סוכן AI לעסק, כתוב בקוד",
   summary:

@@ -23,7 +23,7 @@ const dot =
   "carousel:relative carousel:h-6 carousel:w-6 carousel:cursor-pointer carousel:[border:0] carousel:[background:none] carousel:p-0 carousel:before:absolute carousel:before:[inset:8px] carousel:before:rounded-[99px] carousel:before:bg-line carousel:before:[transition:all_0.25s] carousel:before:content-[''] carousel:aria-[current=true]:before:[inset:8px_2px] carousel:aria-[current=true]:before:bg-accent-ink";
 
 /**
- * Five brands, five phones. On wide screens they sit in one row; on phones and tablets it becomes a centered
+ * Three brands, three phones. On wide screens they sit in one row; on phones and tablets it becomes a centered
  * swipe carousel (in the spirit of React Bits' Carousel): the phone in the middle is full size, its neighbors
  * peek in smaller, with dots and arrows. Native scroll-snap, so touch, trackpad and keyboard all work.
  */
@@ -39,13 +39,13 @@ export default function BrandWorlds() {
       <div className="container">
         <div className="section-head reveal mb-10">
           <div>
-            <p className="eyebrow text-accent-ink">FIVE BRANDS. FIVE WORLDS.</p>
+            <p className="eyebrow text-accent-ink">THREE BRANDS. THREE WORLDS.</p>
             <h2 id="worlds-title" className="title">
               כל מותג. <em className="text-accent-ink">עולם משלו.</em>
             </h2>
           </div>
           <p className="lead text-muted">
-            חמישה אתרי מותג, כל אחד עם שפה, צבע ואינטראקציה משלו. לחצו על טלפון כדי לפתוח את האתר החי.
+            שלושה אתרי מותג, כל אחד עם שפה, צבע ואינטראקציה משלו. לחצו על טלפון כדי לפתוח את האתר החי.
           </p>
         </div>
       </div>
@@ -55,7 +55,7 @@ export default function BrandWorlds() {
         tabIndex={0}
         role="region"
         aria-roledescription="קרוסלה"
-        aria-label="חמישה אתרי מותג, אפשר להחליק הצידה"
+        aria-label="שלושה אתרי מותג, אפשר להחליק הצידה"
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") {
             e.preventDefault();

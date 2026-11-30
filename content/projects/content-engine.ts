@@ -4,7 +4,7 @@ import type { Project } from "./types";
 export const contentEngine: Project = {
   slug: "content-engine",
   mock: "content-engine",
-  no: "05",
+  no: "06",
   title: "CONTENT ENGINE · LAMMY",
   kicker: "מנוע תוכן שיווקי וערכת מותג ב‑n8n",
   summary:

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PROJECTS, type Project } from "@/content";
+import { SHOWCASE, type Project } from "@/content";
 import Arrow from "@/components/ui/Arrow";
 import { cn } from "@/lib/ui/cn";
 import { caseActions } from "./caseClasses";
@@ -20,7 +20,7 @@ export default function CaseHero({ p, links }: { p: Project; links: Project["lin
           <Arrow dir="right" size={16} /> כל העבודות
         </Link>
         <p className="eyebrow text-current">
-          CASE STUDY · {p.no} / {String(PROJECTS.length).padStart(2, "0")}
+          CASE STUDY · {p.no} / {String(SHOWCASE.length).padStart(2, "0")}
         </p>
         <h1 className="display text-right" dir="ltr">
           {p.title}

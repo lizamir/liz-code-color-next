@@ -5,7 +5,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/motion/Reveal";
 import ScrollProgress from "@/components/layout/ScrollProgress";
-import { PROJECTS } from "@/content";
+import { PROJECTS, SHOWCASE } from "@/content";
 import CaseCta from "@/components/case-study/CaseCta";
 import CaseDemo from "@/components/case-study/CaseDemo";
 import CaseHero from "@/components/case-study/CaseHero";
@@ -46,7 +46,9 @@ export default async function CaseStudy({ params }: Props) {
   const i = PROJECTS.findIndex((x) => x.slug === slug);
   if (i < 0) notFound();
   const p = PROJECTS[i];
-  const next = PROJECTS[(i + 1) % PROJECTS.length];
+  // "next project" walks the curated list (archived pages still link back into it)
+  const list = SHOWCASE.includes(p) ? SHOWCASE : PROJECTS;
+  const next = list[(list.indexOf(p) + 1) % list.length];
   // the story links up top; the code link sits with the technical details at the end
   const code = p.links.find((l) => l.href.includes("github.com"));
   const links = p.links.filter((l) => l !== code);

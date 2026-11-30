@@ -3,7 +3,7 @@ import type { Project } from "./types";
 export const communityOs: Project = {
   slug: "community-os",
   mock: "community",
-  no: "06",
+  no: "09",
   title: "COMMUNITY OS",
   kicker: "לוח בקרה לפעילות קהילתית",
   summary: "תקציב, השתתפות ושעות התנדבות בתמונה אחת: פילוחים אינטראקטיביים, גרפים ותובנות שמחושבים יחד.",
@@ -11,6 +11,7 @@ export const communityOs: Project = {
   year: "2026",
   role: ["אפיון", "עיצוב ממשק", "פיתוח"],
   stack: ["JavaScript", "SVG", "Data visualization", "CSS"],
+  archived: true,
   cover: "/work/community-os.webp",
   coverAlt: "Community OS: לוח בקרה עם מדדי גיוס, שעות התנדבות וגרף תזרים",
   tone: "violet",

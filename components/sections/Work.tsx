@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Arrow from "@/components/ui/Arrow";
 import Devices from "@/components/ui/Devices";
-import { PROJECTS, type Project } from "@/content";
+import { SHOWCASE, type Project } from "@/content";
 import GhostWord from "@/components/ui/GhostWord";
 import Tags from "@/components/ui/Tags";
 import { cn } from "@/lib/ui/cn";
@@ -100,7 +100,7 @@ export default function Work({ tech = false }: { tech?: boolean }) {
           </p>
         </div>
         <div className="grid gap-0">
-          {PROJECTS.map((p, i) => (
+          {SHOWCASE.map((p, i) => (
             <Showcase key={p.slug} p={p} i={i} tech={tech} />
           ))}
         </div>

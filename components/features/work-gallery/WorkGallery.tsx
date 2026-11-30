@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PROJECTS } from "@/content";
+import { SHOWCASE as PROJECTS } from "@/content";
 
 // The 3D motion is lib/scroll-fx/coverFlow + app/styles/motion/scroll-fx.css (`.gallery-*`).
 const tile =

@@ -1,6 +1,7 @@
 // All projects, in the order they appear on the site. Each one lives in its own file.
 
 import type { Category, Project } from "./types";
+import { adida } from "./adida";
 import { moked } from "./moked";
 import { maagalStudio } from "./maagal-studio";
 import { ganli } from "./ganli";
@@ -21,13 +22,17 @@ export const CATEGORIES: { id: "all" | Category; label: string }[] = [
 ];
 
 export const PROJECTS: Project[] = [
-  moked,
+  adida,
   maagalStudio,
   ganli,
-  telegramBot,
-  contentEngine,
-  communityOs,
+  moked,
   glowStudio,
-  signatureEngine,
+  contentEngine,
   contentDesign,
+  telegramBot,
+  communityOs,
+  signatureEngine,
 ];
+
+/** The curated public list: only the strongest, most distinctive work. */
+export const SHOWCASE: Project[] = PROJECTS.filter((p) => !p.archived);

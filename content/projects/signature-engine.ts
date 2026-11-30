@@ -3,7 +3,7 @@ import type { Project } from "./types";
 export const signatureEngine: Project = {
   slug: "signature-engine",
   mock: "signature",
-  no: "08",
+  no: "10",
   title: "SIGNATURE ENGINE",
   kicker: "מערכת לחתימות מייל",
   summary: "מערכת חכמה ליצירה וניהול של חתימות מייל אחידות, עם תצוגה חיה וחוויית עריכה פשוטה.",
@@ -11,6 +11,7 @@ export const signatureEngine: Project = {
   year: "2025",
   role: ["פיתוח Full‑Stack", "עיצוב ממשק"],
   stack: ["React", "TypeScript", "Node.js", "Express"],
+  archived: true,
   cover: "/work/signature-engine.webp",
   coverAlt: "Signature Engine: עורך חתימות עם טופס ותצוגה חיה",
   tone: "lime",

@@ -1,4 +1,4 @@
-import { FAQ, PROCESS, PROJECTS, SERVICES, SITE } from "@/content";
+import { FAQ, PROCESS, SERVICES, SHOWCASE, SITE } from "@/content";
 import { whatsappLink } from "@/lib/links";
 import type { Mood } from "../three/lammyMotion";
 
@@ -110,7 +110,7 @@ const INTENTS: Intent[] = [
   {
     words: ["עבודות", "פרויקט", "דוגמ", "תיק", "לקוחות"],
     reply: () => ({
-      text: `הנה כמה מהפרויקטים: ${PROJECTS.slice(0, 5)
+      text: `הנה כמה מהפרויקטים: ${SHOWCASE.slice(0, 5)
         .map((p) => p.title)
         .join(", ")}. לכל אחד יש עמוד עם הסיפור המלא.`,
       mood: "happy",
