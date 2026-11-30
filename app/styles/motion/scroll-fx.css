@@ -17,6 +17,11 @@
   box-shadow: 0 -34px 70px -46px rgba(44, 21, 32, 0.45);
 }
 
+/* the hero is a positioned box everywhere; on desktop it becomes sticky (below) */
+.curtain-host .hero {
+  position: relative;
+}
+
 @media (min-width: 901px) {
   /* the hero stays put (after scrolling to its end) and sinks back while the curtain covers it */
   .curtain-host .hero {

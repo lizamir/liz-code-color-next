@@ -7,8 +7,10 @@ import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import IdeaTitle from "@/components/features/hero-title/IdeaTitle";
 
 // `hero` stays as the hook for the title, card and magnetic-button styles (and lib/effects/magnetButtons).
+// Its position (relative, or sticky for the curtain on desktop) lives in styles/motion/scroll-fx.css: a `relative`
+// utility here would beat the sticky rule and turn the negative sticky top into a plain upward shift.
 const heroSection =
-  "hero relative isolate grid min-h-[100svh] items-center overflow-hidden [background:transparent] [padding:150px_0_110px] text-ink mobile:min-h-0 mobile:[padding:92px_0_90px]";
+  "hero isolate grid min-h-[100svh] items-center overflow-hidden [background:transparent] [padding:150px_0_110px] text-ink mobile:min-h-0 mobile:[padding:92px_0_90px]";
 const magnet =
   "[transition:transform_0.25s_var(--ease-out),background_0.2s,color_0.2s,border-color_0.2s] mobile:flex-[1_1_100%]";
 // The lead paragraph looks like a selected text box in a design tool: a frame with four square handles.
