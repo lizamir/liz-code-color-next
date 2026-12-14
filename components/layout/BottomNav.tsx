@@ -15,7 +15,7 @@ const BIZ: NavItem[] = [
 export default function BottomNav({ items = BIZ }: { items?: NavItem[] }) {
   return (
     <nav
-      className="hidden mobile:fixed mobile:bottom-[calc(12px_+_env(safe-area-inset-bottom,0px))] mobile:left-1/2 mobile:z-180 mobile:flex mobile:[translate:-50%_0] mobile:items-center mobile:gap-[2px] mobile:rounded-[999px] mobile:border mobile:border-[rgba(255,255,255,0.12)] mobile:bg-[rgba(36,22,29,0.94)] mobile:p-[6px] mobile:shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)]"
+      className="hidden mobile:fixed mobile:bottom-[calc(12px_+_env(safe-area-inset-bottom,0px))] mobile:left-1/2 mobile:z-180 mobile:flex mobile:[translate:-50%_0] mobile:items-center mobile:gap-[2px] mobile:rounded-[999px] mobile:border mobile:border-[rgba(255,255,255,0.12)] mobile:bg-[rgba(21,26,46,0.94)] mobile:p-[6px] mobile:shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)]"
       aria-label="ניווט מהיר"
     >
       {items.map((n) => (

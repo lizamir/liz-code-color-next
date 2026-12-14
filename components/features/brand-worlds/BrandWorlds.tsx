@@ -39,7 +39,7 @@ export default function BrandWorlds() {
       <div className="container">
         <div className="section-head reveal mb-10">
           <div>
-            <p className="eyebrow text-accent-ink">THREE BRANDS. THREE WORLDS.</p>
+            <p className="eyebrow text-accent-ink">שלושה מותגים, שלושה עולמות</p>
             <h2 id="worlds-title" className="title">
               כל מותג. <em className="text-accent-ink">עולם משלו.</em>
             </h2>

@@ -19,7 +19,7 @@ export default function DevHero() {
             <span className="text-accent-light">liz@code-and-color</span> ~ $ whoami
             <i
               aria-hidden="true"
-              className="ms-1 inline-block h-[1.1em] w-[0.6em] animate-[blink_1.1s_steps(2,start)_infinite] bg-idea align-[-0.2em]"
+              className="ms-1 inline-block h-[1.1em] w-[0.6em] animate-[blink_1.1s_steps(2,start)_infinite] bg-accent-light align-[-0.2em]"
             />
           </p>
           <h1 id="dev-title" className="display [font-size:clamp(2.5rem,5.4vw,4.8rem)] leading-[1.02]">
@@ -53,7 +53,7 @@ export default function DevHero() {
               key={p.label}
               className="grid gap-1 rounded-[20px] border border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.05)] px-5 py-4"
             >
-              <b dir="ltr" className="text-right text-idea [font:900_1.9rem/1_var(--font-display)]">
+              <b dir="ltr" className="text-right text-accent-light [font:900_1.9rem/1_var(--font-display)]">
                 {p.value}
                 {p.unit && <small className="text-[0.9rem] text-on-deep-2"> {p.unit}</small>}
               </b>

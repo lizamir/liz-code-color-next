@@ -3,7 +3,7 @@ import { intlPhone } from "@/lib/format";
 
 // Runs before first paint: marks JS as on (so reveal animations may start hidden) and restores the
 // visitor's day/night mode and accessibility choices, so nothing flashes.
-export const BOOT = `(function(){var d=document.documentElement;try{d.classList.add('js');if(localStorage.getItem('liz-mode')==='night')d.dataset.mode='night';var s=JSON.parse(localStorage.getItem('liz-a11y')||'{}');if(s.size)d.dataset.size=s.size;if(s.contrast)d.classList.add('a11y-contrast');if(s.motion)d.classList.add('a11y-nomotion');if(s.links)d.classList.add('a11y-links');if(s.spacing)d.classList.add('a11y-spacing')}catch(e){d.classList.add('js')}})();`;
+export const BOOT = `(function(){var d=document.documentElement;try{d.classList.add('js');if(localStorage.getItem('liz-mode')==='day')delete d.dataset.mode;var s=JSON.parse(localStorage.getItem('liz-a11y')||'{}');if(s.size)d.dataset.size=s.size;if(s.contrast)d.classList.add('a11y-contrast');if(s.motion)d.classList.add('a11y-nomotion');if(s.links)d.classList.add('a11y-links');if(s.spacing)d.classList.add('a11y-spacing')}catch(e){d.classList.add('js')}})();`;
 
 /** Who this site is about, for search engines (schema.org). */
 export const JSON_LD = {

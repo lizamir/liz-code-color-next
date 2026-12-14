@@ -3,6 +3,32 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com), and versions follow [SemVer](https://semver.org).
 
+## [2.0.0] - 2026-12-14
+
+### Changed
+
+- New look: **ink & cobalt**. Warm paper, deep navy ink and one cobalt accent replace the rose palette, in day and night mode. Every text pair passes WCAG AA.
+- New type: IBM Plex Sans Hebrew for the whole site. Headlines are light with the key words bold; the handwritten face is kept only for the word typed in the hero. IBM Plex Mono for code bits.
+- Section labels are short Hebrew instead of English capitals; buttons are flat pills; service cards lost their numbering.
+- The rules behind the change, from a study of Eden Jarmon's design method and demo sites, are in `docs/design-system.md`.
+
+- Night is the default look; the day/night switch still remembers the visitor's choice.
+- After the hero, a 3D stack of the real projects: scrolling flips through it, with a caption, a counter and keyboard support. It replaces the turning gallery.
+- Services became a horizontal accordion: the open panel grows, the others show their title down the spine. Real buttons with `aria-expanded`; phones get plain cards.
+- Project pages, rebuilt as a studio presents its work: the project's own screens on a tilted table fill the opening screen and the camera moves in as you scroll; a rounded sheet slides over it with the story in short; then the screens are staged in 3D (a phone leaning on a sunlit wall, phones on a table, a laptop that opens as it scrolls in, a browser that turns to face you), all in CSS around the real screenshots.
+- Projects hosted on the site run live inside their page, in a browser frame with a computer / phone switch.
+- Previous and next project across the full width, and a dark panel with the project's name that carries you into the next page.
+- Section titles rise word by word, each word out of its own slot. Dark sections and the footer open with a rounded edge. Primary buttons carry the arrow in a circle and send one echo ring on hover. The footer ends with a `code & color` wordmark set exactly as wide as the page.
+
+### Fixed
+
+- Text that disappeared on hover or at night (service cards, ghost buttons, the contact form, the footer, the flow lab tabs, the sample chat, testimonial captions). An automated audit now checks every text against its real background on 8 pages, in day and night, at rest and while hovered: 0 failures.
+
+### Removed
+
+- The outlined ghost words behind section titles.
+- The turning project gallery (replaced by the stack).
+
 ## [1.4.0] - 2026-11-29
 
 ### Added

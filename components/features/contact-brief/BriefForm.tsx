@@ -11,10 +11,10 @@ import { cn } from "@/lib/ui/cn";
 
 const field = "grid gap-[6px] [font:800_0.92rem_var(--font-display)]";
 const input =
-  "min-h-[52px] rounded-[16px] border-2 border-line bg-paper px-4 py-[14px] [font:400_1.05rem_var(--font-body)] text-ink [transition:border-color_0.2s,background_0.2s] focus:border-accent-ink focus:bg-white focus:outline-none";
+  "min-h-[52px] rounded-[16px] border-2 border-line bg-paper px-4 py-[14px] [font:400_1.05rem_var(--font-body)] text-ink [transition:border-color_0.2s,background_0.2s] focus:border-accent-ink focus:bg-card focus:outline-none";
 // The buttons sit in the contact section, where they follow the pointer (lib/effects/magnetButtons).
 const magnet = "[transition:transform_0.25s_var(--ease-out),background_0.2s,color_0.2s,border-color_0.2s]";
-const ghost = cn("btn btn-ghost btn-sm text-ink hover:bg-ink [&:hover>span]:text-white", magnet);
+const ghost = cn("btn btn-ghost btn-sm text-ink hover:bg-ink [&:hover>span]:text-on-ink", magnet);
 
 /** A project brief that builds a ready message (WhatsApp, email or copy). Nothing is sent to a server. */
 export default function BriefForm() {
@@ -35,7 +35,7 @@ export default function BriefForm() {
 
   return (
     <form
-      className="brief reveal grid gap-[18px] rounded-[36px] bg-white p-9 text-ink shadow-[0_40px_80px_-36px_rgba(0,0,0,0.6)] mobile:rounded-[28px] mobile:[padding:24px_18px]"
+      className="brief reveal grid gap-[18px] rounded-[36px] border border-line bg-card p-9 text-ink shadow-[0_40px_80px_-36px_rgba(0,0,0,0.6)] mobile:rounded-[28px] mobile:[padding:24px_18px]"
       aria-labelledby="brief-title"
       style={{ ["--d" as string]: 2 }}
       onSubmit={(e) => e.preventDefault()}
@@ -64,7 +64,7 @@ export default function BriefForm() {
         />
       </label>
 
-      <div className="grid gap-2 rounded-[20px] bg-ink px-[18px] py-4 text-on-ink" aria-live="polite">
+      <div className="grid gap-2 rounded-[20px] bg-deep px-[18px] py-4 text-on-deep" aria-live="polite">
         <span className="tracking-[0.16em] text-accent-light [font:800_0.72rem_var(--font-display)]">
           ההודעה שתישלח
         </span>

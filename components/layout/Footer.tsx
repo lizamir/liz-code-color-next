@@ -3,6 +3,7 @@ import { NAV, SITE, type NavItem } from "@/content";
 import ThemePicker from "@/components/layout/ThemePicker";
 import Logo, { brandLink } from "@/components/layout/Logo";
 import { cn } from "@/lib/ui/cn";
+import FitWord from "./FitWord";
 
 /** The footer: logo, links to both halves of the site, social links and the day/night switch. */
 export default function Footer({
@@ -16,7 +17,7 @@ export default function Footer({
 }) {
   const href = (h: string) => (home ? h : `${base}${h}`);
   return (
-    <footer className="footer bg-ink pt-[70px] pb-10 text-[#efe4e8] mobile:pb-[110px] night:bg-[#0d0609] [&_a:not(.brand)]:font-bold [&_a:not(.brand):hover]:text-accent-light">
+    <footer className="footer bg-deep pt-[70px] pb-10 text-on-deep mobile:pb-[110px] [&_a:not(.brand)]:font-semibold [&_a:not(.brand):hover]:text-accent-light">
       <div className="container">
         <div className="grid grid-cols-[auto_1fr_auto_auto] items-center gap-10 border-b border-b-[rgba(255,255,255,0.16)] pb-9 tablet:grid-cols-[1fr_1fr] mobile:grid-cols-[1fr] mobile:gap-6">
           <Link className={cn(brandLink, "text-white")} href="/" aria-label="Liz Code and Color, לדף הבית">
@@ -54,9 +55,14 @@ export default function Footer({
           </div>
           <ThemePicker inline className="p-0" />
         </div>
-        <div className="flex flex-wrap justify-between gap-5 pt-[26px] text-[0.9rem] text-[#cdb8c1]">
+        <div className="flex flex-wrap justify-between gap-5 pt-[26px] text-[0.9rem] text-on-deep-2">
           <span>© {new Date().getFullYear()} Liz Code &amp; Color · ISRAEL</span>
           <span>עוצב ונבנה על ידי ליז, בקוד.</span>
+        </div>
+        <div className="mt-12 overflow-hidden">
+          <FitWord className="footer-word">
+            code &amp; <b>color</b>
+          </FitWord>
         </div>
       </div>
     </footer>

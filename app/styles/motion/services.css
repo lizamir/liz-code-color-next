@@ -1,0 +1,167 @@
+/* ───────────── Services: a horizontal accordion (components/sections/ServicesAccordion) ─────────────
+   The open panel grows, the others stay narrow with the title written down the spine. Colours come from the
+   tokens only, so every state reads in day and night: closed panels are cards with ink text, the open panel is
+   cobalt with on-accent text (7.5:1 by day, 6.3:1 by night). */
+
+.sa {
+  display: flex;
+  gap: 12px;
+  height: clamp(440px, 58vh, 540px);
+}
+.sa-item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 92px;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  transition:
+    flex-grow 0.7s var(--ease-out),
+    background-color 0.35s,
+    color 0.35s;
+}
+.sa-item.is-open {
+  flex-grow: 4.2;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* the spine: a full-height button, so the whole closed panel is the target */
+.sa-spine {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 26px 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.sa-spine:focus-visible {
+  outline: 3px solid var(--accent-light);
+  outline-offset: -6px;
+}
+.is-open .sa-spine {
+  pointer-events: none; /* the open panel's own content takes the clicks */
+}
+.sa-tag {
+  font: 500 0.9375rem/1.2 var(--font-display);
+  color: var(--accent-ink);
+}
+.is-open .sa-tag {
+  color: inherit;
+  opacity: 0;
+}
+/* Hebrew in vertical-rl runs bottom to top; turned 180deg it reads top to bottom */
+.sa-vert {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 300 clamp(1.4rem, 2vw, 1.8rem)/1 var(--font-display);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: opacity 0.3s;
+}
+.is-open .sa-vert {
+  opacity: 0;
+}
+
+.sa-body {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: end;
+  gap: 14px;
+  width: min(560px, 100%);
+  padding: 34px 38px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0s 0.3s;
+}
+.is-open .sa-body {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.45s 0.25s,
+    visibility 0s;
+}
+.sa-title {
+  font: 200 clamp(2rem, 3.2vw, 3rem)/1.05 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.sa-text {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  max-width: 38ch;
+}
+.sa-gets {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+.sa-gets li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sa-gets li::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+/* Phones: no accordion, every panel open as a card, title written normally */
+@media (max-width: 900px) {
+  .sa {
+    flex-direction: column;
+    height: auto;
+  }
+  .sa-item,
+  .sa-item.is-open {
+    flex: none;
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  .sa-spine {
+    display: none;
+  }
+  .sa-body {
+    opacity: 1;
+    visibility: visible;
+    padding: 26px 22px;
+  }
+  .sa-gets li::before {
+    background: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sa-item,
+  .sa-body,
+  .sa-vert {
+    transition: none;
+  }
+}
+.a11y-nomotion .sa-item,
+.a11y-nomotion .sa-body,
+.a11y-nomotion .sa-vert {
+  transition: none;
+}

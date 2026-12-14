@@ -1,24 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Assistant, Gveret_Levin, Rubik } from "next/font/google";
+import { Gveret_Levin, IBM_Plex_Mono, IBM_Plex_Sans_Hebrew } from "next/font/google";
 import "./styles/index.css";
 import { SITE } from "@/content";
 import { BOOT, JSON_LD } from "@/lib/siteHead";
 import AccessibilityToolbar from "@/components/layout/AccessibilityToolbar";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Cursor from "@/components/motion/Cursor";
+import PageWipe from "@/components/motion/PageWipe";
 
-// Rubik carries the brand (headlines, labels), Assistant is the reading face, Gveret Levin is the
-// handwritten margin note. next/font self-hosts them, so there is no render-blocking Google CSS.
-const rubik = Rubik({
-  variable: "--font-rubik",
+// One family carries the whole site: IBM Plex Sans Hebrew, light (200) for big headlines and bold (700) for the
+// words that matter, regular for reading. IBM Plex Mono is the "code" voice of small labels. Gveret Levin is
+// kept for one signature only: the word typed in the hero. next/font self-hosts them (no render-blocking CSS).
+const plex = IBM_Plex_Sans_Hebrew({
+  variable: "--font-plex",
   subsets: ["hebrew", "latin"],
-  weight: ["400", "500", "700", "800", "900"],
+  weight: ["200", "300", "400", "500", "600", "700"],
   display: "swap",
 });
-const assistant = Assistant({
-  variable: "--font-assistant",
-  subsets: ["hebrew", "latin"],
-  weight: ["400", "600", "700", "800"],
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 const hand = Gveret_Levin({ variable: "--font-hand", subsets: ["hebrew", "latin"], weight: "400", display: "swap" });
@@ -66,8 +68,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf7f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#2c1520" },
+    { media: "(prefers-color-scheme: light)", color: "#fbf9f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#121731" },
   ],
 };
 
@@ -77,7 +79,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="he"
       dir="rtl"
-      className={`${rubik.variable} ${assistant.variable} ${hand.variable}`}
+      data-mode="night"
+      className={`${plex.variable} ${plexMono.variable} ${hand.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -93,6 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll />
         <Cursor />
         {children}
+        <PageWipe />
         <AccessibilityToolbar />
       </body>
     </html>

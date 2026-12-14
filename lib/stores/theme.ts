@@ -2,8 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
-/** Day or night: the same brand palette in two lights. Saved in localStorage and mirrored to
- *  <html data-mode>. The first paint is handled by the inline boot script in layout.tsx. */
+/** Day or night: the same brand palette in two lights. Night is the default (Dec 2026): the page is served with
+ *  <html data-mode="night">, and the inline boot script in layout.tsx removes it when the visitor chose day. */
 export type Mode = "day" | "night";
 
 const KEY = "liz-mode";
@@ -38,5 +38,5 @@ const subscribe = (l: () => void) => {
 
 /** The current mode, as a React hook. */
 export function useMode(): Mode {
-  return useSyncExternalStore(subscribe, read, () => "day");
+  return useSyncExternalStore(subscribe, read, () => "night");
 }

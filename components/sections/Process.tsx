@@ -1,5 +1,4 @@
 import { PROCESS, SITE } from "@/content";
-import GhostWord from "@/components/ui/GhostWord";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
 /** How working together goes: a sample first chat, then four steps joined by a dashed path that draws in. */
@@ -8,9 +7,8 @@ export default function Process() {
     <section className="section" id="process" aria-labelledby="process-title">
       <div className="container">
         <div className="section-head reveal">
-          <GhostWord word="process" />
           <div>
-            <p className="eyebrow">HOW IT WORKS</p>
+            <p className="eyebrow">איך זה עובד</p>
             <h2 id="process-title" className="title">
               איך עובדים <em>איתי</em>
             </h2>
@@ -20,7 +18,7 @@ export default function Process() {
 
         <div className="grid grid-cols-[1fr_1.6fr] [align-items:start] gap-10 mobile:grid-cols-[1fr]">
           <div
-            className="reveal rounded-[28px] border border-line bg-[#e7ded3] [padding:18px_16px_20px] shadow-[0_30px_50px_-34px_rgba(16,16,16,0.6)]"
+            className="reveal rounded-[28px] border border-line bg-[#e7ded3] [padding:18px_16px_20px] text-[#151a2e] shadow-[0_30px_50px_-34px_rgba(16,16,16,0.6)]"
             role="img"
             aria-label="דוגמה לשיחת היכרות: בעלת סטודיו מספרת על העסק, ליז שואלת על הלקוחות ומציעה את הצעד הבא"
           >
@@ -32,7 +30,7 @@ export default function Process() {
                 L
               </i>
               <span>
-                ליז · Code &amp; Color <small className="block font-semibold text-muted">דוגמה לשיחת היכרות</small>
+                ליז · Code &amp; Color <small className="block font-semibold text-[#555b72]">דוגמה לשיחת היכרות</small>
               </span>
             </div>
             <div aria-hidden="true">

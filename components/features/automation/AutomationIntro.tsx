@@ -15,7 +15,7 @@ export default function AutomationIntro({ dev }: { dev: boolean }) {
   return (
     <div className="mb-[clamp(48px,7vw,96px)] grid grid-cols-[1.15fr_0.85fr] items-center gap-[clamp(24px,4vw,64px)] mobile:grid-cols-[1fr]">
       <div className="reveal grid justify-items-start gap-[22px]">
-        <p className="eyebrow">{dev ? "AI AGENTS · n8n · INTEGRATIONS" : "AI & AUTOMATION"}</p>
+        <p className="eyebrow">{dev ? "סוכני AI, n8n וחיבורים" : "AI ואוטומציה"}</p>
         <h2 id="automation-title" className="title [font-size:clamp(2.4rem,5vw,4.4rem)]">
           אתרים שעובדים בשבילכם.
           <br />

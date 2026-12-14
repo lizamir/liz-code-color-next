@@ -35,7 +35,7 @@ export default function Hero() {
             </p>
           )}
           <p className="eyebrow reveal mb-[18px] flex text-accent-ink" style={{ ["--d" as string]: 1 }}>
-            WEBSITES · AUTOMATIONS · FOR BUSINESS
+            אתרים, אוטומציות ו-AI לעסקים
           </p>
           <IdeaTitle before="אני הופכת" word="רעיונות" rest="לאתרים שאי אפשר לפספס." />
           <p
@@ -48,7 +48,7 @@ export default function Hero() {
             <a className={cn("btn btn-wa", magnet)} href={SITE.whatsapp} target="_blank" rel="noreferrer">
               <WhatsAppIcon /> בואו נדבר בוואטסאפ
             </a>
-            <a className={cn("btn btn-ghost text-ink hover:bg-ink [&:hover>span]:text-white", magnet)} href="#work">
+            <a className={cn("btn btn-ghost text-ink hover:bg-ink [&:hover>span]:text-on-ink", magnet)} href="#work">
               <span>
                 לצפייה בעבודות <Arrow dir="down" />
               </span>

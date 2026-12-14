@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Devices from "@/components/ui/Devices";
 import { notFound } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -8,7 +7,11 @@ import ScrollProgress from "@/components/layout/ScrollProgress";
 import { PROJECTS, SHOWCASE } from "@/content";
 import CaseCta from "@/components/case-study/CaseCta";
 import CaseDemo from "@/components/case-study/CaseDemo";
-import CaseHero from "@/components/case-study/CaseHero";
+import CaseLive from "@/components/case-study/CaseLive";
+import CaseIntro from "@/components/case-study/CaseIntro";
+import CaseShowcase from "@/components/case-study/CaseShowcase";
+import CaseStage from "@/components/case-study/CaseStage";
+import ScrollFx from "@/components/motion/ScrollFx";
 import CaseNext from "@/components/case-study/CaseNext";
 import CaseStory from "@/components/case-study/CaseStory";
 import CaseTech from "@/components/case-study/CaseTech";
@@ -48,40 +51,45 @@ export default async function CaseStudy({ params }: Props) {
   const p = PROJECTS[i];
   // "next project" walks the curated list (archived pages still link back into it)
   const list = SHOWCASE.includes(p) ? SHOWCASE : PROJECTS;
-  const next = list[(list.indexOf(p) + 1) % list.length];
+  const at = list.indexOf(p);
+  const next = list[(at + 1) % list.length];
+  const prev = list[(at - 1 + list.length) % list.length];
   // the story links up top; the code link sits with the technical details at the end
   const code = p.links.find((l) => l.href.includes("github.com"));
   const links = p.links.filter((l) => l !== code);
+  // a project hosted on this site can run live inside its page
+  const live = links.find((l) => l.href.startsWith("/demos/"));
 
   return (
     <>
       <ScrollProgress />
       <Header home={false} />
       <main id="main">
-        <CaseHero p={p} links={links} />
-
-        <div className="container pb-10">
+        <CaseStage p={p} />
+        <div className="cs-sheet">
+          <CaseIntro p={p} links={links} />
           {p.demo ? (
-            <CaseDemo demo={p.demo} />
-          ) : (
-            <figure className="reveal relative z-2 [margin:-90px_0_40px] overflow-visible rounded-[32px] px-[4%] [box-shadow:none] [background:none] [border:0]">
-              <Devices mock={p.mock} alt={p.coverAlt} priority className="mx-auto max-w-[1000px]" />
-            </figure>
-          )}
+            <div className="container">
+              <CaseDemo demo={p.demo} />
+            </div>
+          ) : null}
+          <CaseShowcase p={p} />
+          {live && <CaseLive href={live.href} title={p.title} />}
 
-          <CaseStory p={p} />
+          <div className="container pb-10">
+            <CaseStory p={p} />
+            {p.showcase === "content-engine" && <ContentEngine />}
+            <CaseTech stack={p.stack} code={code} />
+          </div>
 
-          {p.showcase === "content-engine" && <ContentEngine />}
-
-          <CaseTech stack={p.stack} code={code} />
-
-          <CaseNext next={next} />
+          <CaseNext prev={prev} next={next} />
         </div>
 
         <CaseCta />
       </main>
       <Footer home={false} />
       <Reveal />
+      <ScrollFx />
     </>
   );
 }

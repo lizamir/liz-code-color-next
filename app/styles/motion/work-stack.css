@@ -1,0 +1,236 @@
+/* ───────────── The project stack (components/features/work-stack, lib/scroll-fx/workStack) ─────────────
+   A tall section with a sticky stage. The copy sits at the start (right), the stack stands in 3D at the end
+   (left), turned so you see it from the side. The script moves each card along the rail by scroll; the CSS only
+   sets the scene, the cards and the caption. */
+
+.ws {
+  --cw: clamp(280px, 30vw, 500px);
+  position: relative;
+  height: calc(var(--n) * 40vh + 100vh);
+}
+.ws-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.ws-copy {
+  position: absolute;
+  inset-inline: 0;
+  top: clamp(112px, 15vh, 168px);
+  z-index: 3;
+  pointer-events: none;
+}
+.ws-copy > * {
+  max-width: 30rem;
+}
+.ws-copy a {
+  pointer-events: auto;
+}
+
+.ws-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  perspective: 1500px;
+  perspective-origin: 70% 32%;
+}
+.ws-rail {
+  position: absolute;
+  inset-inline-end: 62%;
+  top: min(64%, calc(50% + 120px));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+  transform: rotateX(-12deg) rotateY(34deg);
+}
+.ws-item {
+  position: absolute;
+  inset-inline-start: calc(var(--cw) / -2);
+  top: calc(var(--cw) * -0.3125);
+  width: var(--cw);
+  aspect-ratio: 16 / 10;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+.ws-card {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 14px;
+  color: inherit;
+}
+.ws-card:focus-visible {
+  outline: 3px solid var(--accent-light);
+  outline-offset: 8px;
+}
+.ws-in {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow:
+    0 40px 70px -32px rgba(4, 6, 18, 0.7),
+    0 0 0 1px var(--line);
+  transition: transform 0.45s var(--ease-out);
+}
+/* the veil: cards further back fade into the page colour, so depth reads even without blur */
+.ws-in::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--paper);
+  opacity: var(--veil, 0);
+  pointer-events: none;
+}
+.ws-bar {
+  display: flex;
+  flex: none;
+  gap: 5px;
+  align-items: center;
+  height: 22px;
+  padding-inline: 10px;
+  background: var(--paper-2);
+  direction: ltr;
+}
+.ws-bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.ws-in img {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: cover;
+  object-position: top;
+}
+/* pull the card out of the stack, like taking a sheet from a pile */
+@media (hover: hover) {
+  .ws-card:hover .ws-in {
+    transform: translate3d(-14%, 0, 60px);
+  }
+}
+.ws-card:focus-visible .ws-in {
+  transform: translate3d(-14%, 0, 60px);
+}
+
+.ws-hud {
+  position: absolute;
+  z-index: 4;
+  inset-inline: 0;
+  bottom: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+.ws-cap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 7px 18px 7px 7px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 0.95rem;
+}
+.ws-cap b {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 0.9rem/1 var(--font-mono);
+  direction: ltr;
+}
+.ws-ticks {
+  display: flex;
+  gap: 5px;
+}
+.ws-ticks i {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  transition:
+    width 0.3s var(--ease-out),
+    background 0.3s;
+}
+.ws-ticks i.on {
+  width: 30px;
+  background: var(--accent);
+}
+.ws-all {
+  display: inline-block;
+  margin-top: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+}
+.ws-all:hover {
+  color: var(--accent-ink);
+}
+
+/* Flat: reduced motion, the accessibility switch, or a phone. A swipeable row, nothing pinned. */
+.ws.ws-flat {
+  height: auto;
+}
+.ws-flat .ws-sticky {
+  position: static;
+  height: auto;
+  overflow: visible;
+  padding-block: 90px 60px;
+}
+.ws-flat .ws-copy,
+.ws-flat .ws-scene,
+.ws-flat .ws-hud {
+  position: static;
+}
+.ws-flat .ws-scene {
+  perspective: none;
+  margin-top: 34px;
+}
+.ws-flat .ws-rail {
+  position: static;
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 6px max(18px, calc((100vw - 1240px) / 2)) 18px;
+  transform: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.ws-flat .ws-item {
+  position: relative;
+  inset: auto;
+  flex: none;
+  width: min(78vw, 420px);
+  transform: none !important;
+  opacity: 1 !important;
+  scroll-snap-align: center;
+}
+.ws-flat .ws-in::after {
+  opacity: 0;
+}
+.ws-flat .ws-cap,
+.ws-flat .ws-ticks {
+  display: none;
+}
+.ws-flat .ws-hud {
+  margin-top: 10px;
+}
+@media (max-width: 900px) {
+  .ws-copy > * {
+    max-width: none;
+  }
+}

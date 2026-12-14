@@ -20,7 +20,7 @@ export default function Contact() {
     >
       <div className="container grid grid-cols-[0.95fr_1.05fr] [align-items:start] gap-[70px] tablet:grid-cols-[1fr] tablet:gap-[50px]">
         <div className="reveal">
-          <p className="eyebrow">HAVE A PROJECT IN MIND?</p>
+          <p className="eyebrow">יש לכם פרויקט בראש?</p>
           <h2 id="contact-title" className="title [font-size:clamp(2.4rem,4.8vw,4.4rem)]">
             יש לכם רעיון?
             <br />

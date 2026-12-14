@@ -17,7 +17,7 @@ import ScrollProgress from "@/components/layout/ScrollProgress";
 import Motion from "@/components/motion/Motion";
 import BottomNav from "@/components/layout/BottomNav";
 import Lammy from "@/components/features/lammy/Lammy";
-import WorkGallery from "@/components/features/work-gallery/WorkGallery";
+import WorkStack from "@/components/features/work-stack/WorkStack";
 import ScrollFx from "@/components/motion/ScrollFx";
 
 /** The business site: what I build for business owners, in their words. The technical side lives on /dev/. */
@@ -31,7 +31,7 @@ export default function Home() {
         <Hero />
         {/* everything after the hero slides over it like a curtain (lib/scroll-fx/curtain) */}
         <div className="curtain">
-          <WorkGallery />
+          <WorkStack />
           <Ribbon />
           <ForWho />
           <Services />

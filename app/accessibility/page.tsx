@@ -29,7 +29,7 @@ export default function AccessibilityStatement() {
         id="main"
         className="container grid max-w-[780px] gap-[34px] [padding:70px_0_110px] [&_a]:text-accent-ink [&_a]:underline [&_a]:underline-offset-[0.2em] [&_h2]:mb-3 [&_h2]:text-[1.7rem] [&_ul]:grid [&_ul]:gap-2.5 [&_ul]:ps-[22px]"
       >
-        <p className="eyebrow">ACCESSIBILITY</p>
+        <p className="eyebrow">נגישות</p>
         <h1 className="title m-0">הצהרת נגישות</h1>
         <p className="lead">
           אני רוצה שכל אחד ואחת יוכלו להכיר את העבודות שלי ולפנות אליי, בלי קשר ליכולות או למכשיר. כך האתר בנוי:

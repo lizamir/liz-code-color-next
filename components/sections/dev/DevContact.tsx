@@ -14,7 +14,7 @@ export default function DevContact() {
   return (
     <section className="section on-deep" id="dev-contact" aria-labelledby="dev-contact-title">
       <div className="reveal container grid justify-items-start gap-5">
-        <p className="eyebrow">LET&apos;S TALK</p>
+        <p className="eyebrow">בואו נדבר</p>
         <h2 id="dev-contact-title" className="title">
           יש לכם <em>משרה</em> או צוות?
         </h2>

@@ -9,22 +9,13 @@ const heading =
   "flex [align-self:start] items-baseline gap-3 [font:800_1.5rem/1.1_var(--font-display)] tracking-[-0.03em]";
 const headingNo = "[font:900_0.9rem_var(--font-display)] tracking-[0.1em] text-accent-ink [direction:ltr]";
 
-/** The project's story: the challenge, the approach, what was built, and screens when there are any. */
+/** The project's story after the intro: the approach, what was built, and screens when there are any. */
 export default function CaseStory({ p }: { p: Project }) {
   return (
     <>
-      <section className={block} aria-labelledby="c-challenge">
-        <h2 id="c-challenge" className={heading}>
-          <span className={headingNo}>01</span> האתגר
-        </h2>
-        <p className="tracking-[-0.03em] [font:700_clamp(1.4rem,2.4vw,2.1rem)/1.45_var(--font-display)]">
-          {p.challenge}
-        </p>
-      </section>
-
       <section className={block} aria-labelledby="c-approach">
         <h2 id="c-approach" className={heading}>
-          <span className={headingNo}>02</span> הגישה
+          <span className={headingNo}>01</span> הגישה
         </h2>
         <ol className="grid list-none gap-[14px] p-0 [counter-reset:a]">
           {p.approach.map((a) => (
@@ -40,25 +31,32 @@ export default function CaseStory({ p }: { p: Project }) {
 
       <section className={block} aria-labelledby="c-built">
         <h2 id="c-built" className={heading}>
-          <span className={headingNo}>03</span> מה נבנה
+          <span className={headingNo}>02</span> מה נבנה
         </h2>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
+        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-3 p-0">
           {p.highlights.map((h) => (
-            <article
-              key={h.title}
-              className="grid [align-content:start] gap-2 rounded-[26px] border border-line bg-card p-6"
-            >
-              <h3 className="text-[1.25rem] tracking-[-0.03em]">{h.title}</h3>
-              <p className="text-muted">{h.text}</p>
-            </article>
+            <li key={h.title} className="flex items-start gap-3.5 rounded-[18px] bg-paper-2 px-5 py-[18px]">
+              <span
+                className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-accent text-on-accent"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <div className="grid gap-1 text-right">
+                <h3 className="text-[1.08rem] leading-snug tracking-[-0.02em]">{h.title}</h3>
+                <p className="text-[0.98rem] leading-normal text-muted">{h.text}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {p.gallery && (
         <section className={block} aria-labelledby="c-gallery">
           <h2 id="c-gallery" className={heading}>
-            <span className={headingNo}>04</span> מבפנים
+            <span className={headingNo}>03</span> מבפנים
           </h2>
           <div className="grid grid-cols-[1fr_1fr] [align-items:start] gap-[18px] mobile:grid-cols-[1fr]">
             {p.gallery.map((g) => (

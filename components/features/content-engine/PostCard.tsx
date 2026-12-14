@@ -33,7 +33,7 @@ export default function PostCard({ post }: { post: EnginePost }) {
 
   return (
     <article
-      className="overflow-hidden rounded-[26px] border border-line bg-card shadow-[0_30px_60px_-40px_rgba(36,22,29,0.45)]"
+      className="overflow-hidden rounded-[26px] border border-line bg-card shadow-[0_30px_60px_-40px_rgba(21,26,46,0.45)]"
       aria-labelledby={`post-${post.id}`}
     >
       <header className="flex items-center gap-3 px-4 py-3">

@@ -15,13 +15,12 @@ export default function ContentEngine() {
         aria-labelledby="engine-flow-title"
       >
         <div className="grid gap-2">
-          <p className="eyebrow text-accent-ink">HOW IT RUNS</p>
+          <p className="eyebrow text-accent-ink">איך המנוע רץ</p>
           <h2
             id="engine-flow-title"
-            className="tracking-[-0.03em] [font:800_clamp(1.8rem,3.4vw,2.6rem)/1.15_var(--font-display)]"
+            className="tracking-[-0.03em] [font:200_clamp(1.8rem,3.4vw,2.6rem)/1.15_var(--font-display)]"
           >
-            שתי אוטומציות,{" "}
-            <em className="font-handwriting text-[1.2em] font-normal text-accent-ink not-italic">דמות אחת</em>
+            שתי אוטומציות, <em className="font-bold not-italic">דמות אחת</em>
           </h2>
           <p className="max-w-[60ch] text-[1.05rem] text-muted">
             ערכת המותג רצה פעם אחת ויוצרת את גיליון הדמות. המנוע רץ כל פעם שמפעילים אותו, ומצייר איתו כל שקף.
@@ -32,13 +31,12 @@ export default function ContentEngine() {
 
       <section className="mt-16 grid gap-6" aria-labelledby="engine-posts-title">
         <div className="reveal grid gap-2">
-          <p className="eyebrow text-accent-ink">REAL OUTPUT · 29.11.2026</p>
+          <p className="eyebrow text-accent-ink">מה יצא ב-29.11.2026</p>
           <h2
             id="engine-posts-title"
-            className="tracking-[-0.03em] [font:800_clamp(1.8rem,3.4vw,2.6rem)/1.15_var(--font-display)]"
+            className="tracking-[-0.03em] [font:200_clamp(1.8rem,3.4vw,2.6rem)/1.15_var(--font-display)]"
           >
-            מה המנוע הכין{" "}
-            <em className="font-handwriting text-[1.2em] font-normal text-accent-ink not-italic">ביום אחד</em>
+            מה המנוע הכין <em className="font-bold not-italic">ביום אחד</em>
           </h2>
           <p className="max-w-[60ch] text-[1.05rem] text-muted">
             ארבע טיוטות משתי הרצות, כמו שהגיעו במייל, לפני עריכה. שתיים מהן קרוסלות של 4 שקפים: אפשר לדפדף.

@@ -14,7 +14,7 @@
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: var(--grid) var(--grid);
   background-position: center top;
-  box-shadow: 0 -34px 70px -46px rgba(44, 21, 32, 0.45);
+  box-shadow: 0 -34px 70px -46px rgba(18, 23, 49, 0.45);
 }
 
 /* the hero is a positioned box everywhere; on desktop it becomes sticky (below) */
@@ -41,37 +41,6 @@
     transform: perspective(1600px) rotateX(calc(var(--cover, 0) * 7deg)) scale(calc(1 - var(--cover, 0) * 0.06));
     filter: brightness(calc(1 - var(--cover, 0) * 0.06));
   }
-
-  /* the 3D gallery: the row slides, each tile turns by its distance from the middle */
-  .gallery-stage {
-    perspective: 1500px;
-    perspective-origin: 50% 40%;
-  }
-  .gallery-track {
-    transform: translateX(var(--shift, 0px)) rotateX(calc(var(--lean-y, 0) * -3deg))
-      rotateY(calc(var(--lean-x, 0) * 4deg));
-    transform-style: preserve-3d;
-    transition: transform 0.25s var(--ease-out);
-    will-change: transform;
-  }
-  .gallery-tile {
-    transform: rotateY(calc(var(--turn, 0) * -32deg)) translateZ(calc(var(--near, 1) * 70px - 40px))
-      scale(calc(0.9 + var(--near, 1) * 0.1));
-    opacity: calc(0.55 + var(--near, 1) * 0.45);
-    transition:
-      box-shadow 0.3s,
-      border-color 0.3s;
-  }
-  .gallery-tile:hover {
-    border-color: var(--accent);
-    box-shadow: 0 40px 70px -30px rgba(194, 69, 111, 0.45);
-  }
-  .gallery-tile img {
-    transition: transform 0.6s var(--ease-out);
-  }
-  .gallery-tile:hover img {
-    transform: scale(1.04);
-  }
 }
 
 /* Words that fill in as you scroll: muted (already AA) → ink, with a soft lift. */
@@ -90,9 +59,7 @@
     top: auto;
   }
   .curtain-host .hero > .container,
-  .pw,
-  .gallery-track,
-  .gallery-tile {
+  .pw {
     transform: none;
     opacity: 1;
     filter: none;
@@ -106,13 +73,47 @@
   top: auto;
 }
 .a11y-nomotion .curtain-host .hero > .container,
-.a11y-nomotion .pw,
-.a11y-nomotion .gallery-track,
-.a11y-nomotion .gallery-tile {
+.a11y-nomotion .pw {
   transform: none;
   opacity: 1;
   filter: none;
 }
 .a11y-nomotion .fill-text [data-w] {
   color: inherit;
+}
+
+/* Titles rise word by word, each out of its own slot (lib/scroll-fx/titleRise). The slot clips, so a word is
+   invisible until it climbs in; descenders get room through padding that the negative margin gives back. */
+.rw {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-block: 0.08em 0.16em;
+  margin-block: -0.08em -0.16em;
+}
+.rw > span {
+  display: inline-block;
+}
+[data-rise="wait"] .rw > span {
+  transform: translateY(110%);
+}
+[data-rise="in"] .rw > span {
+  transform: none;
+  transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--wi, 0) * 70ms + 60ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-rise] .rw > span {
+    transform: none;
+    transition: none;
+  }
+}
+.a11y-nomotion [data-rise] .rw > span {
+  transform: none;
+  transition: none;
+}
+
+/* Dark sections open with a rounded edge, like a sheet laid over the page */
+.section.on-deep {
+  border-radius: clamp(36px, 5vw, 72px) clamp(36px, 5vw, 72px) 0 0;
+  box-shadow: 0 -1px 0 rgba(var(--accent-rgb), 0.35);
 }

@@ -1,5 +1,4 @@
 import { FAQ, SITE } from "@/content";
-import GhostWord from "@/components/ui/GhostWord";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
 // The question is a chat bubble from the visitor; open, it turns dark and the arrow flips.
@@ -15,8 +14,7 @@ export default function Faq() {
     <section className="section" id="faq" aria-labelledby="faq-title">
       <div className="container grid grid-cols-[0.85fr_1.15fr] [align-items:start] gap-[70px] mobile:grid-cols-[1fr] mobile:gap-10">
         <div className="reveal sticky top-[120px] isolate grid justify-items-start gap-[18px] mobile:static">
-          <GhostWord word="FAQ" className="top-[-0.85em]" />
-          <p className="eyebrow">QUESTIONS</p>
+          <p className="eyebrow">שאלות</p>
           <h2 id="faq-title" className="title">
             שאלות <em>ששואלים אותי</em>
           </h2>

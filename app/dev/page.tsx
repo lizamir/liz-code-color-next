@@ -9,6 +9,7 @@ import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/motion/Reveal";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import Motion from "@/components/motion/Motion";
+import ScrollFx from "@/components/motion/ScrollFx";
 import BottomNav from "@/components/layout/BottomNav";
 import DevContact from "@/components/sections/dev/DevContact";
 import DevHero from "@/components/sections/dev/DevHero";
@@ -66,8 +67,8 @@ export default function DevPage() {
         <Services
           items={DEV_SERVICES}
           id="dev-services"
-          eyebrow="HOW I WORK"
-          ghost="dev"
+          eyebrow="איך אני עובדת"
+
           lead="איך אני עובדת בפרויקטים ובצוותים, ומה מקבלים מזה."
         />
         <Automation dev />
@@ -78,6 +79,7 @@ export default function DevPage() {
       <BottomNav items={BOTTOM} />
       <Reveal />
       <Motion />
+      <ScrollFx />
     </>
   );
 }

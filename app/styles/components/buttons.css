@@ -8,8 +8,8 @@
   padding: 16px 30px;
   border-radius: 999px;
   border: 0;
-  font: 800 1.0625rem/1 var(--font-display);
-  letter-spacing: -0.01em;
+  font: 600 1.0625rem/1 var(--font-display);
+  letter-spacing: 0;
   transition:
     transform 0.3s var(--ease-spring),
     box-shadow 0.25s,
@@ -18,7 +18,7 @@
   will-change: transform;
 }
 .btn:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 .btn:active {
   transform: translateY(1px);
@@ -28,27 +28,22 @@
   cursor: not-allowed;
   transform: none;
 }
-.btn-lime {
-  background: var(--lime);
-  color: var(--ink);
-  box-shadow: 0 5px 0 rgba(16, 16, 16, 0.35);
+/* the primary action: a flat cobalt pill; hover lifts it on a soft cobalt shadow */
+.btn-lime,
+.btn-accent {
+  background: var(--accent);
+  color: var(--on-accent);
 }
-.btn-lime:hover {
-  box-shadow: 0 8px 0 rgba(16, 16, 16, 0.35);
-  background: #d4ff85;
+.btn-lime:hover,
+.btn-accent:hover {
+  box-shadow: 0 14px 28px -14px rgba(var(--accent-rgb), 0.7);
 }
 .btn-ink {
   background: var(--ink);
   color: var(--on-ink);
-  box-shadow: 0 5px 0 var(--accent);
 }
 .btn-ink:hover {
-  box-shadow: 0 8px 0 var(--accent);
-}
-.btn-accent {
-  background: var(--accent);
-  color: var(--on-accent);
-  box-shadow: 0 5px 0 rgba(16, 16, 16, 0.4);
+  box-shadow: 0 14px 28px -14px rgba(21, 26, 46, 0.6);
 }
 .btn-ghost {
   background: transparent;
@@ -81,4 +76,59 @@
 a:hover .arrow-ic,
 .btn:hover .arrow-ic {
   translate: -3px 0;
+}
+
+/* The arrow rides in its own circle at the end of the primary buttons, and a hover sends one echo ring out */
+.btn-ink,
+.btn-lime,
+.btn-accent {
+  position: relative;
+  isolation: isolate;
+}
+.btn-ink .arrow-ic,
+.btn-lime .arrow-ic,
+.btn-accent .arrow-ic {
+  box-sizing: content-box;
+  padding: 7px;
+  margin-inline-end: -14px;
+  border-radius: 50%;
+  background: var(--on-ink);
+  color: var(--ink);
+  vertical-align: middle;
+}
+.btn-lime .arrow-ic,
+.btn-accent .arrow-ic {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+.btn-ink::after,
+.btn-lime::after,
+.btn-accent::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.btn-ink:hover::after,
+.btn-lime:hover::after,
+.btn-accent:hover::after {
+  animation: btn-echo 0.75s var(--ease-out);
+}
+@keyframes btn-echo {
+  from {
+    box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 16px rgba(var(--accent-rgb), 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn::after {
+    animation: none !important;
+  }
+}
+.a11y-nomotion .btn::after {
+  animation: none !important;
 }

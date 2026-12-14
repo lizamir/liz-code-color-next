@@ -7,12 +7,12 @@ import Arrow from "@/components/ui/Arrow";
  */
 export default function CaseDemo({ demo }: { demo: NonNullable<Project["demo"]> }) {
   return (
-    <figure className="reveal relative z-2 [margin:-90px_auto_40px] grid max-w-[1100px] gap-3">
+    <figure className="reveal relative z-2 [margin:0_auto_70px] grid max-w-[1100px] gap-3">
       <a
         href={demo.href}
         target="_blank"
         rel="noreferrer"
-        className="block overflow-hidden rounded-[28px] border border-line bg-card shadow-[0_40px_90px_-50px_rgba(36,22,29,0.6)]"
+        className="block overflow-hidden rounded-[28px] border border-line bg-card shadow-[0_40px_90px_-50px_rgba(21,26,46,0.6)]"
       >
         <picture>
           <source srcSet={demo.still} media="(prefers-reduced-motion: reduce)" />

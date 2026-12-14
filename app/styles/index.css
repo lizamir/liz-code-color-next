@@ -39,5 +39,8 @@
 @import "./motion/lammy.css" layer(components);
 @import "./motion/scroll-fx.css" layer(components);
 @import "./motion/content-engine.css" layer(components);
+@import "./motion/work-stack.css" layer(components);
+@import "./motion/services.css" layer(components);
+@import "./motion/case.css" layer(components);
 
 @import "./accessibility-modes.css" layer(a11y);

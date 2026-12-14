@@ -85,8 +85,8 @@ export function softShadow() {
     128,
     (g, n) => {
       const grad = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
-      grad.addColorStop(0, "rgba(44,21,32,0.35)");
-      grad.addColorStop(1, "rgba(44,21,32,0)");
+      grad.addColorStop(0, "rgba(18,23,49,0.35)");
+      grad.addColorStop(1, "rgba(18,23,49,0)");
       g.fillStyle = grad;
       g.fillRect(0, 0, n, n);
     },

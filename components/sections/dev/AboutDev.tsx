@@ -10,7 +10,7 @@ export default function AboutDev() {
       <div className="container">
         <div className="grid grid-cols-[1.1fr_0.9fr] [align-items:start] gap-20 tablet:grid-cols-[1fr] tablet:gap-[50px]">
           <div className={aboutCopy}>
-            <p className="eyebrow">EXPERIENCE</p>
+            <p className="eyebrow">ניסיון</p>
             <h2 id="about-title" className={aboutTitle}>
               נעים מאוד,
               <br />

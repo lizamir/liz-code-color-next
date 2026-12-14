@@ -9,7 +9,7 @@ export default function Testimonials() {
       <div className="container">
         <div className="section-head reveal">
           <div>
-            <p className="eyebrow">KIND WORDS</p>
+            <p className="eyebrow">מה כתבו לקוחות</p>
             <h2 id="voices-title" className="title">
               מה לקוחות <em>כתבו לי</em>
             </h2>
@@ -24,10 +24,10 @@ export default function Testimonials() {
               key={t.name}
               style={{ ["--d" as string]: i, ["--k" as string]: i }}
             >
-              <figure className="m-0 overflow-hidden rounded-[26px] border border-line bg-[#efe7dd] shadow-[0_30px_50px_-36px_rgba(36,22,29,0.45)]">
+              <figure className="m-0 overflow-hidden rounded-[26px] border border-line bg-[#efe7dd] shadow-[0_30px_50px_-36px_rgba(21,26,46,0.45)]">
                 <div className="flex items-center gap-2.5 bg-[#075e54] px-4 py-3 text-white" aria-hidden="true">
                   <span
-                    className="grid h-[38px] w-[38px] flex-none place-items-center rounded-[50%] text-[#24161d] [font:800_1rem_var(--font-display)]"
+                    className="grid h-[38px] w-[38px] flex-none place-items-center rounded-[50%] text-[#151a2e] [font:800_1rem_var(--font-display)]"
                     style={{ background: t.color }}
                   >
                     {t.initial}
@@ -58,7 +58,7 @@ export default function Testimonials() {
                   {t.name}, {t.role}, על {t.project}
                 </figcaption>
                 <p
-                  className="bg-white [padding:10px_16px_12px] tracking-[0.08em] text-muted [font:700_0.75rem_var(--font-display)]"
+                  className="bg-white [padding:10px_16px_12px] tracking-[0.08em] text-[#555b72] [font:700_0.75rem_var(--font-display)]"
                   aria-hidden="true"
                 >
                   {t.role} · {t.project}

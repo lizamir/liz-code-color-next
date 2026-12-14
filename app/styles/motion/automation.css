@@ -47,7 +47,7 @@
 }
 .flow-options button.selected {
   background: var(--lime);
-  color: var(--ink);
+  color: var(--deep); /* the light fill stays light at night, so its text is always the deep navy */
   border-color: var(--lime);
 }
 .flow-diagram {
@@ -71,6 +71,9 @@
 .flow-node.central {
   background: color-mix(in srgb, var(--accent) 38%, transparent);
   border-color: var(--accent-light);
+}
+.flow-node.central small {
+  color: var(--on-deep);
 }
 .flow-node small {
   font: 700 0.72rem var(--font-display);

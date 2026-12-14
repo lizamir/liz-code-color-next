@@ -2,14 +2,13 @@ import Link from "next/link";
 import Arrow from "@/components/ui/Arrow";
 import Devices from "@/components/ui/Devices";
 import { SHOWCASE, type Project } from "@/content";
-import GhostWord from "@/components/ui/GhostWord";
 import Tags from "@/components/ui/Tags";
 import { cn } from "@/lib/ui/cn";
 
 // A project card. The cards stack as you scroll (sticky, each 14px lower); on phones they simply follow each other.
 // `pw` / `pw-media` are the hooks for the tilt effect (lib/effects/tiltCards), whose CSS stays with the motion styles.
 const card =
-  "pw group/pw sticky top-[calc(var(--header-h)_+_14px_+_var(--i)_*_14px)] mb-[clamp(40px,7vw,96px)] grid items-center gap-[clamp(20px,3vw,56px)] rounded-[36px] border border-line bg-card p-[clamp(22px,3.4vw,54px)] shadow-[0_30px_60px_-40px_rgba(36,22,29,0.35)] mobile:relative mobile:top-auto mobile:grid-cols-[1fr] mobile:rounded-[28px] [.a11y-nomotion_&]:relative [.a11y-nomotion_&]:top-auto";
+  "pw group/pw sticky top-[calc(var(--header-h)_+_14px_+_var(--i)_*_14px)] mb-[clamp(40px,7vw,96px)] grid items-center gap-[clamp(20px,3vw,56px)] rounded-[36px] border border-line bg-card p-[clamp(22px,3.4vw,54px)] shadow-[0_30px_60px_-40px_rgba(21,26,46,0.35)] mobile:relative mobile:top-auto mobile:grid-cols-[1fr] mobile:rounded-[28px] [.a11y-nomotion_&]:relative [.a11y-nomotion_&]:top-auto";
 // The card's buttons follow the pointer (lib/effects/magnetButtons, hooked on `.pw-actions .btn`).
 const magnet = "[transition:transform_0.25s_var(--ease-out),background_0.2s,color_0.2s,border-color_0.2s]";
 
@@ -43,10 +42,7 @@ function Showcase({ p, i, tech }: { p: Project; i: number; tech: boolean }) {
         <p className="text-[1.12rem] text-muted">{p.summary}</p>
         {tech && <Tags items={p.stack} label="טכנולוגיות" />}
         <div className="pw-actions relative z-2 mt-[6px] flex flex-wrap gap-3">
-          <Link
-            className={cn("btn btn-lime bg-ink text-on-ink shadow-[0_5px_0_var(--accent)]", magnet)}
-            href={`/work/${p.slug}/`}
-          >
+          <Link className={cn("btn btn-ink", magnet)} href={`/work/${p.slug}/`}>
             <span>
               {tech ? "למקרה הבוחן" : "לסיפור המלא"} <Arrow />
             </span>
@@ -56,7 +52,7 @@ function Showcase({ p, i, tech }: { p: Project; i: number; tech: boolean }) {
             .map((l) => (
               <a
                 key={l.href}
-                className={cn("btn btn-ghost border-ink text-ink hover:bg-ink [&:hover>span]:text-white", magnet)}
+                className={cn("btn btn-ghost border-ink text-ink hover:bg-ink [&:hover>span]:text-on-ink", magnet)}
                 href={l.href}
                 {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
               >
@@ -78,9 +74,8 @@ export default function Work({ tech = false }: { tech?: boolean }) {
     <section className="section pt-[150px] pb-[150px] mobile:pt-[110px]" id={id} aria-labelledby={`${id}-title`}>
       <div className="container">
         <div className="section-head reveal">
-          <GhostWord word={tech ? "code" : "work"} />
           <div>
-            <p className="eyebrow text-accent-ink">{tech ? "PROJECTS · STACK · CODE" : "SELECTED WORK"}</p>
+            <p className="eyebrow text-accent-ink">{tech ? "פרויקטים, סטאק וקוד" : "עבודות נבחרות"}</p>
             <h2 id={`${id}-title`} className="title">
               {tech ? (
                 <>

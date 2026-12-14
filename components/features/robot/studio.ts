@@ -45,8 +45,8 @@ function pageColor(name: string, fallback: string) {
 
 /** Tints the robot and its lights with the page's palette (day or night). */
 export function applyPageColors(m: RobotMaterials, lights: ReturnType<typeof addLights>) {
-  const a = pageColor("--accent", "#c2456f");
-  const light = pageColor("--accent-light", "#f3b3c7");
+  const a = pageColor("--accent", "#2b3fd6");
+  const light = pageColor("--accent-light", "#a3aeff");
   m.accent.color.copy(a);
   m.shell.color.copy(new THREE.Color(0xffffff).lerp(light, 0.28));
   lights.rim.color.copy(light);

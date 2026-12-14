@@ -9,11 +9,11 @@ export const stage = "relative h-[176px] w-[136px] mobile:h-[124px] mobile:w-[96
 export const avatarButton =
   "absolute inset-0 cursor-pointer rounded-[40%] border-0 [background:transparent] focus-visible:outline-[3px] focus-visible:outline-offset-[-6px] focus-visible:outline-accent";
 export const nameTag =
-  "pointer-events-none absolute bottom-[2px] left-1/2 [translate:-50%_0] rounded-full border border-line bg-card px-[10px] py-[2px] text-[0.78rem] font-bold whitespace-nowrap text-ink shadow-[0_6px_16px_-8px_rgba(44,21,32,0.4)]";
+  "pointer-events-none absolute bottom-[2px] left-1/2 [translate:-50%_0] rounded-full border border-line bg-card px-[10px] py-[2px] text-[0.78rem] font-bold whitespace-nowrap text-ink shadow-[0_6px_16px_-8px_rgba(18,23,49,0.4)]";
 
 /** A speech bubble above Lammy (greeting and tour). */
 export const bubble =
-  "relative mb-1 w-[min(330px,calc(100vw_-_24px))] rounded-[24px_24px_8px_24px] border border-line bg-card p-[18px] text-ink shadow-[0_24px_60px_-24px_rgba(44,21,32,0.45)] animate-[lammy-pop_0.4s_var(--ease-spring)] [transform-origin:left_bottom]";
+  "relative mb-1 w-[min(330px,calc(100vw_-_24px))] rounded-[24px_24px_8px_24px] border border-line bg-card p-[18px] text-ink shadow-[0_24px_60px_-24px_rgba(18,23,49,0.45)] animate-[lammy-pop_0.4s_var(--ease-spring)] [transform-origin:left_bottom]";
 export const bubbleTitle = "mb-1 [font:800_1.08rem/1.3_var(--font-display)]";
 export const bubbleText = "text-[1rem] leading-[1.55] text-ink-2";
 export const bubbleRow = "mt-[14px] flex flex-wrap items-center gap-2";
@@ -28,7 +28,7 @@ export const pillWa =
 
 /** The chat window. */
 export const panel =
-  "mb-1 flex max-h-[min(580px,calc(100svh_-_200px))] w-[min(370px,calc(100vw_-_20px))] flex-col overflow-hidden rounded-[28px] border border-line bg-card text-ink shadow-[0_30px_80px_-28px_rgba(44,21,32,0.55)] animate-[lammy-pop_0.4s_var(--ease-spring)] [transform-origin:left_bottom]";
+  "mb-1 flex max-h-[min(580px,calc(100svh_-_200px))] w-[min(370px,calc(100vw_-_20px))] flex-col overflow-hidden rounded-[28px] border border-line bg-card text-ink shadow-[0_30px_80px_-28px_rgba(18,23,49,0.55)] animate-[lammy-pop_0.4s_var(--ease-spring)] [transform-origin:left_bottom]";
 export const panelHead = "flex items-center gap-3 bg-deep px-[18px] py-[14px] text-white";
 export const panelAvatar =
   "grid h-[38px] w-[38px] flex-none place-items-center rounded-full bg-[#f2dcc0] text-[1.3rem] shadow-[inset_0_-3px_0_#ee93af]";

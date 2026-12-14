@@ -16,12 +16,13 @@ test("the brief writes a ready message", async ({ page }) => {
   await expect(page.getByRole("link", { name: "שליחה בוואטסאפ" })).toHaveAttribute("href", /wa\.me.*text=/);
 });
 
-test("the day/night switch changes the page and is remembered", async ({ page }) => {
+test("night is the default, and the switch to day is remembered", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "night");
   await page.getByRole("button", { name: "מצב לילה" }).first().click();
-  await expect(page.locator("html")).toHaveAttribute("data-mode", "night");
+  await expect(page.locator("html")).not.toHaveAttribute("data-mode", "night");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-mode", "night");
+  await expect(page.locator("html")).not.toHaveAttribute("data-mode", "night");
 });
 
 test("a project page keeps the stack folded at the end", async ({ page }) => {
@@ -30,6 +31,15 @@ test("a project page keeps the stack folded at the end", async ({ page }) => {
   await expect(tech).not.toHaveAttribute("open");
   await tech.locator("summary").click();
   await expect(tech.getByRole("list", { name: "טכנולוגיות" })).toBeVisible();
+});
+
+test("a project runs live in its page, on a computer or a phone", async ({ page }) => {
+  await page.goto("/work/glow-studio/");
+  const frame = page.locator(".cl-frame");
+  await expect(page.locator('iframe[title="GLOW STUDIO, האתר החי"]')).toHaveCount(1);
+  await page.getByRole("button", { name: "טלפון" }).click();
+  await expect(frame).toHaveClass(/is-phone/);
+  await expect(page.getByRole("button", { name: "טלפון" })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("the CV opens from the technical page", async ({ page }) => {
