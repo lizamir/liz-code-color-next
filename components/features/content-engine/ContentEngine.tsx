@@ -18,7 +18,7 @@ export default function ContentEngine() {
           <p className="eyebrow text-accent-ink">איך המנוע רץ</p>
           <h2
             id="engine-flow-title"
-            className="tracking-[-0.03em] [font:200_clamp(1.8rem,3.4vw,2.6rem)/1.15_var(--font-display)]"
+            className="tracking-[0.01em] [font:200_clamp(1.8rem,3.4vw,2.6rem)/1.15_var(--font-display)]"
           >
             שתי אוטומציות, <em className="font-bold not-italic">דמות אחת</em>
           </h2>
@@ -34,7 +34,7 @@ export default function ContentEngine() {
           <p className="eyebrow text-accent-ink">מה יצא ב-29.11.2026</p>
           <h2
             id="engine-posts-title"
-            className="tracking-[-0.03em] [font:200_clamp(1.8rem,3.4vw,2.6rem)/1.15_var(--font-display)]"
+            className="tracking-[0.01em] [font:200_clamp(1.8rem,3.4vw,2.6rem)/1.15_var(--font-display)]"
           >
             מה המנוע הכין <em className="font-bold not-italic">ביום אחד</em>
           </h2>

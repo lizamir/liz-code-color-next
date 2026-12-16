@@ -35,9 +35,11 @@
   --teal: var(--accent-light);
   --sun: var(--accent-2);
 
-  --font-display: var(--font-plex), "Arial Hebrew", sans-serif;
-  --font-body: var(--font-plex), "Arial Hebrew", sans-serif;
-  --font-mono: var(--font-plex-mono), var(--font-plex), ui-monospace, "SF Mono", Menlo, monospace;
+  /* Ribua (Liz's own face) for headlines, Ribua Text for reading and the interface */
+  --font-head: var(--font-ribua), var(--font-ribua-text), "Arial Hebrew", sans-serif;
+  --font-display: var(--font-ribua-text), "Arial Hebrew", sans-serif;
+  --font-body: var(--font-ribua-text), "Arial Hebrew", sans-serif;
+  --font-mono: var(--font-plex-mono), var(--font-ribua-text), ui-monospace, "SF Mono", Menlo, monospace;
   --font-hand-face: var(--font-hand), cursive;
 
   --ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);

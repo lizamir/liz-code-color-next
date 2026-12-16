@@ -50,7 +50,7 @@ html.a11y-nomotion .hero .display em {
 }
 /* the hero reads light → handwritten → bold: the promise lands in the closing line */
 .idea-title > .mask:last-child {
-  font-weight: 700;
+  font-weight: 900;
 }
 /* the one handwritten signature on the site: the word typed in the hero, in cobalt */
 .hero .display em.iw-em {

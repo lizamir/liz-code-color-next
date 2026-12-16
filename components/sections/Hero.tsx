@@ -64,7 +64,7 @@ export default function Hero() {
                 key={p.label}
                 className="grid min-w-[150px] gap-[2px] rounded-[20px] border border-line bg-card px-[18px] py-3 [backdrop-filter:none] mobile:min-w-0 mobile:flex-[1_1_30%] mobile:px-3 mobile:py-2.5"
               >
-                <b className="tracking-[-0.04em] text-accent-ink [font:900_1.9rem/1_var(--font-display)] mobile:text-[1.5rem]">
+                <b className="tracking-normal text-accent-ink [font:900_1.9rem/1.1_var(--font-head)] mobile:text-[1.5rem]">
                   {p.value}
                   {p.unit && <small className="text-[0.9rem] font-bold text-ink"> {p.unit}</small>}
                 </b>

@@ -40,7 +40,7 @@ export default function BriefForm() {
       style={{ ["--d" as string]: 2 }}
       onSubmit={(e) => e.preventDefault()}
     >
-      <h3 id="brief-title" className="text-[1.9rem] tracking-[-0.045em]">
+      <h3 id="brief-title" className="text-[1.9rem] tracking-[0.01em]">
         ספרו לי בקצרה
       </h3>
 

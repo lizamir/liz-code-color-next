@@ -1,7 +1,8 @@
 /* ───────────── Type system ─────────────
-   One family (IBM Plex Sans Hebrew) in two voices: headlines are light (200) and the words that carry the meaning
-   are bold (700) through <em>. No italics, no second display face. Labels are small and medium; Plex Mono is the "code"
-   voice (business card, code bits). The handwritten face is kept for one signature only: the word typed in the hero. */
+   Ribua, Liz's own typeface, in two families: Ribua for headlines (ExtraBold 800, and Black 900 through <em> for
+   the words that carry the meaning) and Ribua Text for reading and the interface (Regular 400, Bold 700). No
+   italics. Plex Mono is the "code" voice (business card, code bits). The handwritten face is kept for one
+   signature only: the word typed in the hero. */
 .hand {
   font-family: var(--font-hand-face);
   font-weight: 400;
@@ -29,23 +30,27 @@
   letter-spacing: 0;
 }
 .display {
-  font-size: clamp(2.8rem, 6.4vw, 5.8rem);
-  font-weight: 200;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  font-family: var(--font-head);
+  font-size: clamp(2.6rem, 5.6vw, 5.2rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  word-spacing: 0.12em;
+  line-height: 1.1;
 }
 .title {
-  font-size: clamp(2.2rem, 4.6vw, 4rem);
-  font-weight: 200;
-  letter-spacing: -0.03em;
-  line-height: 1.04;
+  font-family: var(--font-head);
+  font-size: clamp(2.1rem, 4.2vw, 3.7rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  word-spacing: 0.12em;
+  line-height: 1.12;
   margin-top: 14px;
 }
 /* the words that matter: bold, in ink. Colour stays for the hero only, so it keeps its weight. */
 .title em,
 .display em {
   font-style: normal;
-  font-weight: 700;
+  font-weight: 900;
   color: inherit;
 }
 .lead {
@@ -55,8 +60,8 @@
   max-width: 38rem;
 }
 .big-text {
-  font: 300 clamp(1.4rem, 2.2vw, 1.9rem)/1.45 var(--font-display);
-  letter-spacing: -0.02em;
+  font: 400 clamp(1.4rem, 2.2vw, 1.9rem)/1.45 var(--font-display);
+  letter-spacing: 0;
 }
 .text-link {
   font: 600 1.05rem var(--font-display);
@@ -65,7 +70,7 @@
 }
 @media (max-width: 480px) {
   .display {
-    font-size: clamp(2.5rem, 12.5vw, 3.4rem);
+    font-size: clamp(2.2rem, 10.5vw, 3rem);
   }
 }
 /* on a coloured hero the label takes the text colour, square included */

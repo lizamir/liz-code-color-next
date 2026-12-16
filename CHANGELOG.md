@@ -3,6 +3,20 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com), and versions follow [SemVer](https://semver.org).
 
+## [2.1.0] - 2026-12-16
+
+### Changed
+
+- The site now speaks in **Ribua**, Liz's own typeface: Ribua ExtraBold and Black for headlines, Ribua Text Regular
+  and Bold for reading. IBM Plex Sans Hebrew is gone; Plex Mono stays for code bits and the handwritten word in the
+  hero stays. Headline sizes, tracking and line height were adjusted for the wider letters: no negative letter
+  spacing, wider word gaps, room above the tall ל in animated titles, and a short last word stays on the line with
+  the word before it.
+
+### Fixed
+
+- The lit step number in the Content Engine diagram switches in one step, so no in-between frame has weak contrast.
+
 ## [2.0.0] - 2026-12-14
 
 ### Changed

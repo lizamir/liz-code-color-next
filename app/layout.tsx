@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Gveret_Levin, IBM_Plex_Mono, IBM_Plex_Sans_Hebrew } from "next/font/google";
+import { Gveret_Levin, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./styles/index.css";
 import { SITE } from "@/content";
 import { BOOT, JSON_LD } from "@/lib/siteHead";
@@ -8,13 +9,23 @@ import SmoothScroll from "@/components/motion/SmoothScroll";
 import Cursor from "@/components/motion/Cursor";
 import PageWipe from "@/components/motion/PageWipe";
 
-// One family carries the whole site: IBM Plex Sans Hebrew, light (200) for big headlines and bold (700) for the
-// words that matter, regular for reading. IBM Plex Mono is the "code" voice of small labels. Gveret Levin is
-// kept for one signature only: the word typed in the hero. next/font self-hosts them (no render-blocking CSS).
-const plex = IBM_Plex_Sans_Hebrew({
-  variable: "--font-plex",
-  subsets: ["hebrew", "latin"],
-  weight: ["200", "300", "400", "500", "600", "700"],
+// Ribua, Liz's own typeface, carries the site: Ribua for headlines (ExtraBold, and Black for the words that
+// matter) and Ribua Text for reading (Regular and Bold). IBM Plex Mono is the "code" voice of small labels.
+// Gveret Levin is kept for one signature only: the word typed in the hero. next/font self-hosts and preloads them.
+const ribua = localFont({
+  variable: "--font-ribua",
+  src: [
+    { path: "./fonts/ribua/Ribua-ExtraBold.woff2", weight: "800" },
+    { path: "./fonts/ribua/Ribua-Black.woff2", weight: "900" },
+  ],
+  display: "swap",
+});
+const ribuaText = localFont({
+  variable: "--font-ribua-text",
+  src: [
+    { path: "./fonts/ribua/RibuaText-Regular.woff2", weight: "400" },
+    { path: "./fonts/ribua/RibuaText-Bold.woff2", weight: "700" },
+  ],
   display: "swap",
 });
 const plexMono = IBM_Plex_Mono({
@@ -80,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="he"
       dir="rtl"
       data-mode="night"
-      className={`${plex.variable} ${plexMono.variable} ${hand.variable}`}
+      className={`${ribua.variable} ${ribuaText.variable} ${plexMono.variable} ${hand.variable}`}
       suppressHydrationWarning
     >
       <head>

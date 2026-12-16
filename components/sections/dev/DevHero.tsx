@@ -53,7 +53,7 @@ export default function DevHero() {
               key={p.label}
               className="grid gap-1 rounded-[20px] border border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.05)] px-5 py-4"
             >
-              <b dir="ltr" className="text-right text-accent-light [font:900_1.9rem/1_var(--font-display)]">
+              <b dir="ltr" className="text-right text-accent-light [font:900_1.9rem/1.1_var(--font-head)]">
                 {p.value}
                 {p.unit && <small className="text-[0.9rem] text-on-deep-2"> {p.unit}</small>}
               </b>

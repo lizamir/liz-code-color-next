@@ -2,7 +2,7 @@ import { cn } from "@/lib/ui/cn";
 
 /** The link that wraps the logo, in the header and the footer. */
 export const brandLink =
-  "brand inline-flex items-center gap-0 [font:900_1.05rem/1_var(--font-display)] tracking-[-0.03em] [direction:ltr]";
+  "brand inline-flex items-center gap-0 [font:900_1.05rem/1_var(--font-display)] tracking-[0.01em] [direction:ltr]";
 
 /** The mark: an L written like a line of code, ending in a colored cursor that follows the chosen theme. */
 export default function Logo({ onDark = false }: { onDark?: boolean }) {
@@ -28,7 +28,7 @@ export default function Logo({ onDark = false }: { onDark?: boolean }) {
         />
       </svg>
       <span className={cn("grid text-left leading-none", onDark && "text-white")}>
-        <b className="tracking-[-0.02em] [font:800_1.35rem/1_var(--font-display)]">Liz</b>
+        <b className="tracking-[0.01em] [font:800_1.35rem/1_var(--font-display)]">Liz</b>
         <small
           className={cn(
             "mt-1 tracking-[0.3em] [font:700_0.58rem/1_var(--font-display)]",

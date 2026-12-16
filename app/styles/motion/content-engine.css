@@ -43,8 +43,9 @@
   animation: engine-turn calc(var(--n) * 0.9s) var(--ease-out) infinite;
   animation-delay: calc(var(--i) * 0.9s);
 }
+/* the number switches between dark and lit in one step, so no in-between frame has weak contrast */
 .engine-station .engine-no {
-  animation: engine-no calc(var(--n) * 0.9s) var(--ease-out) infinite;
+  animation: engine-no calc(var(--n) * 0.9s) steps(1, end) infinite;
   animation-delay: calc(var(--i) * 0.9s);
 }
 

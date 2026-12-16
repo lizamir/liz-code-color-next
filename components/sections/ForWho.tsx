@@ -21,7 +21,7 @@ export default function ForWho() {
               key={f.title}
               style={{ ["--d" as string]: i }}
             >
-              <p className="tracking-[-0.02em] [font:800_1.35rem/1.3_var(--font-display)]">{f.title}</p>
+              <p className="tracking-[0.01em] [font:800_1.35rem/1.3_var(--font-display)]">{f.title}</p>
               <p className="text-[1.05rem] text-muted">{f.text}</p>
             </li>
           ))}

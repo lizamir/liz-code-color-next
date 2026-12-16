@@ -42,7 +42,7 @@ export default function AboutDev() {
             className="reveal rounded-[36px] border border-line bg-card [padding:34px_32px] mobile:rounded-[28px] mobile:[padding:26px_20px]"
             style={{ ["--d" as string]: 2 }}
           >
-            <h3 className="mb-6 text-[1.6rem] tracking-[-0.04em]">הדרך עד כאן</h3>
+            <h3 className="mb-6 text-[1.6rem] tracking-[0.01em]">הדרך עד כאן</h3>
             <ol className="relative grid list-none gap-0 p-0 before:absolute before:inset-y-3 before:start-[19px] before:w-[2px] before:opacity-30 before:content-[''] before:[background:repeating-linear-gradient(180deg,var(--ink)_0_6px,transparent_6px_11px)]">
               {CREDENTIALS.map((c, i) => (
                 <li className="tl-item relative grid grid-cols-[40px_1fr] gap-[18px] py-[14px]" key={c.title}>
@@ -53,7 +53,7 @@ export default function AboutDev() {
                     {i + 1}
                   </span>
                   <div>
-                    <b className="block tracking-[-0.02em] [font:800_1.2rem/1.2_var(--font-display)]">{c.title}</b>
+                    <b className="block tracking-[0.01em] [font:800_1.2rem/1.2_var(--font-display)]">{c.title}</b>
                     <small className="[margin:3px_0_6px] block tracking-[0.06em] text-accent-ink [font:700_0.82rem_var(--font-display)]">
                       {c.sub}
                     </small>
@@ -68,7 +68,7 @@ export default function AboutDev() {
         <div className="mt-[110px] mobile:mt-[70px]" id="stack" aria-labelledby="stack-title">
           <h3
             id="stack-title"
-            className="reveal mb-[30px] [font-size:clamp(2rem,3.6vw,3.2rem)] font-black tracking-[-0.045em]"
+            className="reveal mb-[30px] [font-size:clamp(2rem,3.6vw,3.2rem)] font-black tracking-[0.01em]"
           >
             ארגז הכלים
           </h3>

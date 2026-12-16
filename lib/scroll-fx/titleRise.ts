@@ -13,10 +13,38 @@ export function titleRise(): Cleanup {
   const pending = all.filter((t) => t.dataset.rise !== "in");
   let index = 0;
 
-  const wrap = (node: Node) => {
+  // true when nothing but a <br> or the end of the title follows this node
+  const endsLine = (node: Node, title: HTMLElement): boolean => {
+    let n: Node | null = node;
+    while (n && n !== title) {
+      let next = n.nextSibling;
+      while (next && next.nodeType === Node.TEXT_NODE && !next.textContent?.trim()) next = next.nextSibling;
+      if (next) return next.nodeName === "BR";
+      n = n.parentNode;
+    }
+    return true;
+  };
+
+  const wrap = (node: Node, title: HTMLElement) => {
     for (const child of [...node.childNodes]) {
       if (child.nodeType === Node.TEXT_NODE) {
-        const parts = (child.textContent ?? "").split(/(\s+)/);
+        const parts = (child.textContent ?? "").split(/(\s+)/).filter(Boolean);
+        // a short last word shares its slot with the word before it, so a line never ends on a lone "שם."
+        // (only short pairs, so the pair still fits a phone line)
+        const words = parts.filter((x) => !/^\s+$/.test(x));
+        const [w1, w2] = words.slice(-2);
+        if (w2 && w2.length <= 4 && w1.length + w2.length <= 10 && endsLine(child, title)) {
+          const last = parts.lastIndexOf(w2);
+          const prev = parts.lastIndexOf(w1, last - 1);
+          parts.splice(
+            prev,
+            last - prev + 1,
+            parts
+              .slice(prev, last + 1)
+              .join("")
+              .replace(/\s+/g, "\u00a0"),
+          );
+        }
         const frag = document.createDocumentFragment();
         for (const part of parts) {
           if (!part) continue;
@@ -34,7 +62,7 @@ export function titleRise(): Cleanup {
         }
         child.replaceWith(frag);
       } else if (child.nodeType === Node.ELEMENT_NODE && (child as Element).tagName !== "BR") {
-        wrap(child);
+        wrap(child, title);
       }
     }
   };
@@ -42,7 +70,7 @@ export function titleRise(): Cleanup {
   fresh.forEach((t) => {
     t.setAttribute("aria-label", (t.textContent ?? "").replace(/\s+/g, " ").trim());
     index = 0;
-    wrap(t);
+    wrap(t, t);
     t.dataset.rise = "wait";
   });
 

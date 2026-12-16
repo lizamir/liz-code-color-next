@@ -84,7 +84,7 @@
 }
 .flow-node b {
   font: 800 1.3rem/1.2 var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 .flow-node span {
   color: var(--on-deep-2);

@@ -43,7 +43,7 @@ export default function MobileMenu({ open, menuRef, nav, other, href, onNav }: P
               <a
                 href={href(n.href)}
                 onClick={(e) => onNav(e, n.href)}
-                className="flex items-baseline gap-4 border-b border-b-[rgba(255,255,255,0.14)] py-3 tracking-[-0.045em] [font:900_clamp(2.2rem,10vw,3.4rem)/1_var(--font-display)]"
+                className="flex items-baseline gap-4 border-b border-b-[rgba(255,255,255,0.14)] py-3 tracking-normal [font:900_clamp(2.2rem,10vw,3.4rem)/1.1_var(--font-head)]"
               >
                 <span className="text-[0.9rem] tracking-[0.1em] text-accent-light">
                   {String(i + 1).padStart(2, "0")}

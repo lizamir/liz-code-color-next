@@ -30,7 +30,7 @@ function Showcase({ p, i, tech }: { p: Project; i: number; tech: boolean }) {
         <p className="tracking-[0.08em] text-accent-ink [font:700_0.85rem/1.3_var(--font-display)]">
           {p.kicker} · {p.year}
         </p>
-        <h3 dir="ltr" className="text-right [font-size:clamp(2.2rem,4.4vw,4rem)] tracking-[-0.055em]">
+        <h3 dir="ltr" className="text-right font-heading [font-size:clamp(2.2rem,4.4vw,4rem)] tracking-normal">
           <Link
             href={`/work/${p.slug}/`}
             className="after:absolute after:inset-0 after:rounded-[36px] after:content-['']"

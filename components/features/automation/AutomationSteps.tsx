@@ -13,7 +13,7 @@ export default function AutomationSteps({ dev }: { dev: boolean }) {
             key={s.title}
             className="grid [align-content:start] gap-[6px] border-s border-s-[rgba(255,255,255,0.14)] [padding:20px_clamp(12px,2vw,24px)_6px] first:ps-0 first:[border-inline-start:0] upto-820:odd:ps-0 upto-820:odd:[border-inline-start:0] xs:ps-0 xs:[border-inline-start:0]"
           >
-            <b className="text-right text-accent-light [direction:ltr] [font:900_1.8rem/1_var(--font-display)]">
+            <b className="text-right text-accent-light [direction:ltr] [font:900_1.8rem/1.1_var(--font-head)]">
               {String(i + 1).padStart(2, "0")}
             </b>
             <h4 className="text-white [font:800_1.15rem_var(--font-display)]">{s.title}</h4>

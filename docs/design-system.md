@@ -42,8 +42,11 @@ own colour, not the site's. WhatsApp buttons stay WhatsApp green.
 
 ## Type
 
-- **IBM Plex Sans Hebrew** for everything. Headlines 200, with `<em>` set to 700 (no italics, no colour change,
-  except where a section sets it). Body 400, buttons 600.
+- **Ribua**, Liz's own typeface (`app/fonts/ribua`, loaded with `next/font/local`), for headlines: ExtraBold 800,
+  with `<em>` in Black 900 (no italics, no colour change, except where a section sets it). Token `--font-head`.
+- **Ribua Text** for reading and the interface: Regular 400 and Bold 700. Tokens `--font-display` and `--font-body`.
+  Ribua is wide: headline tracking stays near 0 (-0.01em) and line height near 1.1, and clipping slots (`.mask`,
+  `.rw`) leave 0.26em above for the tall ל. Only four files ship; other weights fall to the nearest of these.
 - **IBM Plex Mono** only for real code bits (the terminal line, the business card's small print).
 - **Gveret Levin** only for the one signature: the word typed in the hero, in cobalt.
 - Labels (`.eyebrow`): short Hebrew, medium weight, muted, with a small cobalt square.

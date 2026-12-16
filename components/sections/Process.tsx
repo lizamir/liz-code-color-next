@@ -78,10 +78,10 @@ export default function Process() {
                   key={p.no}
                   style={{ ["--d" as string]: i }}
                 >
-                  <span className="relative text-right tracking-[-0.06em] text-accent-ink [direction:ltr] [font:900_4.4rem/1_var(--font-display)] after:absolute after:end-0 after:text-[1.1rem] after:text-accent after:content-['✦']">
+                  <span className="relative text-right tracking-normal text-accent-ink [direction:ltr] [font:900_4.4rem/1.15_var(--font-head)] after:absolute after:end-0 after:text-[1.1rem] after:text-accent after:content-['✦']">
                     {p.no}
                   </span>
-                  <h3 className="text-[1.35rem] tracking-[-0.03em]">{p.title}</h3>
+                  <h3 className="text-[1.35rem] tracking-[0.01em]">{p.title}</h3>
                   <p className="text-[1rem] text-muted">{p.text}</p>
                 </li>
               ))}

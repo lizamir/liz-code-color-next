@@ -6,7 +6,7 @@ import { cn } from "@/lib/ui/cn";
 const block =
   "case-block reveal grid grid-cols-[220px_1fr] gap-10 border-t border-t-line py-[50px] mobile:grid-cols-[1fr] mobile:gap-[18px] mobile:py-9";
 const heading =
-  "flex [align-self:start] items-baseline gap-3 [font:800_1.5rem/1.1_var(--font-display)] tracking-[-0.03em]";
+  "flex [align-self:start] items-baseline gap-3 [font:800_1.5rem/1.1_var(--font-display)] tracking-[0.01em]";
 const headingNo = "[font:900_0.9rem_var(--font-display)] tracking-[0.1em] text-accent-ink [direction:ltr]";
 
 /** The project's story after the intro: the approach, what was built, and screens when there are any. */
@@ -21,7 +21,7 @@ export default function CaseStory({ p }: { p: Project }) {
           {p.approach.map((a) => (
             <li
               key={a}
-              className="relative rounded-[22px] bg-paper-2 py-5 ps-[74px] pe-6 text-[1.1rem] [counter-increment:a] before:absolute before:start-[22px] before:top-[14px] before:text-accent-ink before:content-[counter(a)] before:[font:900_2rem/1_var(--font-display)]"
+              className="relative rounded-[22px] bg-paper-2 py-5 ps-[74px] pe-6 text-[1.1rem] [counter-increment:a] before:absolute before:start-[22px] before:top-[14px] before:text-accent-ink before:content-[counter(a)] before:[font:900_2rem/1.1_var(--font-head)]"
             >
               {a}
             </li>
@@ -45,7 +45,7 @@ export default function CaseStory({ p }: { p: Project }) {
                 </svg>
               </span>
               <div className="grid gap-1 text-right">
-                <h3 className="text-[1.08rem] leading-snug tracking-[-0.02em]">{h.title}</h3>
+                <h3 className="text-[1.08rem] leading-snug tracking-[0.01em]">{h.title}</h3>
                 <p className="text-[0.98rem] leading-normal text-muted">{h.text}</p>
               </div>
             </li>
