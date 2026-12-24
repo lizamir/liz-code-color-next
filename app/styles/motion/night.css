@@ -1,0 +1,294 @@
+/* ───────────── Homepage motion: the wall, the shop sign, the clock, the layers ───────────── */
+
+/* A slot is a lit window at night and a booking in the morning */
+.slot {
+  background: var(--slot-off);
+  border: 1.5px solid var(--line);
+  transition:
+    background 0.6s var(--ease-out) var(--d, 0s),
+    border-color 0.6s var(--d, 0s),
+    color 0.4s var(--d, 0s);
+}
+.slot[data-on],
+.slot[data-touch] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+/* lights up at once under the pointer, fades slowly after it */
+.slot[data-touch] {
+  transition-duration: 0.08s;
+  transition-delay: 0s;
+}
+
+/* The shop sign: two strings and a board. It swings once and rests. */
+.shop-sign {
+  transform-origin: 50% 0;
+}
+.shop-sign::before {
+  content: "";
+  display: block;
+  height: var(--string, 90px);
+  margin-inline: 24%;
+  background: var(--ink);
+  clip-path: polygon(50% 0, 52% 0, 100% 100%, 97% 100%, 51% 5%, 3% 100%, 0 100%, 48% 0);
+}
+/* the homepage lights windows instead of chasing the pointer with a ring */
+body:has([data-hour]) .cursor {
+  display: none;
+}
+/* on the homepage the accessibility button sits where lines end, above WhatsApp; on phones it hugs the edge */
+body:has([data-hour]) .a11y {
+  inset-block-end: 20px;
+  inset-inline: auto 22px;
+  transition: translate 0.35s var(--ease-out);
+}
+@media (min-width: 901px) {
+  body:has(.wa-float[data-show]) .a11y {
+    translate: 0 -70px;
+  }
+}
+body:has([data-hour]) .a11y-panel {
+  inset-inline: auto 0;
+}
+@media (max-width: 900px) {
+  body:has([data-hour]) .a11y {
+    inset-block-end: 10px;
+    inset-inline: 4px auto;
+  }
+  body:has([data-hour]) .a11y-panel {
+    inset-inline: 6px auto;
+  }
+  body:has([data-hour]) .a11y-fab {
+    width: 44px;
+    height: 44px;
+  }
+}
+.shop-sign > div {
+  position: relative;
+  transition: rotate 0.7s var(--ease-out);
+}
+.shop-sign > div::before,
+.shop-sign > div::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #151a2e;
+}
+.shop-sign > div::before {
+  left: 23%;
+}
+.shop-sign > div::after {
+  right: 23%;
+}
+.shop-sign[data-swing] {
+  animation: sign-swing 2.6s var(--ease-out) both;
+}
+@keyframes sign-swing {
+  0% {
+    rotate: 9deg;
+  }
+  30% {
+    rotate: -6deg;
+  }
+  55% {
+    rotate: 3deg;
+  }
+  78% {
+    rotate: -1.3deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+/* New words on the board: it flips over its strings */
+.sign-flip {
+  animation: sign-flip 0.7s var(--ease-out);
+}
+@keyframes sign-flip {
+  from {
+    transform: perspective(700px) rotateX(-95deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* The night warms into dawn over the last stretch of the clock (--t, 0 to 1) */
+.night-sky {
+  background: color-mix(in srgb, #2b3fd6 calc(var(--t, 0) * 100%), #0e1124);
+}
+
+/* One booking, taken apart: five sheets in space. --open spreads them, the active one slides out. */
+.sheets {
+  perspective: 1500px;
+}
+.sheets > div:first-child {
+  transform-style: preserve-3d;
+  transform: rotateX(54deg) rotateZ(-24deg);
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #151a2e;
+  background: #fbf9f4;
+  color: #151a2e;
+  transform: translateZ(calc((2 - var(--i)) * max(0.07, var(--open, 1)) * var(--gap, 92px)));
+  transition:
+    background 0.35s,
+    color 0.35s,
+    translate 0.6s var(--ease-out);
+}
+.sheet[data-on] {
+  background: #ffc83d;
+  translate: 24% 0;
+}
+
+/* Calendar pages: each one is pinned, and shrinks a little as the next one lands on it */
+.page-card {
+  transform-origin: 50% 0;
+  scale: calc(1 - var(--under, 0) * 0.06);
+}
+
+/* Big numerals climb out of their slot */
+.climb > * {
+  transition: translate 0.9s var(--ease-out);
+}
+.js .climb:not([data-in="on"]) > * {
+  translate: 0 105%;
+}
+
+/* Windows that light up: on the recruiters' path when they scroll in, in the opening one after the other */
+@media (prefers-reduced-motion: no-preference) {
+  .lights-up {
+    transition: background-color 0.8s var(--ease-out) 0.25s;
+  }
+  .js:not(.a11y-nomotion) [data-in]:not([data-in="on"]) > .lights-up {
+    background-color: var(--slot-off) !important;
+  }
+  html:not(.a11y-nomotion) .lights-on {
+    animation: lights-on 0.7s var(--ease-out) calc(0.5s + var(--i) * 0.28s) backwards;
+  }
+}
+@keyframes lights-on {
+  from {
+    background-color: var(--slot-off);
+  }
+}
+
+/* The photo starts in night light and ends in the morning */
+.photo-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #ffd98a, #7f88c4 85%);
+  mix-blend-mode: multiply;
+  opacity: calc(1 - var(--p, 0));
+}
+
+/* The closing wordmark hops in letter by letter, and the slot lights last */
+.hop span {
+  display: inline-block;
+  transition: translate 0.7s var(--ease-spring) calc(var(--i) * 45ms);
+}
+.js .hop:not([data-in="on"]) span {
+  translate: 0 110%;
+}
+
+/* The loader: the slot of the logo lights up, then the page is there. Pure CSS, so it can never get stuck. */
+.night-loader {
+  visibility: hidden;
+  animation: loader-out 0.95s linear;
+}
+.night-loader rect:last-child {
+  animation: loader-slot 0.55s var(--ease-out) both;
+}
+@keyframes loader-out {
+  0%,
+  72% {
+    visibility: visible;
+    opacity: 1;
+  }
+  100% {
+    visibility: visible;
+    opacity: 0;
+  }
+}
+@keyframes loader-slot {
+  from {
+    fill: #2f3869;
+  }
+  to {
+    fill: #ffc83d;
+  }
+}
+
+/* The chosen service: cobalt pours in from the start side, like ink filling the row */
+.flood::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #2b3fd6;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 0.6s var(--ease-out);
+}
+.flood[data-on]::before {
+  transform: none;
+}
+.flow-light {
+  animation: flow-light 0.5s var(--ease-out) both;
+}
+@keyframes flow-light {
+  from {
+    background: #2334b4;
+  }
+}
+
+/* A page is pinned only where a whole page fits on the screen, so nothing can hide under the next one */
+@media (min-width: 901px) and (min-height: 760px), (max-width: 480px) and (min-height: 800px) {
+  .page-pin {
+    position: sticky;
+    top: calc(24px + var(--i) * 14px);
+  }
+}
+
+/* Buttons inside the hours start bare; the utilities dress them */
+[data-hour] button {
+  background: none;
+  border: 0;
+}
+
+/* The question being read gets its light */
+.ask::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.35em;
+  width: 17px;
+  height: 25px;
+  border: 2px solid var(--accent);
+  border-radius: 26%/18%;
+  transition: background 0.4s;
+}
+.ask[data-on]::before {
+  background: var(--accent);
+}
+
+/* The logo's slot closes the wordmark, and lights after the last letter lands */
+.slot-last {
+  background: #ffc83d;
+  transition:
+    translate 0.7s var(--ease-spring) calc(var(--i) * 45ms),
+    background 0.5s 1.5s !important;
+}
+html.a11y-nomotion .slot-last {
+  transition: none !important;
+}
+.js .hop:not([data-in="on"]) .slot-last {
+  background: #2334b4;
+}

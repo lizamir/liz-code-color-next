@@ -1,6 +1,5 @@
 import AutomationIntro from "./AutomationIntro";
 import AutomationSteps from "./AutomationSteps";
-import BotTry from "./BotTry";
 import FlowLab from "./FlowLab";
 import UseCases from "./UseCases";
 
@@ -16,7 +15,6 @@ export default function Automation({ dev = false }: { dev?: boolean }) {
     >
       <div className="container">
         <AutomationIntro dev={dev} />
-        <BotTry dev={dev} />
         <UseCases dev={dev} />
         {dev && <FlowLab />}
         <AutomationSteps dev={dev} />

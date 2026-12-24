@@ -16,7 +16,7 @@ export default function CaseStage({ p }: { p: Project }) {
   const [first, ...rest] = parts;
   const latin = /[a-z]/i.test(p.title);
   return (
-    <section className="cs-stage" data-scrub="0 0" data-scrub-rest="0" aria-labelledby="cs-title">
+    <section className="cs-stage" data-hour="night" data-scrub="0 0" data-scrub-rest="0" aria-labelledby="cs-title">
       <div className="cs-field" aria-hidden="true">
         <div className="cs-plane">
           {COLUMNS.map((kind, c) => (
@@ -39,7 +39,7 @@ export default function CaseStage({ p }: { p: Project }) {
       </div>
       <div className="cs-veil" aria-hidden="true" />
 
-      <div className="cs-copy container">
+      <div className="cs-copy">
         <Link className="cs-back" href="/#work">
           <Arrow dir="right" size={16} /> כל העבודות
         </Link>
@@ -49,7 +49,7 @@ export default function CaseStage({ p }: { p: Project }) {
         <p className="cs-kicker">{p.kicker}</p>
       </div>
 
-      <dl className="cs-meta container">
+      <dl className="cs-meta">
         <div>
           <dt>תפקיד</dt>
           <dd>{p.role.join(", ")}</dd>

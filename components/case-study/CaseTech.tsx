@@ -1,34 +1,41 @@
 import Link from "next/link";
 import type { Project } from "@/content";
-import Arrow from "@/components/ui/Arrow";
-import Tags from "@/components/ui/Tags";
+import { quietLink } from "@/components/night/look";
 
 /** The technical details, folded at the end of the page: stack, link to the code, and the technical page. */
 export default function CaseTech({ stack, code }: { stack: string[]; code?: Project["links"][number] }) {
   return (
-    <details className="reveal mt-[30px] rounded-[26px] border-2 border-dashed border-line bg-card px-[26px]">
-      <summary className="flex cursor-pointer items-center gap-[14px] py-[22px] [font:800_1.15rem/1.3_var(--font-display)] [list-style:none] [&::-webkit-details-marker]:hidden">
-        <span
-          className="rounded-[10px] bg-ink px-2.5 py-[7px] text-on-ink [font:700_0.85rem/1_ui-monospace,'SF_Mono',Menlo,monospace]"
-          dir="ltr"
-        >
-          {"</>"}
-        </span>
-        הצד הטכני, למפתחים ולמגייסים
-      </summary>
-      <div className="grid gap-[18px] pb-6">
-        <Tags items={stack} label="טכנולוגיות" ltrItems />
-        <div className="flex flex-wrap gap-6">
-          {code && (
-            <a className="text-link" href={code.href} target="_blank" rel="noreferrer">
-              {code.label} <Arrow dir="out" />
-            </a>
-          )}
-          <Link className="text-link" href="/dev/">
-            לעמוד המקצועי <Arrow dir="in" />
-          </Link>
+    <div data-hour="day" className="px-[clamp(18px,4vw,64px)] py-[clamp(60px,8vw,120px)]">
+      <details className="group/t border-y-2 border-line">
+        <summary className="flex cursor-pointer items-center gap-4 py-7 font-heading text-[length:clamp(1.4rem,2.4vw,2.2rem)] font-black [list-style:none] [&::-webkit-details-marker]:hidden">
+          <i
+            aria-hidden="true"
+            className="block aspect-[0.7] w-[0.62em] rounded-[26%/18%] border-2 border-accent [transition:background_0.2s] group-open/t:bg-accent group-hover/t:bg-accent"
+          />
+          הצד הטכני, למפתחים ולמגייסים
+        </summary>
+        <div className="grid gap-5 pb-8">
+          <ul
+            aria-label="טכנולוגיות"
+            dir="ltr"
+            className="m-0 flex list-none flex-wrap justify-end gap-x-[1.1em] gap-y-1 p-0 text-[length:clamp(1.2rem,2vw,1.8rem)] font-bold"
+          >
+            {stack.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-x-7 gap-y-2">
+            {code && (
+              <a className={quietLink} href={code.href} target="_blank" rel="noreferrer">
+                {code.label}
+              </a>
+            )}
+            <Link className={quietLink} href="/dev/">
+              לעמוד המקצועי
+            </Link>
+          </div>
         </div>
-      </div>
-    </details>
+      </details>
+    </div>
   );
 }

@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PROJECTS.map((p) => ({ url: `${SITE.url}/work/${p.slug}/`, lastModified: now, priority: 0.8 })),
     { url: `${SITE.url}/dev/`, lastModified: now, priority: 0.7 },
     { url: `${SITE.url}/resume/`, lastModified: now, priority: 0.6 },
-    { url: `${SITE.url}/demos/ganli/`, lastModified: now, priority: 0.7 },
     { url: `${SITE.url}/accessibility/`, lastModified: now, priority: 0.2 },
   ];
 }

@@ -7,19 +7,16 @@ export const telegramBot: Project = {
   title: "AI AGENT · TELEGRAM",
   kicker: "סוכן שירות לקוחות ב‑n8n",
   summary:
-    "בוט טלגרם לקליניקת קוסמטיקה שעונה מתוך המידע של העסק, בודק זמינות ביומן גוגל, קובע תורים באישור ומעביר פניות במייל. אפשר לדבר איתו עכשיו.",
+    "בוט טלגרם לקליניקת קוסמטיקה שעונה מתוך המידע של העסק, בודק זמינות ביומן גוגל, קובע תורים באישור ומעביר פניות במייל.",
   categories: ["ai"],
   year: "2026",
   role: ["אפיון", "בניית סוכן AI", "אוטומציה", "כתיבת הנחיות"],
   stack: ["n8n", "Telegram", "Claude (OpenRouter)", "Google Calendar", "Google Sheets", "Gmail"],
   archived: true,
   cover: "/mock/bot-d.webp",
-  coverAlt: "עמוד הבוט: כותרת ״סוכן שירות לקוחות שעובד 24/7 בטלגרם״ עם קוד QR",
+  coverAlt: "עמוד הבוט: כותרת ״סוכן שירות לקוחות שעובד 24/7 בטלגרם״ ולידה דוגמה לשיחה",
   tone: "teal",
-  links: [
-    { href: "https://t.me/liz_cosmetic_bot", label: "לשיחה עם הבוט", external: true },
-    { href: "/demos/bot.html", label: "איך הוא בנוי" },
-  ],
+  links: [{ href: "/demos/bot.html", label: "איך הוא בנוי" }],
   challenge:
     "קליניקה קטנה מקבלת את אותן שאלות שוב ושוב, ותיאום תורים בהודעות לוקח שעות. צריך עוזר שעונה נכון, לא ממציא מחירים, ולא קובע תור שלא באמת פנוי.",
   approach: [

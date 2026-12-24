@@ -33,6 +33,21 @@
   display: grid;
   gap: 12px;
   border: 2px solid var(--ink);
+  /* tall text sizes: the panel scrolls inside itself, so its head never leaves the screen */
+  max-height: calc(100svh - 190px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* the panel is always a light card, whatever the hour or mode of the page behind it */
+html .a11y-panel.a11y-panel {
+  color-scheme: light;
+  --ink: #151a2e;
+  --paper-2: #f1eee6;
+  --accent-ink: #2b3fd6;
+}
+html.a11y-contrast .a11y-panel.a11y-panel {
+  --ink: #000;
+  --accent-ink: #14227f;
 }
 .a11y-head {
   display: flex;
@@ -41,8 +56,8 @@
   font: 800 1.25rem var(--font-display);
 }
 .a11y-head button {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   border: 0;
   background: var(--paper-2);
@@ -97,6 +112,9 @@
   border: 0;
   text-decoration: underline;
   padding: 6px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
 @media (max-width: 900px) {
   .a11y {
@@ -111,5 +129,15 @@
 @media (max-width: 900px) {
   .a11y {
     inset-block-end: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 900px) {
+  .a11y {
+    inset-block-end: 12px;
+    inset-inline-start: 10px;
+  }
+  .a11y-fab {
+    width: 46px;
+    height: 46px;
   }
 }

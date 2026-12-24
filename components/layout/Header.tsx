@@ -20,6 +20,8 @@ type Props = {
   base?: string;
   /** the quiet link to the other half of the site (business / recruiters) */
   other?: NavItem;
+  /** false on the homepage: its sections set their own hour, so the bar follows `data-hour` and has no switch */
+  themed?: boolean;
 };
 
 const TO_DEV: NavItem = { href: "/dev/", label: "למגייסים" };
@@ -29,13 +31,14 @@ const bar =
   "pointer-events-auto mx-auto flex w-[min(1320px,100%_-_40px)] items-center justify-between gap-[18px] rounded-[999px] border [padding:10px_12px_10px_24px] [transition:background_0.4s,box-shadow_0.4s] tablet:[padding:8px_10px_8px_20px]";
 const barClosed =
   "border-line bg-[rgba(255,255,255,0.88)] text-ink shadow-[0_14px_40px_-24px_rgba(16,16,16,0.6)] [backdrop-filter:blur(16px)_saturate(1.3)] night:bg-[rgba(24,13,18,0.88)] mobile:[backdrop-filter:none]";
+const barHour = "border-line bg-paper text-ink";
 const barOpen = "border-transparent bg-transparent text-white [box-shadow:none] [backdrop-filter:none]";
 const navLink =
-  "relative z-1 rounded-[999px] py-2.5 [font:700_0.98rem/1_var(--font-display)] [transition:background_0.2s,color_0.2s]";
+  "relative z-1 rounded-[999px] py-[14px] [font:700_0.98rem/1_var(--font-display)] [transition:background_0.2s,color_0.2s]";
 const burgerLine = "block h-[2.5px] w-[22px] rounded-[2px] [transition:transform_0.35s_var(--ease-out),opacity_0.2s]";
 
 /** The floating top bar: logo, menu, day/night switch, WhatsApp, and the burger on phones. */
-export default function Header({ home = true, nav = NAV, base = "/", other = TO_DEV }: Props) {
+export default function Header({ home = true, nav = NAV, base = "/", other = TO_DEV, themed = true }: Props) {
   const [open, setOpen] = useState(false);
   const burger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -59,8 +62,14 @@ export default function Header({ home = true, nav = NAV, base = "/", other = TO_
         hidden && !open && "[transform:translateY(-140%)]",
       )}
     >
-      <div className={cn(bar, open ? barOpen : barClosed)}>
-        <Link className={brandLink} href="/" aria-label="Liz Code and Color, לדף הבית">
+      <div
+        className={cn(
+          bar,
+          open ? barOpen : themed ? barClosed : barHour,
+          !themed && "w-[calc(100%_-_2*clamp(18px,4vw,64px))]",
+        )}
+      >
+        <Link className={brandLink} href="/" aria-label="Liz Code & Color, לדף הבית">
           <Logo />
         </Link>
         <nav className="nav-desktop relative flex gap-[2px] tablet:hidden" aria-label="ניווט ראשי">
@@ -85,7 +94,7 @@ export default function Header({ home = true, nav = NAV, base = "/", other = TO_
           </Link>
         </nav>
         <div className="flex items-center gap-2.5 tablet:hidden">
-          <ThemePicker />
+          {themed && <ThemePicker />}
           <a className="btn btn-wa btn-sm" href={SITE.whatsapp} target="_blank" rel="noreferrer">
             <WhatsAppIcon size={18} /> דברו איתי בוואטסאפ
           </a>
@@ -101,23 +110,17 @@ export default function Header({ home = true, nav = NAV, base = "/", other = TO_
         >
           <span
             aria-hidden="true"
-            className={cn(
-              burgerLine,
-              open ? "[transform:translateY(7.5px)_rotate(45deg)] bg-ink" : "bg-white night:bg-on-ink",
-            )}
+            className={cn(burgerLine, open ? "[transform:translateY(7.5px)_rotate(45deg)] bg-on-ink" : "bg-on-ink")}
           />
-          <span aria-hidden="true" className={cn(burgerLine, open ? "bg-ink opacity-0" : "bg-white night:bg-on-ink")} />
+          <span aria-hidden="true" className={cn(burgerLine, open ? "bg-on-ink opacity-0" : "bg-on-ink")} />
           <span
             aria-hidden="true"
-            className={cn(
-              burgerLine,
-              open ? "[transform:translateY(-7.5px)_rotate(-45deg)] bg-ink" : "bg-white night:bg-on-ink",
-            )}
+            className={cn(burgerLine, open ? "[transform:translateY(-7.5px)_rotate(-45deg)] bg-on-ink" : "bg-on-ink")}
           />
         </button>
       </div>
 
-      <MobileMenu open={open} menuRef={menu} nav={nav} other={other} href={href} onNav={onNav} />
+      <MobileMenu open={open} menuRef={menu} nav={nav} other={other} href={href} onNav={onNav} themed={themed} />
     </header>
   );
 }

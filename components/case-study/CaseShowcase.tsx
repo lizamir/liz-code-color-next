@@ -28,7 +28,7 @@ function Phone({ p, className }: { p: Project; className?: string }) {
 export default function CaseShowcase({ p }: { p: Project }) {
   const desk = `/mock/${p.mock}-d.webp`;
   return (
-    <section className="cx" aria-label={`המסכים של ${p.title}`}>
+    <section className="cx" data-hour="dawn" aria-label={`המסכים של ${p.title}`}>
       <div className="cx-grid">
         <figure className="cx-tile cx-wall" data-scrub="1 0.2">
           <div className="cx-light" aria-hidden="true" />

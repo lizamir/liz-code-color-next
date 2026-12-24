@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { SITE } from "@/content";
 import { intlPhone } from "@/lib/format";
 
@@ -31,7 +32,21 @@ export const JSON_LD = {
         "MuleSoft",
         "Web accessibility",
       ],
-      alumniOf: { "@type": "EducationalOrganization", name: "B.Sc. Electrical and Electronics Engineering" },
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "degree",
+        name: "B.Sc. Electrical and Electronics Engineering",
+      },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE.url}/#business`,
+      name: SITE.name,
+      url: SITE.url,
+      logo: `${SITE.url}/icon.svg`,
+      email: `mailto:${SITE.email}`,
+      founder: { "@id": `${SITE.url}/#liz` },
+      areaServed: "IL",
     },
     {
       "@type": "WebSite",
@@ -43,3 +58,36 @@ export const JSON_LD = {
     },
   ],
 };
+
+const CARD = {
+  url: "/og-card.png",
+  width: 1200,
+  height: 630,
+  alt: "כרטיס הביקור של ליז חג׳ג׳: מפתחת Full-Stack, יישום AI ואוטומציות",
+};
+
+/** Title, description, canonical and link preview of an inner page. A page-level openGraph replaces the layout's
+ *  whole object, so everything is repeated here. */
+export function pageMeta(
+  title: string,
+  description: string,
+  path: string,
+  image: { url: string; width: number; height: number; alt: string } = CARD,
+): Metadata {
+  const shared = `${title} | ${SITE.person}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      locale: "he_IL",
+      siteName: SITE.name,
+      title: shared,
+      description,
+      url: path,
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title: shared, description, images: [image.url] },
+  };
+}

@@ -76,3 +76,8 @@ export function useMotionOff(): boolean {
   );
   return s.motion || os;
 }
+
+/** The same answer outside React, for code that runs on a click. */
+export function motionOffNow(): boolean {
+  return read().motion || matchMedia("(prefers-reduced-motion: reduce)").matches;
+}

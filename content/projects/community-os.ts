@@ -5,7 +5,7 @@ export const communityOs: Project = {
   mock: "community",
   no: "09",
   title: "COMMUNITY OS",
-  kicker: "לוח בקרה לפעילות קהילתית",
+  kicker: "לוח בקרה לפעילות קהילתית, עם נתוני הדגמה",
   summary: "תקציב, השתתפות ושעות התנדבות בתמונה אחת: פילוחים אינטראקטיביים, גרפים ותובנות שמחושבים יחד.",
   categories: ["web"],
   year: "2026",

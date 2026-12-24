@@ -1,56 +1,45 @@
 import Header from "@/components/layout/Header";
-import Hero from "@/components/sections/Hero";
-import Ribbon from "@/components/sections/Ribbon";
-import ForWho from "@/components/sections/ForWho";
-import Services from "@/components/sections/Services";
-import Work from "@/components/sections/Work";
-import BrandWorlds from "@/components/features/brand-worlds/BrandWorlds";
-import Automation from "@/components/features/automation/Automation";
-import Testimonials from "@/components/sections/Testimonials";
-import Process from "@/components/sections/Process";
-import About from "@/components/sections/About";
-import Faq from "@/components/sections/Faq";
-import Contact from "@/components/sections/Contact";
-import Footer from "@/components/layout/Footer";
+import NavPill from "@/components/night/NavPill";
 import Reveal from "@/components/motion/Reveal";
-import ScrollProgress from "@/components/layout/ScrollProgress";
-import Motion from "@/components/motion/Motion";
-import BottomNav from "@/components/layout/BottomNav";
-import Lammy from "@/components/features/lammy/Lammy";
-import WorkStack from "@/components/features/work-stack/WorkStack";
-import ScrollFx from "@/components/motion/ScrollFx";
+import Behind from "@/components/night/Behind";
+import Closing from "@/components/night/Closing";
+import GanliSystem from "@/components/night/GanliSystem";
+import Hero from "@/components/night/Hero";
+import HowAndWho from "@/components/night/HowAndWho";
+import Morning from "@/components/night/Morning";
+import NightLoader from "@/components/night/NightLoader";
+import OneNight from "@/components/night/OneNight";
+import Questions from "@/components/night/Questions";
+import Services from "@/components/night/Services";
+import WhatsAppFloat from "@/components/night/WhatsAppFloat";
+import Words from "@/components/night/Words";
+import WorkPages from "@/components/night/WorkPages";
 
-/** The business site: what I build for business owners, in their words. The technical side lives on /dev/. */
+/** The business site: one night in a closed business, from the last window to a full calendar in the morning.
+ *  Each section says which hour it is (data-hour) and its colors follow. The technical side lives on /dev/. */
 export default function Home() {
   return (
     <>
-      <div className="grain" aria-hidden="true" />
-      <ScrollProgress />
-      <Header />
-      <main id="main" className="curtain-host">
+      <NightLoader />
+      <div data-hour="night">
+        <Header themed={false} />
+      </div>
+      <main id="main">
         <Hero />
-        {/* everything after the hero slides over it like a curtain (lib/scroll-fx/curtain) */}
-        <div className="curtain">
-          <WorkStack />
-          <Ribbon />
-          <ForWho />
-          <Services />
-          <Work />
-          <BrandWorlds />
-          <Automation />
-          <Testimonials />
-          <Process />
-          <About />
-          <Faq />
-          <Contact />
-        </div>
+        <OneNight />
+        <Behind />
+        <Morning />
+        <Services />
+        <GanliSystem />
+        <WorkPages />
+        <Words />
+        <HowAndWho />
+        <Questions />
       </main>
-      <Footer />
-      <BottomNav />
+      <Closing />
+      <WhatsAppFloat />
+      <NavPill />
       <Reveal />
-      <Motion />
-      <ScrollFx />
-      <Lammy />
     </>
   );
 }

@@ -52,10 +52,24 @@ export default function AccessibilityToolbar() {
       </button>
 
       {open && (
-        <div id="a11y-panel" ref={panel} className="a11y-panel" role="region" aria-label="הגדרות נגישות">
+        <div
+          id="a11y-panel"
+          ref={panel}
+          className="a11y-panel"
+          data-lenis-prevent=""
+          role="region"
+          aria-label="הגדרות נגישות"
+        >
           <div className="a11y-head">
             <b>נגישות</b>
-            <button type="button" onClick={() => setOpen(false)} aria-label="סגירת התפריט">
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                button.current?.focus();
+              }}
+              aria-label="סגירת התפריט"
+            >
               ✕
             </button>
           </div>
@@ -65,7 +79,7 @@ export default function AccessibilityToolbar() {
               type="button"
               onClick={() => setA11y({ size: Math.max(0, s.size - 1) as 0 | 1 | 2 | 3 })}
               disabled={s.size === 0}
-              aria-label="הקטנת טקסט"
+              aria-label="א− הקטנת טקסט"
             >
               א−
             </button>
@@ -74,7 +88,7 @@ export default function AccessibilityToolbar() {
               type="button"
               onClick={() => setA11y({ size: Math.min(3, s.size + 1) as 0 | 1 | 2 | 3 })}
               disabled={s.size === 3}
-              aria-label="הגדלת טקסט"
+              aria-label="א+ הגדלת טקסט"
             >
               א+
             </button>
@@ -98,7 +112,13 @@ export default function AccessibilityToolbar() {
             <button type="button" onClick={resetA11y}>
               איפוס
             </button>
-            <Link href="/accessibility/" onClick={() => setOpen(false)}>
+            <Link
+              href="/accessibility/"
+              onClick={() => {
+                setOpen(false);
+                button.current?.focus();
+              }}
+            >
               הצהרת נגישות
             </Link>
           </div>

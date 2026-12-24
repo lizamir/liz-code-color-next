@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import type { EnginePost } from "@/content";
+import { motionOffNow } from "@/lib/stores/a11y";
 import { cn } from "@/lib/ui/cn";
 
 const arrowButton =
-  "absolute top-1/2 z-2 grid h-[38px] w-[38px] [translate:0_-50%] place-items-center rounded-full border-0 bg-white/90 text-ink shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)] disabled:opacity-0 [transition:opacity_0.2s]";
+  "absolute top-1/2 z-2 grid h-[44px] w-[44px] [translate:0_-50%] place-items-center rounded-full border-0 bg-white/90 text-ink shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)] aria-disabled:opacity-0 [transition:opacity_0.2s]";
 
 /**
  * One draft as it would look on Instagram: a swipeable carousel (scroll-snap, plus buttons and dots for mouse
@@ -14,6 +15,8 @@ const arrowButton =
  */
 export default function PostCard({ post }: { post: EnginePost }) {
   const track = useRef<HTMLDivElement>(null);
+  const target = useRef(0); // where the last click is heading, so quick clicks add up
+  const settle = useRef(0);
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const many = post.slides.length > 1;
@@ -24,11 +27,17 @@ export default function PostCard({ post }: { post: EnginePost }) {
     if (!el) return;
     const next = Math.max(0, Math.min(post.slides.length - 1, i));
     // RTL: the first slide is on the right, so later slides sit at negative scroll positions
-    el.scrollTo({ left: -next * el.clientWidth, behavior: "smooth" });
+    target.current = next;
+    el.scrollTo({ left: -next * el.clientWidth, behavior: motionOffNow() ? "auto" : "smooth" });
   };
   const onScroll = () => {
     const el = track.current;
-    if (el) setIndex(Math.round(Math.abs(el.scrollLeft) / el.clientWidth));
+    if (!el) return;
+    const at = Math.round(Math.abs(el.scrollLeft) / el.clientWidth);
+    setIndex(at);
+    // after a swipe the next click starts from the slide the finger stopped on
+    clearTimeout(settle.current);
+    settle.current = window.setTimeout(() => (target.current = at), 180);
   };
 
   return (
@@ -60,6 +69,7 @@ export default function PostCard({ post }: { post: EnginePost }) {
         <div
           ref={track}
           onScroll={onScroll}
+          tabIndex={many ? 0 : undefined}
           className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto [&::-webkit-scrollbar]:hidden"
           role={many ? "group" : undefined}
           aria-roledescription={many ? "קרוסלה" : undefined}
@@ -88,8 +98,8 @@ export default function PostCard({ post }: { post: EnginePost }) {
             <button
               type="button"
               className={cn(arrowButton, "end-3")}
-              onClick={() => go(index + 1)}
-              disabled={index === post.slides.length - 1}
+              onClick={() => go(target.current + 1)}
+              aria-disabled={index === post.slides.length - 1}
               aria-label="לשקף הבא"
             >
               <Chevron flip={false} />
@@ -97,8 +107,8 @@ export default function PostCard({ post }: { post: EnginePost }) {
             <button
               type="button"
               className={cn(arrowButton, "start-3")}
-              onClick={() => go(index - 1)}
-              disabled={index === 0}
+              onClick={() => go(target.current - 1)}
+              aria-disabled={index === 0}
               aria-label="לשקף הקודם"
             >
               <Chevron flip />
@@ -134,14 +144,14 @@ export default function PostCard({ post }: { post: EnginePost }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
-            className="min-h-[40px] border-0 p-0 text-[0.9rem] font-bold text-accent-ink underline underline-offset-4 [background:transparent]"
+            className="min-h-[44px] border-0 p-0 text-[0.9rem] font-bold text-accent-ink underline underline-offset-4 [background:transparent]"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
           >
             {open ? "פחות" : "לכל הטקסט"}
           </button>
           <a
-            className="text-[0.85rem] font-bold text-muted underline-offset-4 hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-1 text-[0.9rem] font-bold text-muted underline-offset-4 hover:underline"
             href={post.source.href}
             target="_blank"
             rel="noreferrer"

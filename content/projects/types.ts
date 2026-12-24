@@ -19,13 +19,25 @@ export type Project = {
   featured?: boolean;
   /** Kept for the CV and its own page, but left out of the public work list. */
   archived?: boolean;
+  /** shown instead of a live link while the site waits for launch */
+  soon?: string;
   links: { href: string; label: string; external?: boolean }[];
   challenge: string;
   approach: string[];
   highlights: { title: string; text: string }[];
   gallery?: { src: string; alt: string; w: number; h: number }[];
   /** A recorded demo shown at the top of the project page instead of the device mockup. */
-  demo?: { src: string; still: string; alt: string; w: number; h: number; href: string; caption: string };
+  demo?: {
+    chat: { src: string; still: string; w: number; h: number };
+    src: string;
+    still: string;
+    alt: string;
+    w: number;
+    h: number;
+    href: string;
+    caption: string;
+    sides: string;
+  };
   /** A project-specific section on its page (components/features/<showcase>). */
   showcase?: "content-engine";
   /** When set, the project opens the CV as a highlighted lead project. */

@@ -6,7 +6,7 @@ export const maagalStudio: Project = {
   mock: "maagal",
   no: "02",
   title: "MAAGAL · STUDIO",
-  kicker: "אתר לסטודיו פילאטיס ואימונים",
+  kicker: "אתר לסטודיו פילאטיס ואימונים, מותג הדגמה",
   summary:
     "טבעת של שמונה אימונים שמסתובבת: כל עיגול מחליף את המסך לעולם של האימון, עם סרטון תמונות וקביעת שיעור בוואטסאפ.",
   categories: ["brand", "web"],

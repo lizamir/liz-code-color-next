@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/siteHead";
 import { notFound } from "next/navigation";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+import Closing from "@/components/night/Closing";
+import WhatsAppFloat from "@/components/night/WhatsAppFloat";
 import Reveal from "@/components/motion/Reveal";
-import ScrollProgress from "@/components/layout/ScrollProgress";
 import { PROJECTS, SHOWCASE } from "@/content";
-import CaseCta from "@/components/case-study/CaseCta";
 import CaseDemo from "@/components/case-study/CaseDemo";
 import CaseLive from "@/components/case-study/CaseLive";
 import CaseIntro from "@/components/case-study/CaseIntro";
@@ -29,18 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = PROJECTS.find((x) => x.slug === slug);
   if (!p) return {};
-  const title = `${p.title}: ${p.kicker}`;
-  return {
-    title,
-    description: p.summary,
-    alternates: { canonical: `/work/${p.slug}/` },
-    openGraph: {
-      title,
-      description: p.summary,
-      url: `/work/${p.slug}/`,
-      images: [{ url: p.cover, width: 1600, height: 1000, alt: p.coverAlt }],
-    },
-  };
+  return pageMeta(`${p.title}: ${p.kicker}`, p.summary, `/work/${p.slug}/`, {
+    url: p.cover,
+    width: 1600,
+    height: 1000,
+    alt: p.coverAlt,
+  });
 }
 
 /** A project page: story first, technical details folded at the end. */
@@ -62,32 +56,26 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <>
-      <ScrollProgress />
-      <Header home={false} />
+      <div data-hour="night">
+        <Header home={false} themed={false} />
+      </div>
       <main id="main">
         <CaseStage p={p} />
-        <div className="cs-sheet">
-          <CaseIntro p={p} links={links} />
-          {p.demo ? (
-            <div className="container">
-              <CaseDemo demo={p.demo} />
-            </div>
-          ) : null}
-          <CaseShowcase p={p} />
-          {live && <CaseLive href={live.href} title={p.title} />}
-
-          <div className="container pb-10">
-            <CaseStory p={p} />
-            {p.showcase === "content-engine" && <ContentEngine />}
-            <CaseTech stack={p.stack} code={code} />
+        <CaseIntro p={p} links={links} />
+        {p.demo && <CaseDemo demo={p.demo} />}
+        <CaseShowcase p={p} />
+        {live && <CaseLive href={live.href} title={p.title} mock={p.mock} />}
+        <CaseStory p={p} />
+        {p.showcase === "content-engine" && (
+          <div data-hour="day" className="flow-root pb-[clamp(60px,8vw,120px)]">
+            <ContentEngine />
           </div>
-
-          <CaseNext prev={prev} next={next} />
-        </div>
-
-        <CaseCta />
+        )}
+        <CaseTech stack={p.stack} code={code} />
+        <CaseNext prev={prev} next={next} />
       </main>
-      <Footer home={false} />
+      <Closing base="/" />
+      <WhatsAppFloat />
       <Reveal />
       <ScrollFx />
     </>

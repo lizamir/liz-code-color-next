@@ -48,6 +48,7 @@ export default function FlowDiagram() {
             width={1400}
             height={933}
             sizes="(max-width: 1100px) 92vw, 320px"
+            className="block h-auto w-full"
             loading="lazy"
           />
           <figcaption className="bg-deep-2 px-3 py-2 text-[0.82rem] text-on-deep-2">

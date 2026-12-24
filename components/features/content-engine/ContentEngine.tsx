@@ -1,4 +1,6 @@
 import { ENGINE_POSTS } from "@/content";
+import { edge, giant, room } from "@/components/night/look";
+import { cn } from "@/lib/ui/cn";
 import FlowDiagram from "./FlowDiagram";
 import PostCard from "./PostCard";
 
@@ -10,36 +12,28 @@ export default function ContentEngine() {
   return (
     <>
       <section
-        className="reveal mt-16 grid scroll-mt-[120px] gap-6"
+        className={cn("grid scroll-mt-[60px] gap-[clamp(36px,5vw,80px)]", room)}
         id="engine-flow"
         aria-labelledby="engine-flow-title"
       >
-        <div className="grid gap-2">
-          <p className="eyebrow text-accent-ink">איך המנוע רץ</p>
-          <h2
-            id="engine-flow-title"
-            className="tracking-[0.01em] [font:200_clamp(1.8rem,3.4vw,2.6rem)/1.15_var(--font-display)]"
-          >
-            שתי אוטומציות, <em className="font-bold not-italic">דמות אחת</em>
+        <div className="reveal grid gap-2">
+          <h2 id="engine-flow-title" className={giant}>
+            שתי אוטומציות, דמות אחת.
           </h2>
-          <p className="max-w-[60ch] text-[1.05rem] text-muted">
+          <p className="mt-3 max-w-[60ch] text-[1.2rem] text-muted">
             ערכת המותג רצה פעם אחת ויוצרת את גיליון הדמות. המנוע רץ כל פעם שמפעילים אותו, ומצייר איתו כל שקף.
           </p>
         </div>
         <FlowDiagram />
       </section>
 
-      <section className="mt-16 grid gap-6" aria-labelledby="engine-posts-title">
+      <section className={cn("grid gap-[clamp(36px,5vw,80px)]", edge)} aria-labelledby="engine-posts-title">
         <div className="reveal grid gap-2">
-          <p className="eyebrow text-accent-ink">מה יצא ב-29.11.2026</p>
-          <h2
-            id="engine-posts-title"
-            className="tracking-[0.01em] [font:200_clamp(1.8rem,3.4vw,2.6rem)/1.15_var(--font-display)]"
-          >
-            מה המנוע הכין <em className="font-bold not-italic">ביום אחד</em>
+          <h2 id="engine-posts-title" className={giant}>
+            מה המנוע הכין ביום אחד.
           </h2>
-          <p className="max-w-[60ch] text-[1.05rem] text-muted">
-            ארבע טיוטות משתי הרצות, כמו שהגיעו במייל, לפני עריכה. שתיים מהן קרוסלות של 4 שקפים: אפשר לדפדף.
+          <p className="mt-3 max-w-[60ch] text-[1.2rem] text-muted">
+            ארבע טיוטות משתי הרצות ב־29.11.2026, כמו שהגיעו במייל, לפני עריכה. שתיים מהן קרוסלות של 4 שקפים: אפשר לדפדף.
           </p>
         </div>
         <div className="mx-auto grid w-full max-w-[980px] grid-cols-[repeat(2,minmax(0,1fr))] [align-items:start] gap-6 mobile:grid-cols-[1fr]">

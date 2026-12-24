@@ -13,7 +13,13 @@ function Half({ p, label, dir }: { p: Project; label: string; dir: "prev" | "nex
           {dir === "next" ? <Arrow dir="left" size={22} /> : <Arrow dir="right" size={22} />}
           {label}
         </span>
-        <b dir="ltr">{p.title}</b>
+        <b dir="ltr">
+          {p.title.split(" · ").map((part) => (
+            <span key={part} className="block">
+              {part}
+            </span>
+          ))}
+        </b>
         <small>{p.kicker}</small>
       </span>
     </Link>

@@ -1,52 +1,52 @@
 import Image from "next/image";
 import type { Project } from "@/content";
+import { edge, giant, itemTitle, room, window_ } from "@/components/night/look";
 import { cn } from "@/lib/ui/cn";
 
-// `case-block` stays as the hook for high-contrast mode.
-const block =
-  "case-block reveal grid grid-cols-[220px_1fr] gap-10 border-t border-t-line py-[50px] mobile:grid-cols-[1fr] mobile:gap-[18px] mobile:py-9";
-const heading =
-  "flex [align-self:start] items-baseline gap-3 [font:800_1.5rem/1.1_var(--font-display)] tracking-[0.01em]";
-const headingNo = "[font:900_0.9rem_var(--font-display)] tracking-[0.1em] text-accent-ink [direction:ltr]";
-
-/** The project's story after the intro: the approach, what was built, and screens when there are any. */
+/** The project's story after the intro: the approach, what was built, and screens when there are any.
+ *  `case-block` stays as the hook for high-contrast mode. */
 export default function CaseStory({ p }: { p: Project }) {
   return (
     <>
-      <section className={block} aria-labelledby="c-approach">
-        <h2 id="c-approach" className={heading}>
-          <span className={headingNo}>01</span> הגישה
+      <section data-hour="night" className={cn("case-block", room)} aria-labelledby="c-approach">
+        <h2 id="c-approach" className={giant}>
+          איך ניגשתי לזה.
         </h2>
-        <ol className="grid list-none gap-[14px] p-0 [counter-reset:a]">
-          {p.approach.map((a) => (
+        <ol className="m-0 mt-[clamp(40px,6vw,96px)] grid list-none gap-[clamp(32px,4vw,64px)] p-0">
+          {p.approach.map((a, i) => (
             <li
               key={a}
-              className="relative rounded-[22px] bg-paper-2 py-5 ps-[74px] pe-6 text-[1.1rem] [counter-increment:a] before:absolute before:start-[22px] before:top-[14px] before:text-accent-ink before:content-[counter(a)] before:[font:900_2rem/1.1_var(--font-head)]"
+              className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-[clamp(20px,4vw,72px)] wide:even:ms-[16vw]"
             >
-              {a}
+              <span
+                data-in=""
+                aria-hidden="true"
+                className={cn(
+                  "climb grid w-[clamp(64px,7vw,108px)] place-items-center overflow-hidden bg-paper-2",
+                  window_,
+                )}
+              >
+                <b className="block font-heading text-[length:clamp(3.2rem,6.2vw,5.8rem)] leading-[1.1] font-black text-accent">
+                  {i + 1}
+                </b>
+              </span>
+              <p className="max-w-[52ch] text-[length:clamp(1.15rem,1.7vw,1.6rem)] leading-[1.55]">{a}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className={block} aria-labelledby="c-built">
-        <h2 id="c-built" className={heading}>
-          <span className={headingNo}>02</span> מה נבנה
+      <section data-hour="mist" className={cn("case-block", room)} aria-labelledby="c-built">
+        <h2 id="c-built" className={giant}>
+          מה נבנה.
         </h2>
-        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-3 p-0">
+        <ul className="m-0 mt-[clamp(36px,5vw,80px)] grid list-none grid-cols-2 gap-x-[6vw] gap-y-[clamp(30px,4vw,60px)] p-0 mobile:grid-cols-1">
           {p.highlights.map((h) => (
-            <li key={h.title} className="flex items-start gap-3.5 rounded-[18px] bg-paper-2 px-5 py-[18px]">
-              <span
-                className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-accent text-on-accent"
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-              <div className="grid gap-1 text-right">
-                <h3 className="text-[1.08rem] leading-snug tracking-[0.01em]">{h.title}</h3>
-                <p className="text-[0.98rem] leading-normal text-muted">{h.text}</p>
+            <li key={h.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5">
+              <i aria-hidden="true" className={cn("mt-[0.35em] block w-[clamp(20px,2vw,30px)] bg-accent", window_)} />
+              <div>
+                <h3 className={itemTitle}>{h.title}</h3>
+                <p className="mt-2.5 max-w-[44ch] text-[1.15rem] leading-[1.6] text-muted">{h.text}</p>
               </div>
             </li>
           ))}
@@ -54,18 +54,30 @@ export default function CaseStory({ p }: { p: Project }) {
       </section>
 
       {p.gallery && (
-        <section className={block} aria-labelledby="c-gallery">
-          <h2 id="c-gallery" className={heading}>
-            <span className={headingNo}>03</span> מבפנים
+        <section
+          data-hour="day"
+          className={cn("case-block pt-[clamp(80px,11vw,168px)]", edge)}
+          aria-labelledby="c-gallery"
+        >
+          <h2 id="c-gallery" className={giant}>
+            מבפנים.
           </h2>
-          <div className="grid grid-cols-[1fr_1fr] [align-items:start] gap-[18px] mobile:grid-cols-[1fr]">
-            {p.gallery.map((g) => (
+          {/* a wide screen, then a pair: the first image of every three takes the full row */}
+          <div
+            className={cn(
+              "mt-[clamp(36px,5vw,80px)] grid items-start gap-[clamp(14px,2vw,32px)] mobile:grid-cols-1",
+              // a phone screen next to a wide one: the columns follow the two ratios, so both end on one line
+              p.gallery.some((g) => g.w < g.h) ? "grid-cols-[1.6fr_0.462fr]" : "grid-cols-2",
+            )}
+          >
+            {p.gallery.map((g, i) => (
               <figure
                 key={g.src}
                 className={cn(
-                  "m-0 overflow-hidden rounded-[22px] border border-line bg-card [&_img]:block [&_img]:h-auto [&_img]:w-full",
-                  g.w < g.h &&
-                    "[grid-column:1] [grid-row:span_2] max-w-[340px] justify-self-center mobile:[grid-row:auto] mobile:max-w-[300px]",
+                  "m-0 overflow-hidden rounded-[22px] bg-card shadow-[0_0_0_1.5px_var(--line)]",
+                  g.w < g.h
+                    ? "mobile:max-w-[320px] mobile:justify-self-center"
+                    : (i % 3 === 0 || (i === p.gallery!.length - 1 && i % 3 === 1)) && "col-span-full",
                 )}
               >
                 <Image
@@ -73,8 +85,9 @@ export default function CaseStory({ p }: { p: Project }) {
                   alt={g.alt}
                   width={g.w}
                   height={g.h}
-                  sizes="(max-width: 900px) 100vw, 50vw"
+                  sizes="(max-width: 900px) 100vw, 92vw"
                   loading="lazy"
+                  className="block h-auto w-full"
                 />
               </figure>
             ))}

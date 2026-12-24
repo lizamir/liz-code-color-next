@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("the business site leads to the technical page", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("רעיונות");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("הסוכן קובע");
   await page.getByRole("link", { name: "למגייסים" }).first().click();
   await expect(page).toHaveURL(/\/dev\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Full‑Stack");
@@ -10,19 +10,20 @@ test("the business site leads to the technical page", async ({ page }) => {
 
 test("the brief writes a ready message", async ({ page }) => {
   await page.goto("/");
-  await page.getByLabel("אתר או דף נחיתה").check({ force: true });
-  await page.getByLabel(/איך קוראים לכם/).fill("דנה");
-  await expect(page.locator("#contact pre")).toContainText("היי ליז, אני דנה.");
-  await expect(page.getByRole("link", { name: "שליחה בוואטסאפ" })).toHaveAttribute("href", /wa\.me.*text=/);
+  await page.getByLabel("יש לי").fill("סטודיו");
+  await page.getByRole("button", { name: "יומן ותזכורות" }).click();
+  await expect(page.locator("#message")).toContainText("היי ליז, יש לי סטודיו, ואני רוצה יומן ותזכורות.");
+  await expect(page.getByRole("link", { name: "לפתוח בוואטסאפ" })).toHaveAttribute("href", /wa\.me.*text=/);
 });
 
-test("night is the default, and the switch to day is remembered", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("data-mode", "night");
-  await page.getByRole("button", { name: "מצב לילה" }).first().click();
-  await expect(page.locator("html")).not.toHaveAttribute("data-mode", "night");
-  await page.reload();
-  await expect(page.locator("html")).not.toHaveAttribute("data-mode", "night");
+test("recruiters see the lead project, every project and the code", async ({ page }) => {
+  await page.goto("/dev/");
+  await expect(page.getByRole("heading", { name: /מוקד/ })).toBeVisible();
+  await expect(page.locator("#dev-projects li")).toHaveCount(7);
+  await expect(page.locator("#dev-projects").getByRole("link", { name: /לקוד של ADIDA/ })).toHaveAttribute(
+    "href",
+    /github\.com\/lizamir\/adida/,
+  );
 });
 
 test("a project page keeps the stack folded at the end", async ({ page }) => {
@@ -61,4 +62,28 @@ test("the phone menu opens and closes with Escape", async ({ page }) => {
   await expect(burger).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("Escape");
   await expect(burger).toHaveAttribute("aria-expanded", "false");
+});
+
+test("a service opens its working example, by keyboard too", async ({ page }) => {
+  await page.goto("/");
+  const booking = page.getByRole("button", { name: "וואטסאפ ויומן" });
+  await booking.focus();
+  await page.keyboard.press("Enter");
+  await expect(booking).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("button", { name: "16:30" }).click();
+  await expect(page.getByText("התור נקבע: יום שלישי, 16:30")).toBeVisible();
+});
+
+test("Ganli shows each role its own screen", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#ganli").getByRole("button", { name: "הורה" }).click();
+  await expect(page.getByRole("img", { name: /המסך של הורה/ })).toBeVisible();
+});
+
+test("the night is readable without motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const time of ["23:47", "01:12", "03:26", "05:04"]) {
+    await expect(page.locator("#night, [aria-labelledby=night-title]").getByText(time, { exact: true })).toBeVisible();
+  }
 });

@@ -11,8 +11,15 @@
   .progress {
     display: none !important;
   }
+  html {
+    color-scheme: light !important;
+  }
   html,
   body {
+    background: #fff !important;
+  }
+  .cv,
+  [data-hour] {
     background: #fff !important;
   }
   a {

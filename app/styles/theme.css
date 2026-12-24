@@ -23,6 +23,22 @@
   --color-idea: var(--idea);
   --color-on-idea: var(--on-idea);
 
+  /* the fixed colours of the homepage's objects (a lit slot, a page, a sheet): they stay the same at every hour */
+  --color-lamp: #ffc83d;
+  --color-cobalt: #2b3fd6;
+  --color-cobalt-deep: #2334b4;
+  --color-cream: #fbf9f4;
+  --color-cream-2: #f3f1ea;
+  --color-navy: #151a2e;
+  --color-dusk: #0e1124;
+  --color-mist: #e8ebfd;
+  --color-slate: #555b72;
+  --color-hair: #cfd3e6;
+  --color-sky: #d5dbff;
+  --color-haze: #b9c0e4;
+  --color-whatsapp: #0e7a3f;
+  --color-device: #0a0c18;
+
   --font-heading: var(--font-head);
   --font-text: var(--font-body);
   --font-handwriting: var(--font-hand-face);

@@ -42,6 +42,10 @@ html.a11y-contrast[data-mode="night"] {
   --accent-ink: #ffd1df;
   --deep: #000;
 }
+html.a11y-contrast [data-hour] {
+  --muted: var(--ink);
+  --line: var(--ink);
+}
 html.a11y-contrast .grain {
   display: none;
 }

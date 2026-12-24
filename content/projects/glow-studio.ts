@@ -5,7 +5,7 @@ export const glowStudio: Project = {
   mock: "glow",
   no: "05",
   title: "GLOW STUDIO",
-  kicker: "אתר לסטודיו ביוטי",
+  kicker: "אתר לסטודיו ביוטי, מותג הדגמה",
   summary: "אתר לסטודיו לטיפוח: אור יום, נייר בהיר ובחירת תחום טיפול שמחליפה את ההסבר במקום.",
   categories: ["brand", "web"],
   year: "2026",

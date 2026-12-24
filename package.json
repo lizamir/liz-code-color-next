@@ -16,7 +16,7 @@
     "check": "npm run lint && npm run typecheck && npm run format:check && npm run test",
     "publish:site": "bash scripts/publish.sh",
     "prepare": "husky",
-    "audit:contrast": "node scripts/a11y-audit.cjs http://localhost:3000 night /,/dev/,/work/content-engine/,/work/glow-studio/,/work/maagal-studio/,/resume/ && node scripts/a11y-audit.cjs http://localhost:3000 day /,/dev/,/work/content-engine/,/work/glow-studio/,/work/maagal-studio/,/resume/"
+    "audit:contrast": "node scripts/a11y-audit.cjs http://localhost:3000 night /,/dev/,/resume/,/accessibility/,/work/adida/,/work/community-os/,/work/content-design/,/work/content-engine/,/work/ganli/,/work/glow-studio/,/work/maagal-studio/,/work/moked/,/work/signature-engine/,/work/telegram-bot/ && node scripts/a11y-audit.cjs http://localhost:3000 day /,/dev/,/resume/,/accessibility/,/work/adida/,/work/community-os/,/work/content-design/,/work/content-engine/,/work/ganli/,/work/glow-studio/,/work/maagal-studio/,/work/moked/,/work/signature-engine/,/work/telegram-bot/"
   },
   "dependencies": {
     "clsx": "^2.1.1",
