@@ -13,6 +13,7 @@ export const contentDesign: Project = {
   role: ["כיוון אמנותי", "עיצוב גרפי", "דפי נחיתה"],
   stack: ["Figma", "Visual identity", "Landing pages"],
   cover: "/work/content-design.webp",
+  coverSize: [1600, 1000],
   coverAlt: "Bold Studio: דף נחיתה לסטודיו קריאייטיב בצבעים בולטים",
   tone: "teal",
   links: [

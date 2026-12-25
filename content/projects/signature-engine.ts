@@ -13,6 +13,7 @@ export const signatureEngine: Project = {
   stack: ["React", "TypeScript", "Node.js", "Express"],
   archived: true,
   cover: "/work/signature-engine.webp",
+  coverSize: [1600, 1000],
   coverAlt: "Signature Engine: עורך חתימות עם טופס ותצוגה חיה",
   tone: "lime",
   links: [

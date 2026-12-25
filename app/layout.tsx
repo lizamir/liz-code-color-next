@@ -36,13 +36,13 @@ const plexMono = IBM_Plex_Mono({
 });
 const hand = Gveret_Levin({ variable: "--font-hand", subsets: ["hebrew", "latin"], weight: "400", display: "swap" });
 
-const TITLE = "Liz Code & Color | אתר, סוכן AI ויומן לעסקים שחיים מתורים";
+const TITLE = "בניית אתרים וסוכני AI לעסקים שחיים מתורים | ליז חג׳ג׳";
 const DESCRIPTION =
   "ליז חג׳ג׳ בונה לעסקים שחיים מתורים אתר, ואת מה שעובד מאחוריו: סוכן AI שעונה ללקוחות, יומן, תזכורות בוואטסאפ ומערכות שלמות.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: TITLE, template: "%s | Liz Code & Color" },
+  title: { default: TITLE, template: `%s | ${SITE.person}` },
   description: DESCRIPTION,
   alternates: { canonical: "/" },
   authors: [{ name: SITE.person, url: SITE.url }],

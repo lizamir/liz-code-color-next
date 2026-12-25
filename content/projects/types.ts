@@ -4,6 +4,8 @@ export type Category = "web" | "ai" | "brand";
 
 export type Project = {
   slug: string;
+  /** a short description for search results, when the summary is too long for one (155 characters) */
+  meta?: string;
   mock: string; // base name of /public/mock/<mock>-d.webp and -m.webp (desktop and phone screenshots)
   no: string;
   title: string;
@@ -15,6 +17,8 @@ export type Project = {
   stack: string[];
   cover: string; // screenshot in /public/work
   coverAlt: string;
+  /** Real pixel size of the cover, when it is not 1440x900. */
+  coverSize?: [number, number];
   tone: "violet" | "pink" | "lime" | "teal" | "sun";
   featured?: boolean;
   /** Kept for the CV and its own page, but left out of the public work list. */

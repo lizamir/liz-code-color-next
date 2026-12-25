@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import ShopSign from "@/components/night/ShopSign";
 import { giant, quietLink } from "@/components/night/look";
 import { cn } from "@/lib/ui/cn";
+
+export const metadata: Metadata = {
+  title: "הדף לא נמצא",
+  robots: { index: false },
+  alternates: { canonical: null },
+};
 
 /** The 404 page: a closed door in a site that is open. */
 export default function NotFound() {
@@ -22,6 +29,9 @@ export default function NotFound() {
           </Link>
           <Link className={quietLink} href="/#work">
             לעבודות
+          </Link>
+          <Link className={quietLink} href="/accessibility/">
+            הצהרת נגישות
           </Link>
         </div>
       </div>

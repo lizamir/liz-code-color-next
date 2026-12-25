@@ -13,6 +13,7 @@ export const communityOs: Project = {
   stack: ["JavaScript", "SVG", "Data visualization", "CSS"],
   archived: true,
   cover: "/work/community-os.webp",
+  coverSize: [1600, 1000],
   coverAlt: "Community OS: לוח בקרה עם מדדי גיוס, שעות התנדבות וגרף תזרים",
   tone: "violet",
   links: [{ href: "/demos/community.html", label: "לפרויקט" }],

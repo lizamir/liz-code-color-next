@@ -5,6 +5,9 @@ import { giant, quietLink, room } from "@/components/night/look";
 
 const lead = PROJECTS.find((p) => p.cv)!;
 
+const BOOKED =
+  "השיחה עם מוקד אחרי האישור: הלקוחה לחצה ״כן, לאשר״, התור נקבע, ומאחורי הקלעים הוא נוסף ליומן של העסק עם מספר אישור.";
+
 /** The project to open first: Moked, with a frame of its real recorded conversation. */
 export default function LeadProject() {
   const [talk, , code] = lead.links;
@@ -38,17 +41,19 @@ export default function LeadProject() {
         <figure className="m-0">
           <div className="rounded-[18px] bg-device p-[10px] shadow-[0_40px_60px_-26px_#0e1124] mobile:mx-auto mobile:max-w-[400px]">
             <Image
-              src={lead.demo!.still}
-              alt={lead.demo!.alt}
-              width={1280}
-              height={720}
+              src="/work/moked-booked.webp"
+              alt={BOOKED}
+              width={1920}
+              height={1081}
+              sizes="(max-width: 900px) 1px, 52vw"
               className="block h-auto w-full rounded-[10px] mobile:hidden"
             />
             <Image
-              src={lead.demo!.chat.still}
-              alt={lead.demo!.alt}
-              width={lead.demo!.chat.w}
-              height={lead.demo!.chat.h}
+              src="/work/moked-booked-chat.webp"
+              alt={BOOKED}
+              width={1000}
+              height={1599}
+              sizes="(max-width: 900px) 380px, 1px"
               className="hidden h-auto w-full rounded-[10px] mobile:block"
             />
           </div>

@@ -6,6 +6,12 @@ html {
   font-size: 100%;
   scroll-behavior: auto;
 }
+/* every section has its own space for the floating bar; phones need a touch more, also when arriving from another page */
+@media (max-width: 900px) {
+  html {
+    scroll-padding-top: calc(4.2rem - 48px); /* grows with the text size, like the bar */
+  }
+}
 html[data-size="1"] {
   font-size: 112.5%;
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/siteHead";
+import { pageMeta, projectLd } from "@/lib/siteHead";
 import { notFound } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Closing from "@/components/night/Closing";
@@ -29,10 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = PROJECTS.find((x) => x.slug === slug);
   if (!p) return {};
-  return pageMeta(`${p.title}: ${p.kicker}`, p.summary, `/work/${p.slug}/`, {
+  return pageMeta(`${p.title}: ${p.kicker}`, p.meta ?? p.summary, `/work/${p.slug}/`, {
     url: p.cover,
-    width: 1600,
-    height: 1000,
+    width: p.coverSize?.[0] ?? 1440,
+    height: p.coverSize?.[1] ?? 900,
     alt: p.coverAlt,
   });
 }
@@ -56,6 +56,7 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectLd(p)) }} />
       <div data-hour="night">
         <Header home={false} themed={false} />
       </div>

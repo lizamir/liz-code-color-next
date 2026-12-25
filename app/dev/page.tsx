@@ -13,7 +13,7 @@ import Toolbox from "@/components/night/dev/Toolbox";
 import { DEV_NAV } from "@/content";
 import { pageMeta } from "@/lib/siteHead";
 
-const TITLE = "למגייסים ולצוותי פיתוח";
+const TITLE = "מפתחת Full‑Stack ו‑AI";
 const DESCRIPTION =
   "ליז חג׳ג׳, מפתחת Full‑Stack, יישום AI ואוטומציות: React, Next.js, TypeScript, Supabase, n8n, סוכני AI ואינטגרציות. פרויקטים, קוד וקורות חיים.";
 

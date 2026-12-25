@@ -10,7 +10,7 @@ export default function ResumeHead() {
         </h1>
         <p className="mt-1 text-accent-ink [font:700_1.2rem_var(--font-display)]">{SITE.role}</p>
       </div>
-      <ul className="grid list-none gap-[2px] p-0 text-[0.95rem] [&_a]:inline-flex [&_a]:min-h-[44px] [&_a]:items-center print:[&_a]:min-h-0">
+      <ul className="grid list-none gap-[2px] p-0 text-[0.95rem] [&_a]:inline-flex [&_a]:min-h-[44px] [&_a]:items-center print:[&_a]:min-h-0 [&_li]:flex [&_li]:min-h-[44px] [&_li]:items-center print:[&_li]:min-h-0">
         <li>
           <bdi>{SITE.phone}</bdi>
         </li>

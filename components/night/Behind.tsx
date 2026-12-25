@@ -106,7 +106,7 @@ export default function Behind() {
             className={cn(
               step,
               motionOff ? "py-7" : [tall, "[transition:opacity_0.4s] mobile:opacity-0"],
-              at >= 0 && i !== at && "wide:opacity-60",
+              at >= 0 && i !== at && "wide:opacity-85",
             )}
           >
             <h3 className="font-heading text-[length:clamp(1.95rem,3.6vw,3.3rem)] leading-[1.1] font-black">

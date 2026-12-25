@@ -20,7 +20,7 @@ export default function SmoothScroll() {
 
   useEffect(() => {
     if (!enabled) return;
-    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, smoothWheel: true, anchors: { offset: -96 } });
+    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, smoothWheel: true, anchors: true });
     window.__lenis = lenis;
     let frame = 0;
     const raf = (t: number) => {

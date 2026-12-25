@@ -2,6 +2,7 @@ import type { Project } from "./types";
 
 export const ganli: Project = {
   slug: "ganli",
+  meta: "אתר ומערכת ניהול למשפחתון גנלי: מסך למנהלת, לצוות ולהורים, עם הרשאות לפי תפקיד, תשלומים ואוטומציות. עם דמו שאפשר לנסות.",
   mock: "ganli",
   no: "03",
   title: "גנלי",
@@ -13,6 +14,7 @@ export const ganli: Project = {
   role: ["מיתוג", "עיצוב UX/UI", "פיתוח Full‑Stack", "נגישות"],
   stack: ["Next.js", "React", "TypeScript", "Supabase (RLS)", "React Three Fiber", "WCAG 2.1 AA"],
   cover: "/work/ganli.webp",
+  coverSize: [1600, 1000],
   coverAlt: "אתר גנלי: קשת עם טירת קוביות עץ תלת ממדית וכותרת ״כאן משחקים, לומדים וגדלים ביחד״",
   tone: "sun",
   featured: true,

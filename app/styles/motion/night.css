@@ -42,10 +42,11 @@ body:has([data-hour]) .a11y {
   inset-inline: auto 22px;
   transition: translate 0.35s var(--ease-out);
 }
-@media (min-width: 901px) {
-  body:has(.wa-float[data-show]) .a11y {
-    translate: 0 -70px;
-  }
+body:has(.wa-float[data-show]) .a11y {
+  translate: 0 -70px;
+}
+body:has(.burger[aria-expanded="true"]) .a11y {
+  visibility: hidden;
 }
 body:has([data-hour]) .a11y-panel {
   inset-inline: auto 0;
@@ -53,10 +54,7 @@ body:has([data-hour]) .a11y-panel {
 @media (max-width: 900px) {
   body:has([data-hour]) .a11y {
     inset-block-end: 10px;
-    inset-inline: 4px auto;
-  }
-  body:has([data-hour]) .a11y-panel {
-    inset-inline: 6px auto;
+    inset-inline: auto 13px;
   }
   body:has([data-hour]) .a11y-fab {
     width: 44px;
@@ -291,4 +289,23 @@ html.a11y-nomotion .slot-last {
 }
 .js .hop:not([data-in="on"]) .slot-last {
   background: #2334b4;
+}
+
+/* The first project opens like a window while it scrolls in */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 901px) {
+    html:not(.a11y-nomotion) .window-open {
+      animation: window-open linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 42%;
+    }
+  }
+}
+@keyframes window-open {
+  from {
+    clip-path: inset(14% 34% round 90px);
+  }
+  to {
+    clip-path: inset(0 round 18px);
+  }
 }

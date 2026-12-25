@@ -6,14 +6,13 @@ export function scrollToHash(hash: string) {
   if (el) scrollToElement(el);
 }
 
-/** Scrolls until the element sits just under the top bar. Jumps when the visitor asked for no motion. */
+/** Scrolls to the element (html's scroll-padding applies). Jumps when the visitor asked for no motion. */
 export function scrollToElement(el: HTMLElement) {
   const lenis = window.__lenis;
   if (lenis) {
     lenis.start();
-    lenis.scrollTo(el, { offset: -96 });
+    lenis.scrollTo(el);
   } else {
-    const top = scrollY + el.getBoundingClientRect().top - 96;
-    scrollTo({ top, behavior: motionOffNow() ? "auto" : "smooth" });
+    el.scrollIntoView({ behavior: motionOffNow() ? "auto" : "smooth" });
   }
 }

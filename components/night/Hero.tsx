@@ -79,7 +79,7 @@ export default function Hero() {
         swing
         title={HERO.sign[0]}
         note={HERO.sign[1]}
-        className="pointer-events-none absolute top-[51svh] left-[8vw] z-2 w-[clamp(210px,min(23vw,42svh),420px)] [--sign:clamp(3.2rem,min(6.9vw,12.5svh),7.6rem)] [--string:11svh] mobile:top-[75svh] mobile:left-[5vw] mobile:w-[44vw] mobile:[--sign:min(13vw,7svh)] mobile:[--string:4svh]"
+        className="pointer-events-none absolute top-[51svh] left-[8vw] z-2 w-[clamp(210px,min(23vw,42svh),420px)] [--sign:clamp(3.2rem,min(6.9vw,12.5svh),7.6rem)] [--string:11svh] mobile:top-[75svh] mobile:left-[17vw] mobile:w-[42vw] mobile:[--sign:min(12vw,6.4svh)] mobile:[--string:4svh] mobile:[&>div]:pt-8 mobile:[&>div]:pb-3 [@media(max-height:480px)]:hidden"
       />
     </section>
   );

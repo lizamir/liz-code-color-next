@@ -2,6 +2,7 @@ import type { Project } from "./types";
 
 export const moked: Project = {
   slug: "moked",
+  meta: "מוקד, סוכן AI בעברית לעסק קטן: עונה ללקוחות מתוך מאגר הידע של העסק, קובע תורים, ועוצר לבקש אישור לפני כל פעולה שמשנה משהו.",
   mock: "moked",
   no: "04",
   title: "MOKED · AI AGENT",

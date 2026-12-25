@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE } from "@/content";
+import type { Project } from "@/content/projects/types";
 import { intlPhone } from "@/lib/format";
 
 // Runs before first paint: marks JS as on (so reveal animations may start hidden) and restores the
@@ -58,6 +59,41 @@ export const JSON_LD = {
     },
   ],
 };
+
+/** The CV page is a profile of the same person. */
+export const PROFILE_LD = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: `${SITE.url}/resume/`,
+  inLanguage: "he",
+  mainEntity: { "@id": `${SITE.url}/#liz` },
+};
+
+/** A project page: a work made by Liz, and its place in the site. */
+export function projectLd(p: Project) {
+  const url = `${SITE.url}/work/${p.slug}/`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        name: p.title,
+        description: p.meta ?? p.summary,
+        url,
+        image: `${SITE.url}${p.cover}`,
+        inLanguage: "he",
+        creator: { "@id": `${SITE.url}/#liz` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE.person, item: `${SITE.url}/` },
+          { "@type": "ListItem", position: 2, name: p.title, item: url },
+        ],
+      },
+    ],
+  };
+}
 
 const CARD = {
   url: "/og-card.png",

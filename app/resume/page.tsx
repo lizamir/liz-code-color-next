@@ -6,7 +6,7 @@ import ResumeExperience from "@/components/resume/ResumeExperience";
 import ResumeFeatured from "@/components/resume/ResumeFeatured";
 import ResumeHead from "@/components/resume/ResumeHead";
 import ResumeProjects from "@/components/resume/ResumeProjects";
-import { pageMeta } from "@/lib/siteHead";
+import { PROFILE_LD, pageMeta } from "@/lib/siteHead";
 
 export const metadata: Metadata = pageMeta(
   "קורות חיים",
@@ -18,6 +18,7 @@ export const metadata: Metadata = pageMeta(
 export default function CV() {
   return (
     <div data-hour="night" className="min-h-[100vh] [padding:24px_16px_80px] print:bg-white print:p-0">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PROFILE_LD) }} />
       <nav
         className="mx-auto mb-[18px] flex max-w-[860px] flex-wrap justify-between gap-3 print:hidden"
         aria-label="פעולות"
@@ -39,6 +40,11 @@ export default function CV() {
         <ResumeExperience />
         <ResumeProjects />
       </main>
+      <footer className="mt-6 text-center print:hidden">
+        <Link className={quietLink} href="/accessibility/">
+          הצהרת נגישות
+        </Link>
+      </footer>
     </div>
   );
 }
