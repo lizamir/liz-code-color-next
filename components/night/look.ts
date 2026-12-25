@@ -7,5 +7,7 @@ export const itemTitle = "font-heading text-[length:clamp(1.55rem,2.4vw,2.3rem)]
 /** the brand's shape: a window at night, a booking in the morning */
 export const window_ = "aspect-[0.7] rounded-[26%/18%]";
 export const mainButton = "btn rounded-[12px] bg-cobalt text-white";
+/** The same button on a dark hour, where cobalt would sink into the background. */
+export const lightButton = "btn rounded-[12px] bg-white text-navy";
 export const quietLink =
   "inline-flex min-h-[50px] min-w-[44px] items-center justify-center gap-2 border-b-2 border-current text-[1.1rem] font-bold [transition:color_0.2s,border-color_0.2s] hover:border-accent hover:text-accent-ink";

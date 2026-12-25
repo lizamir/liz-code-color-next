@@ -64,8 +64,20 @@
   height: clamp(150px, 30svh, 300px);
 }
 .sky-evening {
-  background: linear-gradient(#e8ebfd, #c3caec 28%, #8590cb 55%, #444f97 78%, var(--sky-end, #1a2250));
+  background: linear-gradient(
+    var(--sky-start, #e8ebfd),
+    #c3caec 28%,
+    #8590cb 55%,
+    #444f97 78%,
+    var(--sky-end, #1a2250)
+  );
 }
 .sky-sunrise {
-  background: linear-gradient(#1a2250, #444f97 22%, #8590cb 45%, #d5d5ea 74%, #fbf9f4);
+  background: linear-gradient(
+    var(--sky-start, #1a2250),
+    #444f97 22%,
+    #8590cb 45%,
+    #d5d5ea 74%,
+    var(--sky-end, #fbf9f4)
+  );
 }

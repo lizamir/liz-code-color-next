@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Project } from "@/content";
 import { edge, giant, itemTitle, room } from "@/components/night/look";
+import Sky from "@/components/night/Sky";
 import { cn } from "@/lib/ui/cn";
 
 /** The project's story after the intro: the approach, what was built, and screens when there are any.
@@ -32,6 +33,8 @@ export default function CaseStory({ p }: { p: Project }) {
           ))}
         </ol>
       </section>
+
+      <Sky to="sunrise" start="#0e1124" end="#e8ebfd" />
 
       <section data-hour="mist" className={cn("case-block", room)} aria-labelledby="c-built">
         <h2 id="c-built" className={giant}>

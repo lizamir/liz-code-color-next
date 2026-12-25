@@ -1,12 +1,12 @@
 import type { Project } from "@/content";
-import { giant, mainButton, quietLink, room } from "@/components/night/look";
+import { giant, lightButton, quietLink, room } from "@/components/night/look";
 import { cn } from "@/lib/ui/cn";
 
 /** Right under the stage: what the project is in a few lines, and the way to the live work. */
 export default function CaseIntro({ p, links }: { p: Project; links: Project["links"] }) {
   return (
     <section
-      data-hour="day"
+      data-hour="dusk"
       aria-labelledby="ci-title"
       className={cn(room, "grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-x-[5vw] gap-y-10 mobile:grid-cols-1")}
     >
@@ -22,7 +22,7 @@ export default function CaseIntro({ p, links }: { p: Project; links: Project["li
             {links.map((l, k) => (
               <a
                 key={l.href}
-                className={k === 0 ? mainButton : quietLink}
+                className={k === 0 ? lightButton : quietLink}
                 href={l.href}
                 {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
               >

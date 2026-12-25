@@ -11,7 +11,7 @@ import { useMotionOff } from "@/lib/stores/a11y";
 export default function CaseDemo({ demo }: { demo: NonNullable<Project["demo"]> }) {
   const still = useMotionOff();
   return (
-    <div data-hour="day" className="px-[clamp(18px,4vw,64px)] pb-[clamp(60px,8vw,120px)]">
+    <div data-hour="dusk" className="px-[clamp(18px,4vw,64px)] pb-[clamp(60px,8vw,120px)]">
       <figure className="m-0 mx-auto grid max-w-[1280px] gap-4">
         <a
           href={demo.href}

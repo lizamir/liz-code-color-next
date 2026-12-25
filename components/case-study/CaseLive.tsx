@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { giant, mainButton } from "@/components/night/look";
+import { giant, lightButton, mainButton } from "@/components/night/look";
 import { island } from "@/components/ui/Devices";
 import { useMotionOff } from "@/lib/stores/a11y";
 import { cn } from "@/lib/ui/cn";
@@ -28,7 +28,7 @@ export default function CaseLive({ href, title, mock }: { href: string; title: s
   // a folder link points at its index page, so the frame works on any static server
   const src = href.endsWith("/") ? `${href}index.html` : href;
   return (
-    <section className="cl px-[clamp(18px,4vw,64px)]" data-hour="mist" aria-labelledby="cl-title">
+    <section className="cl px-[clamp(18px,4vw,64px)]" data-hour="dusk" aria-labelledby="cl-title">
       <div className="cl-head">
         <h2 id="cl-title" className={giant}>
           לנסות בעצמכם.
@@ -79,7 +79,7 @@ export default function CaseLive({ href, title, mock }: { href: string; title: s
             טלפון
           </button>
         </div>
-        <a className={mainButton} href={href} target="_blank" rel="noreferrer">
+        <a className={lightButton} href={href} target="_blank" rel="noreferrer">
           לפתוח בחלון חדש
         </a>
       </div>
