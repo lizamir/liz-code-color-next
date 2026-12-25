@@ -8,10 +8,17 @@ export default function CaseTech({ stack, code }: { stack: string[]; code?: Proj
     <div data-hour="day" className="px-[clamp(18px,4vw,64px)] py-[clamp(60px,8vw,120px)]">
       <details className="group/t border-y-2 border-line">
         <summary className="flex cursor-pointer items-center gap-4 py-7 font-heading text-[length:clamp(1.4rem,2.4vw,2.2rem)] font-black [list-style:none] [&::-webkit-details-marker]:hidden">
-          <i
+          <svg
             aria-hidden="true"
-            className="block aspect-[0.7] w-[0.62em] rounded-[26%/18%] border-2 border-accent [transition:background_0.2s] group-open/t:bg-accent group-hover/t:bg-accent"
-          />
+            viewBox="0 0 24 24"
+            className="block w-[0.8em] flex-none text-accent [transition:rotate_0.3s] group-open/t:rotate-45"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3.4"
+            strokeLinecap="round"
+          >
+            <path d="M12 3v18M3 12h18" />
+          </svg>
           הצד הטכני, למפתחים ולמגייסים
         </summary>
         <div className="grid gap-5 pb-8">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PROJECTS } from "@/content";
+import Tick from "@/components/night/Tick";
 import { giant, quietLink, room } from "@/components/night/look";
 
 const lead = PROJECTS.find((p) => p.cv)!;
@@ -12,7 +13,7 @@ const BOOKED =
 export default function LeadProject() {
   const [talk, , code] = lead.links;
   return (
-    <section id="dev-lead" data-hour="dawn" aria-labelledby="lead-title" className={room}>
+    <section id="dev-lead" data-hour="dusk" aria-labelledby="lead-title" className={room}>
       <h2 id="lead-title" className={giant}>
         מוקד. סוכן שלא פועל בלי אישור.
       </h2>
@@ -21,7 +22,7 @@ export default function LeadProject() {
           <ul className="m-0 grid list-none gap-5 p-0">
             {lead.cv!.bullets.slice(0, 4).map((b) => (
               <li key={b} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 text-[1.15rem] leading-[1.55]">
-                <i aria-hidden="true" className="mt-[0.4em] block h-[1.05em] w-[0.74em] rounded-[26%/18%] bg-lamp" />
+                <Tick className="text-lamp" />
                 {b}
               </li>
             ))}

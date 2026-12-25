@@ -38,10 +38,6 @@ export default function GanliSystem() {
               onClick={() => setAt(i)}
               className="group/r flex min-h-[72px] items-center gap-5 rounded-[18px] px-5 text-start font-heading text-[length:clamp(1.5rem,2.1vw,2rem)] leading-[1.15] font-black shadow-[inset_0_0_0_2px_var(--line)] [transition:background_0.25s,color_0.25s,translate_0.35s_var(--ease-out)] hover:shadow-[inset_0_0_0_2px_var(--accent)] aria-pressed:[translate:-10px_0] aria-pressed:bg-accent aria-pressed:text-on-accent"
             >
-              <i
-                aria-hidden="true"
-                className="block aspect-[0.7] w-[26px] flex-none rounded-[26%/18%] border-2 border-current group-aria-pressed/r:border-lamp group-aria-pressed/r:bg-lamp"
-              />
               {r.label}
             </button>
           ))}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/content";
-import { edge, giant, itemTitle, room, window_ } from "@/components/night/look";
+import { edge, giant, itemTitle, room } from "@/components/night/look";
 import { cn } from "@/lib/ui/cn";
 
 /** The project's story after the intro: the approach, what was built, and screens when there are any.
@@ -21,10 +21,7 @@ export default function CaseStory({ p }: { p: Project }) {
               <span
                 data-in=""
                 aria-hidden="true"
-                className={cn(
-                  "climb grid w-[clamp(64px,7vw,108px)] place-items-center overflow-hidden bg-paper-2",
-                  window_,
-                )}
+                className="climb grid w-[clamp(52px,6vw,92px)] place-items-center overflow-hidden"
               >
                 <b className="block font-heading text-[length:clamp(3.2rem,6.2vw,5.8rem)] leading-[1.1] font-black text-accent">
                   {i + 1}
@@ -42,8 +39,7 @@ export default function CaseStory({ p }: { p: Project }) {
         </h2>
         <ul className="m-0 mt-[clamp(36px,5vw,80px)] grid list-none grid-cols-2 gap-x-[6vw] gap-y-[clamp(30px,4vw,60px)] p-0 mobile:grid-cols-1">
           {p.highlights.map((h) => (
-            <li key={h.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5">
-              <i aria-hidden="true" className={cn("mt-[0.35em] block w-[clamp(20px,2vw,30px)] bg-accent", window_)} />
+            <li key={h.title} className="border-t-2 border-line pt-5">
               <div>
                 <h3 className={itemTitle}>{h.title}</h3>
                 <p className="mt-2.5 max-w-[44ch] text-[1.15rem] leading-[1.6] text-muted">{h.text}</p>

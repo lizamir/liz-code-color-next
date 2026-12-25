@@ -46,7 +46,7 @@ export default function HowAndWho() {
               <span
                 data-in=""
                 aria-hidden="true"
-                className="climb grid aspect-[0.7] w-[clamp(92px,13vw,200px)] place-items-center overflow-hidden rounded-[26%/18%] bg-paper-2"
+                className="climb grid w-[clamp(72px,9.5vw,150px)] place-items-center overflow-hidden"
               >
                 <b className="block font-heading text-[length:clamp(4.4rem,9vw,8.6rem)] leading-[1.1] font-black text-accent">
                   {i + 1}
@@ -65,7 +65,7 @@ export default function HowAndWho() {
           <div className={cn("grid gap-7", !motionOff && "wide:sticky wide:top-[110px]")}>
             <div
               ref={photo}
-              className="photo-light relative aspect-[0.7] w-[min(100%,54svh)] overflow-hidden rounded-[26%/18%] mobile:w-[62vw]"
+              className="photo-light relative aspect-[0.7] w-[min(100%,54svh)] overflow-hidden rounded-[10px] mobile:w-[62vw]"
             >
               <Image
                 src="/liz.webp"

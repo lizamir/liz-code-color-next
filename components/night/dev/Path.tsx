@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CREDENTIALS } from "@/content";
-import { giant, itemTitle, room, window_ } from "@/components/night/look";
-import { cn } from "@/lib/ui/cn";
+import { giant, itemTitle, room } from "@/components/night/look";
+import Window from "@/components/night/Window";
 
 /** The path so far, as the windows of one evening lighting up in order. */
 export default function Path() {
@@ -29,7 +29,7 @@ export default function Path() {
             style={{ ["--i" as string]: i }}
             className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-[clamp(18px,3vw,48px)] wide:ms-[calc(var(--i)*5.5vw)]"
           >
-            <i aria-hidden="true" className={cn("lights-up block w-[clamp(44px,5vw,78px)] bg-lamp", window_)} />
+            <Window room={[0, 6, 5, 1, 2][i]} on className="aspect-[0.7] w-[clamp(44px,5vw,78px)]" />
             <div>
               <h3 className={itemTitle}>{c.title}</h3>
               <p className="mt-1 text-[1.1rem] font-bold text-lamp">{c.sub}</p>

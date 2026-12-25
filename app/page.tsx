@@ -11,6 +11,7 @@ import NightLoader from "@/components/night/NightLoader";
 import OneNight from "@/components/night/OneNight";
 import Questions from "@/components/night/Questions";
 import Services from "@/components/night/Services";
+import Sky from "@/components/night/Sky";
 import WhatsAppFloat from "@/components/night/WhatsAppFloat";
 import Words from "@/components/night/Words";
 import WorkPages from "@/components/night/WorkPages";
@@ -31,8 +32,9 @@ export default function Home() {
         <Morning />
         <Services />
         <GanliSystem />
-        <WorkPages />
         <Words />
+        <Sky to="evening" />
+        <WorkPages />
         <HowAndWho />
         <Questions />
       </main>

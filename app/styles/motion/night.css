@@ -117,7 +117,7 @@ body:has([data-hour]) .a11y-panel {
 
 /* The night warms into dawn over the last stretch of the clock (--t, 0 to 1) */
 .night-sky {
-  background: color-mix(in srgb, #2b3fd6 calc(var(--t, 0) * 100%), #0e1124);
+  background: color-mix(in srgb, #28379b calc(var(--t, 0) * 100%), #0e1124);
 }
 
 /* One booking, taken apart: five sheets in space. --open spreads them, the active one slides out. */
@@ -159,24 +159,6 @@ body:has([data-hour]) .a11y-panel {
   translate: 0 105%;
 }
 
-/* Windows that light up: on the recruiters' path when they scroll in, in the opening one after the other */
-@media (prefers-reduced-motion: no-preference) {
-  .lights-up {
-    transition: background-color 0.8s var(--ease-out) 0.25s;
-  }
-  .js:not(.a11y-nomotion) [data-in]:not([data-in="on"]) > .lights-up {
-    background-color: var(--slot-off) !important;
-  }
-  html:not(.a11y-nomotion) .lights-on {
-    animation: lights-on 0.7s var(--ease-out) calc(0.5s + var(--i) * 0.28s) backwards;
-  }
-}
-@keyframes lights-on {
-  from {
-    background-color: var(--slot-off);
-  }
-}
-
 /* The photo starts in night light and ends in the morning */
 .photo-light::after {
   content: "";
@@ -202,7 +184,7 @@ body:has([data-hour]) .a11y-panel {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #2b3fd6;
+  background: #28379b;
   transform: scaleX(0);
   transform-origin: 100% 50%;
   transition: transform 0.6s var(--ease-out);
@@ -238,15 +220,15 @@ body:has([data-hour]) .a11y-panel {
   content: "";
   position: absolute;
   inset-inline-start: 0;
-  top: 0.35em;
-  width: 17px;
-  height: 25px;
-  border: 2px solid var(--accent);
-  border-radius: 26%/18%;
-  transition: background 0.4s;
+  inset-block: 0.3em;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.28;
+  transition: opacity 0.4s;
 }
 .ask[data-on]::before {
-  background: var(--accent);
+  opacity: 1;
 }
 
 /* The logo's slot closes the wordmark, and lights after the last letter lands */
@@ -260,7 +242,7 @@ html.a11y-nomotion .slot-last {
   transition: none !important;
 }
 .js .hop:not([data-in="on"]) .slot-last {
-  background: #2334b4;
+  background: #1f2c80;
 }
 
 /* The first project opens like a window while it scrolls in */

@@ -2,12 +2,13 @@
 
 import { useRef } from "react";
 import { HERO, SITE } from "@/content";
+import Window from "@/components/night/Window";
 import ShopSign from "@/components/night/ShopSign";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 
 const CELLS = 45;
-/** Windows that are already lit when you arrive. */
-const LIT = new Set([3, 9, 15, 22, 27, 41]);
+/** Windows that are already lit when you arrive, and the room behind each. */
+const LIT: Record<number, number> = { 3: 5, 9: 4, 15: 0, 22: 2, 27: 6, 41: 1 };
 
 /** The opening: a wall of dark windows built around the headline. A window lights up under the pointer. */
 export default function Hero() {
@@ -15,7 +16,7 @@ export default function Hero() {
 
   const light = (e: React.PointerEvent) => {
     // a finger keeps its first target while it moves, so ask the page what is under it now
-    const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest(".slot") ?? null;
+    const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest(".win") ?? null;
     if (hit === last.current) return;
     leave();
     hit?.setAttribute("data-touch", "");
@@ -60,19 +61,13 @@ export default function Hero() {
           </p>
         </div>
         <span
-          className="slot col-[1/3] row-[5/6] grid place-items-center rounded-[18%/26%] font-heading text-[length:clamp(1.5rem,3.4vw,3.4rem)] leading-none font-black text-on-accent mobile:col-[1/3] mobile:row-[7/8] mobile:justify-items-start mobile:ps-[12%]"
-          data-on=""
+          className="col-[1/3] row-[5/6] grid place-items-center rounded-[10px] border-2 border-line bg-paper-2 font-heading text-[length:clamp(1.5rem,3.4vw,3.4rem)] leading-none font-black text-accent mobile:col-[1/3] mobile:row-[7/8] mobile:justify-items-start mobile:ps-[12%]"
           dir="ltr"
         >
           {HERO.time}
         </span>
         {Array.from({ length: CELLS }, (_, i) => (
-          <i
-            key={i}
-            aria-hidden="true"
-            className="slot rounded-[26%/18%] mobile:[&:nth-of-type(n+13)]:hidden"
-            data-on={LIT.has(i) ? "" : undefined}
-          />
+          <Window key={i} room={LIT[i] ?? i * 5 + 2} on={i in LIT} className="mobile:[&:nth-of-type(n+13)]:hidden" />
         ))}
       </div>
       <ShopSign

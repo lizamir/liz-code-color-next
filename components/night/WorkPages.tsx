@@ -35,7 +35,7 @@ export default function WorkPages() {
   return (
     <section
       id="work"
-      data-hour="dawn"
+      data-hour="dusk"
       aria-labelledby="work-title"
       className="px-[clamp(18px,4vw,64px)] pt-[clamp(80px,11vw,168px)] pb-[clamp(60px,8vw,120px)]"
     >
@@ -59,7 +59,7 @@ export default function WorkPages() {
                 <b className="text-[1.15rem]">{w.kind}</b>
                 <span aria-hidden="true" className="flex gap-[clamp(8px,1.4vw,20px)]">
                   {Array.from({ length: 7 }, (_, k) => (
-                    <i key={k} className={cn("h-[22px] w-[15px] rounded-[5px] bg-cobalt", k > 3 && "small:hidden")} />
+                    <i key={k} className={cn("h-[13px] w-[13px] rounded-full bg-paper", k > 3 && "small:hidden")} />
                   ))}
                 </span>
               </header>
@@ -87,7 +87,6 @@ export default function WorkPages() {
                       </a>
                     ) : w.soon ? (
                       <span className="inline-flex min-h-[50px] items-center gap-3 text-[1.1rem] font-bold">
-                        <i aria-hidden="true" className="block h-[1.2em] w-[0.84em] rounded-[26%/18%] bg-lamp" />
                         {w.soon}
                       </span>
                     ) : null}

@@ -25,7 +25,7 @@ export default function Services() {
             key={s.id}
             className={cn(
               "flood relative isolate border-t-[1.5px] border-line [transition:color_0.35s,background_0.1s_0.35s]",
-              on && "bg-cobalt text-white",
+              on && "bg-[#28379b] text-white",
             )}
             data-on={on ? "" : undefined}
           >
@@ -45,13 +45,20 @@ export default function Services() {
                 }}
                 className="group/s flex w-full items-center gap-[clamp(14px,2.4vw,36px)] px-[clamp(18px,4vw,64px)] py-[clamp(10px,1.3vw,20px)] text-start font-heading text-[length:clamp(2.15rem,6vw,6.2rem)] leading-[1.12] font-black outline-offset-[-6px]"
               >
-                <i
+                <svg
                   aria-hidden="true"
+                  viewBox="0 0 24 24"
                   className={cn(
-                    "block aspect-[0.7] w-[0.42em] flex-none rounded-[26%/18%] border-[3px] border-current [transition:background_0.3s,rotate_0.4s_var(--ease-out)] group-hover/s:rotate-[-10deg]",
-                    on && "border-lamp bg-lamp",
+                    "block w-[0.5em] flex-none [transition:rotate_0.4s_var(--ease-out)]",
+                    on && "rotate-45 text-lamp",
                   )}
-                />
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3.4"
+                  strokeLinecap="round"
+                >
+                  <path d="M12 3v18M3 12h18" />
+                </svg>
                 {s.name}
               </button>
             </h3>

@@ -103,14 +103,10 @@ export default function ProjectList() {
         {rows.map((p) => (
           <li
             key={p.slug}
-            className="group/row relative grid grid-cols-[auto_minmax(0,1fr)_minmax(0,1.1fr)_auto] items-center gap-x-[clamp(14px,2vw,30px)] gap-y-1 border-t-2 border-line py-[clamp(16px,1.6vw,26px)] [transition:background_0.25s] hover:bg-paper-2 mobile:grid-cols-[auto_minmax(0,1fr)_auto]"
+            className="group/row relative grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] items-center gap-x-[clamp(14px,2vw,30px)] gap-y-1 border-t-2 border-line py-[clamp(16px,1.6vw,26px)] [transition:background_0.25s] hover:bg-paper-2 mobile:grid-cols-[minmax(0,1fr)_auto]"
           >
-            <i
-              aria-hidden="true"
-              className="block aspect-[0.7] w-[20px] rounded-[26%/18%] border-2 border-accent [transition:background_0.25s] group-hover/row:bg-accent"
-            />
             <Name p={p} inline className="text-[length:clamp(1.3rem,1.9vw,1.9rem)]" />
-            <div className="mobile:col-start-2 mobile:row-start-2">
+            <div className="mobile:col-start-1 mobile:row-start-2">
               <p className="text-[1.1rem] leading-[1.45] font-bold">{p.kicker}</p>
               <p className="text-[1rem] leading-[1.5] text-muted">
                 <bdi dir="ltr">{p.stack.join(", ")}</bdi>
@@ -127,7 +123,7 @@ export default function ProjectList() {
               strokeWidth="2.4"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="text-accent-ink [transition:translate_0.25s_var(--ease-out)] mobile:col-start-3 mobile:row-span-2 mobile:row-start-1 wide:me-3 wide:group-hover/row:-translate-x-1.5"
+              className="text-accent-ink [transition:translate_0.25s_var(--ease-out)] mobile:col-start-2 mobile:row-span-2 mobile:row-start-1 wide:me-3 wide:group-hover/row:-translate-x-1.5"
             >
               <path d="M20 12H4m7-7-7 7 7 7" />
             </svg>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Tick from "@/components/night/Tick";
 import { DEV_SERVICES } from "@/content";
 import { giant, itemTitle, room } from "@/components/night/look";
 import { cn } from "@/lib/ui/cn";
@@ -27,10 +28,7 @@ export default function HowIWork() {
               <ul className="m-0 mt-4 grid list-none gap-2 p-0">
                 {s.gets.map((g) => (
                   <li key={g} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 text-[1.1rem] font-bold">
-                    <i
-                      aria-hidden="true"
-                      className="mt-[0.34em] block h-[0.95em] w-[0.67em] rounded-[26%/18%] bg-accent"
-                    />
+                    <Tick className="text-accent" />
                     {g}
                   </li>
                 ))}

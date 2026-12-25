@@ -5,7 +5,7 @@ import { cn } from "@/lib/ui/cn";
 export default function Words() {
   return (
     <section
-      data-hour="day"
+      data-hour="mist"
       aria-labelledby="words-title"
       className="px-[clamp(18px,4vw,64px)] py-[clamp(90px,12vw,190px)]"
     >
@@ -31,8 +31,7 @@ export default function Words() {
             >
               {t.text}
             </blockquote>
-            <figcaption className="mt-6 flex items-center gap-3.5 text-[1.15rem]">
-              <i aria-hidden="true" className="block h-[31px] w-[22px] rounded-[26%/18%] bg-accent" />
+            <figcaption className="mt-6 text-[1.15rem]">
               <span>
                 <b>{t.name}</b>, {t.role}. {t.project}
               </span>

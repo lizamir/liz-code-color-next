@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { DEV_PROOF, SITE } from "@/content";
-import { edge, quietLink, window_ } from "@/components/night/look";
+import { edge, quietLink } from "@/components/night/look";
 import { cn } from "@/lib/ui/cn";
 
 const APPROVAL =
   "הסוכן מוקד עוצר לפני שהוא קובע תור ושואל: לאשר? מתחת שני כפתורים, ״כן, לאשר״ ו״לא״. מתוך שיחה אמיתית שהוקלטה.";
 
 /**
- * The recruiters' opening, exactly one screen: the name and the job, three facts as lit windows, and the proof beside
+ * The recruiters' opening, exactly one screen: the name and the job, three facts, and the proof beside
  * them: a real phone screen, at the moment the agent stops and asks. Phones show only that message, and short phones
  * leave the three facts to the resume, one tap away.
  */
@@ -71,22 +71,20 @@ export default function DevOpening() {
           aria-label="בקצרה"
           className="m-0 flex list-none gap-[clamp(10px,1.2vw,18px)] p-0 mobile:mb-[42px] mobile:[@media(max-height:839px)]:hidden"
         >
-          {DEV_PROOF.map((p, i) => (
+          {DEV_PROOF.map((p) => (
             <li
               key={p.label}
-              style={{ ["--i" as string]: i }}
               className={cn(
-                "lights-on grid w-[min(8.4vw,15svh)] content-start justify-items-center gap-1 bg-lamp px-2 pt-[min(2.5vw,4.4svh)] text-center text-navy tablet:w-[min(12vw,17svh)] mobile:w-[min(25vw,12.6svh)] mobile:pt-[min(6.4vw,3.2svh)]",
-                window_,
+                "grid content-start gap-1 ps-[clamp(10px,1vw,16px)] [border-inline-start:2px_solid_var(--line)] mobile:w-[27vw]",
               )}
             >
               <b
                 dir="ltr"
-                className="font-heading text-[length:min(2.1vw,3.8svh)] leading-none font-black mobile:text-[length:min(6.4vw,3.8svh)]"
+                className="text-end font-heading text-[length:min(2.1vw,3.8svh)] leading-none font-black text-lamp mobile:text-[length:min(6.4vw,3.8svh)]"
               >
                 {p.value}
               </b>
-              <span className="text-[length:min(0.9rem,2.2svh)] leading-[1.2] font-bold mobile:text-[length:min(0.82rem,1.7svh)]">
+              <span className="max-w-[9em] text-[length:min(0.9rem,2.2svh)] leading-[1.25] font-bold mobile:text-[length:min(0.82rem,1.7svh)]">
                 {p.unit && `${p.unit}, `}
                 {p.label}
               </span>

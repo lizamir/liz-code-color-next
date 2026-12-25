@@ -3,6 +3,7 @@ import Header from "@/components/layout/Header";
 import Reveal from "@/components/motion/Reveal";
 import NavPill from "@/components/night/NavPill";
 import NightLoader from "@/components/night/NightLoader";
+import Sky from "@/components/night/Sky";
 import WhatsAppFloat from "@/components/night/WhatsAppFloat";
 import DevClosing from "@/components/night/dev/DevClosing";
 import DevOpening from "@/components/night/dev/DevOpening";
@@ -31,8 +32,10 @@ export default function DevPage() {
       <main id="main" className="dev">
         <DevOpening />
         <LeadProject />
+        <Sky to="sunrise" />
         <ProjectList />
         <HowIWork />
+        <Sky to="evening" end="#0e1124" />
         <Path />
         <Toolbox />
       </main>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { TALKS, type Talk } from "@/content";
 import DemoTag from "@/components/night/DemoTag";
+import Window from "@/components/night/Window";
 import { onScrollFrame } from "@/lib/scroll-fx/loop";
 import { useMotionOff } from "@/lib/stores/a11y";
 import { cn } from "@/lib/ui/cn";
@@ -154,9 +155,10 @@ export default function OneNight() {
               key={t.time}
               className="flex items-end gap-3 tablet:flex-col tablet:items-start mobile:flex-1 mobile:gap-1.5"
             >
-              <i
-                data-on={i <= at ? "" : undefined}
-                className="slot block aspect-[0.7] w-[clamp(44px,4.6vw,76px)] rounded-[26%/18%] mobile:w-[11vw]"
+              <Window
+                room={[2, 0, 4, 1][i]}
+                on={i <= at}
+                className="aspect-[0.7] w-[clamp(44px,4.6vw,76px)] mobile:w-[11vw]"
               />
               <span
                 className={cn(

@@ -97,7 +97,7 @@ export function projectLd(p: Project) {
 }
 
 export const CARD = {
-  url: "/og-liz.jpg",
+  url: "/og-liz-window.jpg",
   width: 1200,
   height: 630,
   alt: "ליז חג׳ג׳ בחלון מואר בלילה, ולידה הלוגו: אתרים וסוכני AI לעסקים שחיים מתורים",

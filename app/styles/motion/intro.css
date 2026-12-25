@@ -42,15 +42,22 @@
 .intro i[data-window]::after {
   content: "";
   position: absolute;
-  inset: clamp(3px, 0.4vw, 7px);
-  border-radius: 26% / 18%;
-  background: #1a2044;
-  border: 1.5px solid #2a3161;
+  inset: clamp(5px, 0.7vw, 11px);
+  border: 2px solid #2c3565;
+  border-bottom-width: 5px;
+  border-radius: 4px;
+  background:
+    linear-gradient(#0e1124, #0e1124) 50% 0 / 2.5px 100% no-repeat,
+    linear-gradient(#0e1124, #0e1124) 0 34% / 100% 2.5px no-repeat,
+    linear-gradient(118deg, #171d3f 38%, #1c244c 38% 47%, #171d3f 47% 53%, #1b2248 53% 57%, #171d3f 57%);
 }
 /* the light itself: it passes through every window once and stays in a few */
 .intro i[data-window]::after {
-  background: #ffc83d;
-  border-color: #ffc83d;
+  border-color: #8a5f2a;
+  background:
+    linear-gradient(#0e1124, #0e1124) 50% 0 / 2.5px 100% no-repeat,
+    linear-gradient(#0e1124, #0e1124) 0 34% / 100% 2.5px no-repeat,
+    radial-gradient(95% 75% at 50% 26%, #fff3cf, #ffd673 48%, #dd9434);
   opacity: 0;
   animation: intro-light 0.75s ease-out calc(0.72s + var(--far) * 0.6s) both;
 }
@@ -155,10 +162,6 @@
 html:not([data-intro="off"]):has(.intro) .shop-sign[data-swing] {
   animation-delay: 1.85s;
 }
-html:not([data-intro="off"], .a11y-nomotion):has(.intro) .lights-on {
-  animation-delay: calc(2.1s + var(--i) * 0.28s);
-}
-
 html[data-intro="off"] .intro,
 .a11y-nomotion .intro {
   display: none;
