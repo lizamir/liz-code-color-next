@@ -17,7 +17,7 @@ export default function CaseDemo({ demo }: { demo: NonNullable<Project["demo"]> 
           href={demo.href}
           target="_blank"
           rel="noreferrer"
-          className="block overflow-hidden rounded-[22px] bg-device p-[10px] shadow-[0_34px_50px_-24px_#0e1124b0] mobile:mx-auto mobile:w-full mobile:max-w-[400px]"
+          className="block overflow-hidden rounded-[22px] bg-device p-[10px] shadow-[0_34px_50px_-24px_#131217b0] mobile:mx-auto mobile:w-full mobile:max-w-[400px]"
         >
           <picture>
             {/* on a phone only the chat itself, at a size that can be read */}

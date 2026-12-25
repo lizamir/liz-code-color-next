@@ -35,7 +35,7 @@ export default function DevPage() {
         <Sky to="sunrise" />
         <ProjectList />
         <HowIWork />
-        <Sky to="evening" end="#0e1124" />
+        <Sky to="evening" end="#131217" />
         <Path />
         <Toolbox />
       </main>

@@ -5,29 +5,29 @@
    one cobalt accent. 60% paper, 30% ink and the deep sections, 10% cobalt. Lammy keeps her pink sweater as her own
    colour; the bulb's yellow is a spark, never text. Every text pair below passes WCAG AA (most pass AAA). */
 :root {
-  --paper: #fbf9f4;
-  --paper-2: #f1eee6;
+  --paper: #fbf7ef;
+  --paper-2: #f3e9da;
   --card: #ffffff;
-  --ink: #151a2e;
-  --ink-2: #2a3150;
+  --ink: #1d1a20;
+  --ink-2: #3a343c;
   --on-ink: #ffffff; /* text on an ink fill */
-  --muted: #555b72;
-  --line: rgba(21, 26, 46, 0.12);
-  --deep: #121731;
-  --deep-2: #1b2246;
-  --on-deep: #f3f1ea;
-  --on-deep-2: #c9cde0;
+  --muted: #5f5860;
+  --line: rgba(29, 26, 32, 0.12);
+  --deep: #17151b;
+  --deep-2: #211f27;
+  --on-deep: #f6f1e7;
+  --on-deep-2: #d2cdc6;
 
   --accent: #2b3fd6;
   --accent-rgb: 43, 63, 214;
   --accent-ink: #2b3fd6; /* cobalt is dark enough to be text on paper (7.2:1) */
-  --accent-light: #a3aeff; /* the accent as text on deep backgrounds */
+  --accent-light: #f8cf9d; /* the accent as text on deep backgrounds */
   --on-accent: #ffffff;
-  --accent-soft: #e8ebfd; /* a cobalt tint on paper */
-  --accent-2: #d5dbff; /* the paired fill */
-  --accent-2-rgb: 213, 219, 255;
-  --blush: #dce1ff; /* a soft touch, used sparingly */
-  --on-idea: #151a2e; /* text on a yellow fill, in both modes */
+  --accent-soft: #f5ebdc; /* a cobalt tint on paper */
+  --accent-2: #ecdcc3; /* the paired fill */
+  --accent-2-rgb: 236, 220, 195;
+  --blush: #f7e3cf; /* a soft touch, used sparingly */
+  --on-idea: #1d1a20; /* text on a yellow fill, in both modes */
   --idea: #ffc83d; /* the lightbulb's light: the bulb and a few small sparks only */
   --lime: var(--accent-light);
   --violet: var(--accent);
@@ -53,19 +53,19 @@
 /* Night: the same palette after dark. Navy becomes the paper and the cobalt gets lighter so text stays readable. */
 html[data-mode="night"] {
   color-scheme: dark;
-  --paper: #0e1124;
-  --paper-2: #151a36;
-  --card: #1a2042;
-  --ink: #f3f1ea;
-  --ink-2: #dde0ee;
-  --on-ink: #151a2e;
-  --muted: #a9aec6;
-  --line: rgba(243, 241, 234, 0.14);
-  --deep: #080a18;
-  --deep-2: #12152c;
+  --paper: #131217;
+  --paper-2: #211f27;
+  --card: #2a2730;
+  --ink: #f6f1e7;
+  --ink-2: #ebe4d8;
+  --on-ink: #1d1a20;
+  --muted: #b9b2ae;
+  --line: rgba(246, 241, 231, 0.14);
+  --deep: #0d0c10;
+  --deep-2: #17151b;
   --accent: #7d8cff;
   --accent-rgb: 125, 140, 255;
   --accent-ink: #aab4ff;
-  --accent-soft: #1e2554;
-  --on-accent: #0e1124;
+  --accent-soft: #322e38;
+  --on-accent: #131217;
 }

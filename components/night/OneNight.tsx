@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { TALKS, type Talk } from "@/content";
 import DemoTag from "@/components/night/DemoTag";
 import Window from "@/components/night/Window";
 import { onScrollFrame } from "@/lib/scroll-fx/loop";
-import { useMotionOff } from "@/lib/stores/a11y";
+import { useA11y, useMotionOff } from "@/lib/stores/a11y";
 import { cn } from "@/lib/ui/cn";
 
 const DAWN = "05:30";
@@ -29,7 +29,7 @@ function Chat({ talk }: { talk: Talk }) {
         <li
           key={l.text}
           className={cn(
-            "w-fit max-w-[88%] rounded-[20px] px-4 py-2.5 text-[1.1rem] leading-[1.4] mobile:text-[1rem]",
+            "w-fit max-w-[88%] rounded-[20px] px-4 py-2.5 text-[length:clamp(1.1rem,1.55vw,1.5rem)] leading-[1.35] mobile:text-[1rem]",
             l.from === "client"
               ? "self-start rounded-ss-[5px] bg-cream-2 text-navy"
               : "self-end rounded-ee-[5px] bg-accent font-bold text-on-accent",
@@ -52,16 +52,31 @@ const Heading = () => (
   </h2>
 );
 
+const LOW = "(max-height: 480px)";
+const watchLow = (l: () => void) => {
+  const m = matchMedia(LOW);
+  m.addEventListener("change", l);
+  return () => m.removeEventListener("change", l);
+};
+
 /** The big moment: scrolling moves a giant clock through one night, and every conversation lights a window. */
 export default function OneNight() {
   const motionOff = useMotionOff();
+  const { size } = useA11y();
+  const low = useSyncExternalStore(
+    watchLow,
+    () => matchMedia(LOW).matches,
+    () => false,
+  );
+  // a pinned screen cannot be scrolled, so when a conversation may not fit in it the night is laid out flat
+  const flat = motionOff || low || size === 3;
   const root = useRef<HTMLElement>(null);
   const clock = useRef<HTMLSpanElement>(null);
   const [at, setAt] = useState(0);
 
   useEffect(() => {
     const el = root.current;
-    if (!el || motionOff) return;
+    if (!el || flat) return;
     return onScrollFrame(() => {
       const r = el.getBoundingClientRect();
       if (r.bottom < -200 || r.top > innerHeight) return;
@@ -74,12 +89,12 @@ export default function OneNight() {
       el.style.setProperty("--t", i === TALKS.length - 1 ? roll.toFixed(3) : "0");
       setAt(Math.min(TALKS.length - 1, f > 0.75 ? i + 1 : i));
     });
-  }, [motionOff]);
+  }, [flat]);
 
-  // No motion: the whole night at once, four hours side by side, nothing pinned
-  if (motionOff) {
+  // The whole night at once, four hours side by side, nothing pinned
+  if (flat) {
     return (
-      <section data-hour="night" aria-labelledby="night-title" className="px-[clamp(18px,4vw,64px)] py-24">
+      <section id="night" data-hour="night" aria-labelledby="night-title" className="px-[clamp(18px,4vw,64px)] py-24">
         <Heading />
         <DemoTag className="mt-4 text-muted" />
         <ol className="mt-12 grid list-none grid-cols-4 gap-8 p-0 tablet:grid-cols-2 small:grid-cols-1">
@@ -158,7 +173,7 @@ export default function OneNight() {
               <Window
                 room={[2, 0, 4, 1][i]}
                 on={i <= at}
-                className="aspect-[0.7] w-[clamp(44px,4.6vw,76px)] mobile:w-[11vw]"
+                className="aspect-[0.7] w-[clamp(56px,min(7.6vw,13svh),132px)] mobile:w-[min(17vw,9svh)]"
               />
               <span
                 className={cn(

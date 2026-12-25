@@ -18,7 +18,7 @@
 .intro-base {
   position: absolute;
   inset: 0;
-  background: #0e1124;
+  background: #131217;
   animation: intro-gone 0s 1.75s both;
 }
 @keyframes intro-gone {
@@ -29,7 +29,7 @@
 
 .intro i {
   position: relative;
-  background: #0e1124;
+  background: #131217;
   animation: intro-open 0.55s cubic-bezier(0.7, 0, 0.3, 1) calc(1.75s + var(--far) * 0.32s) both;
 }
 @keyframes intro-open {
@@ -43,20 +43,20 @@
   content: "";
   position: absolute;
   inset: clamp(5px, 0.7vw, 11px);
-  border: 2px solid #2c3565;
+  border: 2px solid #3d3a45;
   border-bottom-width: 5px;
   border-radius: 4px;
   background:
-    linear-gradient(#0e1124, #0e1124) 50% 0 / 2.5px 100% no-repeat,
-    linear-gradient(#0e1124, #0e1124) 0 34% / 100% 2.5px no-repeat,
-    linear-gradient(118deg, #171d3f 38%, #1c244c 38% 47%, #171d3f 47% 53%, #1b2248 53% 57%, #171d3f 57%);
+    linear-gradient(#131217, #131217) 50% 0 / 2.5px 100% no-repeat,
+    linear-gradient(#131217, #131217) 0 34% / 100% 2.5px no-repeat,
+    linear-gradient(118deg, #1e1c24 38%, #25232c 38% 47%, #1e1c24 47% 53%, #232129 53% 57%, #1e1c24 57%);
 }
 /* the light itself: it passes through every window once and stays in a few */
 .intro i[data-window]::after {
   border-color: #8a5f2a;
   background:
-    linear-gradient(#0e1124, #0e1124) 50% 0 / 2.5px 100% no-repeat,
-    linear-gradient(#0e1124, #0e1124) 0 34% / 100% 2.5px no-repeat,
+    linear-gradient(#131217, #131217) 50% 0 / 2.5px 100% no-repeat,
+    linear-gradient(#131217, #131217) 0 34% / 100% 2.5px no-repeat,
     radial-gradient(95% 75% at 50% 26%, #fff3cf, #ffd673 48%, #dd9434);
   opacity: 0;
   animation: intro-light 0.75s ease-out calc(0.72s + var(--far) * 0.6s) both;
@@ -82,7 +82,7 @@
   display: grid;
   place-content: center;
   justify-items: center;
-  color: #f3f1ea;
+  color: #f6f1e7;
   animation: intro-leave 0.35s ease-in 1.62s both;
 }
 @keyframes intro-leave {
@@ -103,7 +103,7 @@
 }
 .intro-logo path {
   fill: none;
-  stroke: #0e1124;
+  stroke: #131217;
   stroke-width: 4.6;
   stroke-linecap: round;
   stroke-linejoin: round;

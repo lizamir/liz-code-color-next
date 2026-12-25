@@ -28,7 +28,7 @@ const TO_DEV: NavItem = { href: "/dev/", label: "למגייסים" };
 
 // The floating pill bar. Phones drop the live blur; it opens up into the dark phone menu.
 const bar =
-  "pointer-events-auto mx-auto flex w-[min(1320px,100%_-_40px)] items-center justify-between gap-[18px] rounded-[999px] border [padding:10px_12px_10px_24px] [transition:background_0.4s,box-shadow_0.4s] tablet:[padding:8px_10px_8px_20px]";
+  "pointer-events-auto mx-auto flex w-[min(1320px,100%_-_40px)] items-center justify-between gap-[18px] rounded-[999px] border [padding:10px_24px_10px_12px] [transition:background_0.4s,box-shadow_0.4s] tablet:[padding:8px_20px_8px_10px]";
 const barClosed =
   "border-line bg-[rgba(255,255,255,0.88)] text-ink shadow-[0_14px_40px_-24px_rgba(16,16,16,0.6)] [backdrop-filter:blur(16px)_saturate(1.3)] night:bg-[rgba(24,13,18,0.88)] mobile:[backdrop-filter:none]";
 const barHour = "border-line bg-paper text-ink";
@@ -52,7 +52,10 @@ export default function Header({ home = true, nav = NAV, base = "/", other = TO_
     if (!open || !home) return;
     e.preventDefault();
     setOpen(false);
-    setTimeout(() => scrollToHash(h), 60);
+    setTimeout(() => {
+      history.pushState(null, "", h);
+      scrollToHash(h);
+    }, 60);
   };
 
   return (

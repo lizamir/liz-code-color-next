@@ -33,7 +33,7 @@ export default function CV() {
       <main
         id="main"
         data-hour="day"
-        className="cv mx-auto grid max-w-[860px] gap-7 rounded-[28px] [padding:54px_58px] text-[1.02rem] leading-[1.6] shadow-[0_30px_70px_-40px_rgba(16,16,16,0.6)] print:max-w-none print:gap-[12px] print:rounded-none print:p-0 print:text-[10pt] print:leading-[1.4] print:[box-shadow:none] mobile:[padding:28px_20px] [&_h2]:mb-3 [&_h2]:text-accent-ink [&_h2]:[font:900_1.5rem/1.2_var(--font-head)] print:[&_h2]:mb-1.5 print:[&_h2]:[break-after:avoid] print:[&_h2]:text-[13pt]"
+        className="cv mx-auto grid max-w-[860px] grid-cols-[minmax(0,1fr)] gap-7 rounded-[28px] [padding:54px_58px] text-[1.02rem] leading-[1.6] wrap-break-word shadow-[0_30px_70px_-40px_rgba(16,16,16,0.6)] print:max-w-none print:gap-[12px] print:rounded-none print:p-0 print:text-[10pt] print:leading-[1.4] print:[box-shadow:none] mobile:[padding:28px_20px] [&_h2]:mb-3 [&_h2]:text-accent-ink [&_h2]:[font:900_1.5rem/1.2_var(--font-head)] print:[&_h2]:mb-1.5 print:[&_h2]:[break-after:avoid] print:[&_h2]:text-[13pt]"
       >
         <ResumeHead />
         <ResumeFeatured />

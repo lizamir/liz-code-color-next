@@ -1,14 +1,14 @@
 /* ───────────── The windows of the building ─────────────
    Dark glass with a faint reflection. When a light goes on inside, the room behind it shows. */
 .win {
-  --frame: #0e1124;
+  --frame: #131217;
   position: relative;
   display: block;
   overflow: hidden;
-  border: 2px solid #2c3565;
+  border: 2px solid #3d3a45;
   border-bottom-width: 5px;
   border-radius: 4px;
-  background: linear-gradient(118deg, #171d3f 38%, #1c244c 38% 47%, #171d3f 47% 53%, #1b2248 53% 57%, #171d3f 57%);
+  background: linear-gradient(118deg, #1e1c24 38%, #25232c 38% 47%, #1e1c24 47% 53%, #232129 53% 57%, #1e1c24 57%);
 }
 .win::before {
   content: "";
@@ -59,25 +59,27 @@
   }
 }
 
-/* The hour between night and day */
+/* The hour between night and day. One pixel of overlap hides the seam a fractional height leaves. */
 .sky {
-  height: clamp(150px, 30svh, 300px);
+  position: relative;
+  height: clamp(180px, 38svh, 380px);
+  margin-block: -1px;
 }
 .sky-evening {
   background: linear-gradient(
-    var(--sky-start, #e8ebfd),
-    #c3caec 28%,
-    #8590cb 55%,
-    #444f97 78%,
-    var(--sky-end, #1a2250)
+    var(--sky-start, #f5ebdc),
+    #f8cf9d 26%,
+    #e9925f 50%,
+    #8d4a4a 73%,
+    var(--sky-end, #1f1c22)
   );
 }
 .sky-sunrise {
   background: linear-gradient(
-    var(--sky-start, #1a2250),
-    #444f97 22%,
-    #8590cb 45%,
-    #d5d5ea 74%,
-    var(--sky-end, #fbf9f4)
+    var(--sky-start, #1f1c22),
+    #8d4a4a 24%,
+    #e9925f 46%,
+    #f8cf9d 70%,
+    var(--sky-end, #fbf7ef)
   );
 }

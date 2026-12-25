@@ -73,7 +73,7 @@ body:has([data-hour]) .a11y-panel {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #151a2e;
+  background: #1d1a20;
 }
 .shop-sign > div::before {
   left: 23%;
@@ -117,7 +117,7 @@ body:has([data-hour]) .a11y-panel {
 
 /* The night warms into dawn over the last stretch of the clock (--t, 0 to 1) */
 .night-sky {
-  background: color-mix(in srgb, #28379b calc(var(--t, 0) * 100%), #0e1124);
+  background: color-mix(in srgb, #1f1c22 calc(var(--t, 0) * 100%), #131217);
 }
 
 /* One booking, taken apart: five sheets in space. --open spreads them, the active one slides out. */
@@ -131,9 +131,9 @@ body:has([data-hour]) .a11y-panel {
 .sheet {
   position: absolute;
   inset: 0;
-  border: 2px solid #151a2e;
-  background: #fbf9f4;
-  color: #151a2e;
+  border: 2px solid #1d1a20;
+  background: #fbf7ef;
+  color: #1d1a20;
   transform: translateZ(calc((2 - var(--i)) * max(0.07, var(--open, 1)) * var(--gap, 92px)));
   transition:
     background 0.35s,
@@ -164,7 +164,7 @@ body:has([data-hour]) .a11y-panel {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, #ffd98a, #7f88c4 85%);
+  background: linear-gradient(100deg, #ffd98a, #d98a5f 85%);
   mix-blend-mode: multiply;
   opacity: calc(1 - var(--p, 0));
 }
@@ -178,13 +178,13 @@ body:has([data-hour]) .a11y-panel {
   translate: 0 110%;
 }
 
-/* The chosen service: cobalt pours in from the start side, like ink filling the row */
+/* The chosen service: the night pours in from the start side, like ink filling the row */
 .flood::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #28379b;
+  background: #1f1c22;
   transform: scaleX(0);
   transform-origin: 100% 50%;
   transition: transform 0.6s var(--ease-out);
@@ -192,12 +192,18 @@ body:has([data-hour]) .a11y-panel {
 .flood[data-on]::before {
   transform: none;
 }
+/* under the pointer the ink already starts to come in */
+@media (hover: hover) {
+  .flood:not([data-on]):hover::before {
+    transform: scaleX(0.014);
+  }
+}
 .flow-light {
   animation: flow-light 0.5s var(--ease-out) both;
 }
 @keyframes flow-light {
   from {
-    background: #2334b4;
+    background: #3d3843;
   }
 }
 
@@ -242,7 +248,7 @@ html.a11y-nomotion .slot-last {
   transition: none !important;
 }
 .js .hop:not([data-in="on"]) .slot-last {
-  background: #1f2c80;
+  background: #2d2930;
 }
 
 /* The first project opens like a window while it scrolls in */

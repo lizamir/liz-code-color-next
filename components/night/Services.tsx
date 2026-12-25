@@ -7,7 +7,7 @@ import ServiceExample from "@/components/night/ServiceExample";
 import { scrollToElement } from "@/lib/scroll";
 import { cn } from "@/lib/ui/cn";
 
-/** Six services in giant type. The chosen one floods with cobalt and opens a small example that works. */
+/** Six services in giant type. The chosen one floods with night and opens a small example that works. */
 export default function Services() {
   const [open, setOpen] = useState(0);
   return (
@@ -25,7 +25,7 @@ export default function Services() {
             key={s.id}
             className={cn(
               "flood relative isolate border-t-[1.5px] border-line [transition:color_0.35s,background_0.1s_0.35s]",
-              on && "bg-[#28379b] text-white",
+              on && "bg-[#1f1c22] text-white",
             )}
             data-on={on ? "" : undefined}
           >
@@ -49,8 +49,8 @@ export default function Services() {
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   className={cn(
-                    "block w-[0.5em] flex-none [transition:rotate_0.4s_var(--ease-out)]",
-                    on && "rotate-45 text-lamp",
+                    "block w-[0.5em] flex-none [transition:rotate_0.4s_var(--ease-out)] group-hover/s:rotate-90",
+                    on && "rotate-45 text-lamp group-hover/s:rotate-45",
                   )}
                   fill="none"
                   stroke="currentColor"

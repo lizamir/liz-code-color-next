@@ -4,6 +4,10 @@ export const ganli: Project = {
   slug: "ganli",
   meta: "אתר ומערכת ניהול למשפחתון גנלי: מסך למנהלת, לצוות ולהורים, עם הרשאות לפי תפקיד, תשלומים ואוטומציות. עם דמו שאפשר לנסות.",
   mock: "ganli",
+  screens: {
+    d: ["/work/ganli-role-admin.webp", "/work/ganli-role-staff.webp", "/work/ganli-role-parent.webp"],
+    m: ["/work/ganli-mobile.webp"],
+  },
   no: "03",
   title: "גנלי",
   kicker: "מיתוג, אתר ומערכת ניהול לגן",

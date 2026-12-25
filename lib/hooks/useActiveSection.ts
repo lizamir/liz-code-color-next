@@ -7,7 +7,12 @@ export function useActiveSection(nav: NavItem[], enabled: boolean): string {
   useEffect(() => {
     if (!enabled) return;
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      (entries) =>
+        entries.forEach((e) => {
+          const id = e.target.id;
+          // leaving clears the mark too, so nothing stays lit back at the top of the page
+          setActive((now) => (e.isIntersecting ? id : now === id ? "" : now));
+        }),
       { rootMargin: "-45% 0px -50% 0px" },
     );
     nav.forEach((n) => {

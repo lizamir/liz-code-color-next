@@ -14,7 +14,7 @@
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: var(--grid) var(--grid);
   background-position: center top;
-  box-shadow: 0 -34px 70px -46px rgba(18, 23, 49, 0.45);
+  box-shadow: 0 -34px 70px -46px rgba(23, 21, 27, 0.45);
 }
 
 /* the hero is a positioned box everywhere; on desktop it becomes sticky (below) */

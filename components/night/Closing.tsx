@@ -44,20 +44,21 @@ function Blank({
       autoComplete="off"
       onChange={(e) => onChange(e.target.value.replace(/\n/g, " "))}
       onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
-      className="block min-h-[46px] min-w-0 flex-1 resize-none overflow-hidden border-0 border-b-[4px] border-solid border-lamp bg-transparent p-0 px-1 text-inherit [font:inherit] placeholder:text-[#b4beff] placeholder:opacity-100 mobile:w-full mobile:basis-full"
+      className="block min-h-[46px] min-w-0 flex-1 resize-none overflow-hidden border-0 border-b-[4px] border-solid border-[#a8471f] bg-transparent p-0 px-1 text-inherit [font:inherit] placeholder:text-[#a8471f] placeholder:opacity-100 mobile:w-full mobile:basis-full"
     />
   );
 }
 
-/** The end: one sentence about the business becomes a ready WhatsApp message. It is sent only from WhatsApp. */
+/** The end, in daylight so it stands out: one sentence about the business becomes a ready WhatsApp message. It is sent only from WhatsApp. */
 export default function Closing({ nav = NAV, base = "" }: { nav?: NavItem[]; base?: string }) {
   const [biz, setBiz] = useState("");
   const [wish, setWish] = useState("");
   const message = `היי ליז, יש לי ${biz.trim() || "עסק"}, ואני רוצה ${wish.trim() || "לשמוע מה אפשר לבנות"}.`;
 
   return (
-    <div data-hour="dawn" className="overflow-hidden">
+    <>
       <section
+        data-hour="day"
         id="contact"
         aria-labelledby="contact-title"
         className="px-[clamp(18px,4vw,64px)] pt-[clamp(90px,12vw,180px)] pb-[clamp(60px,8vw,120px)]"
@@ -82,7 +83,7 @@ export default function Closing({ nav = NAV, base = "" }: { nav?: NavItem[]; bas
               type="button"
               aria-pressed={wish === w}
               onClick={() => setWish(w)}
-              className="min-h-[46px] rounded-[12px] px-4 py-2 text-[1.05rem] font-bold shadow-[inset_0_0_0_2px_#6b7bef] [transition:background_0.2s,color_0.2s] hover:shadow-[inset_0_0_0_2px_#fff] aria-pressed:bg-lamp aria-pressed:text-navy aria-pressed:shadow-none"
+              className="min-h-[46px] rounded-[12px] px-4 py-2 text-[1.05rem] font-bold shadow-[inset_0_0_0_2px_#8a7566] [transition:background_0.2s,color_0.2s] hover:shadow-[inset_0_0_0_2px_#1d1a20] aria-pressed:bg-lamp aria-pressed:text-navy aria-pressed:shadow-none"
             >
               {w}
             </button>
@@ -111,7 +112,10 @@ export default function Closing({ nav = NAV, base = "" }: { nav?: NavItem[]; bas
         </div>
       </section>
 
-      <NightFooter nav={nav} base={base} />
-    </div>
+      {/* the day ends where the page began */}
+      <div data-hour="night" className="overflow-hidden pt-[clamp(36px,4vw,60px)]">
+        <NightFooter nav={nav} base={base} />
+      </div>
+    </>
   );
 }

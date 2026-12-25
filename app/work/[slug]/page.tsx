@@ -74,7 +74,7 @@ export default async function CaseStudy({ params }: Props) {
           </div>
         )}
         <CaseTech stack={p.stack} code={code} />
-        <Sky to="evening" start="#fbf9f4" end="#0e1124" />
+        <Sky to="evening" start="#fbf7ef" end="#131217" />
         <CaseNext prev={prev} next={next} />
       </main>
       <Closing base="/" />

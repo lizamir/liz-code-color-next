@@ -34,7 +34,7 @@ export default function CaseStory({ p }: { p: Project }) {
         </ol>
       </section>
 
-      <Sky to="sunrise" start="#0e1124" end="#e8ebfd" />
+      <Sky to="sunrise" start="#131217" end="#f5ebdc" />
 
       <section data-hour="mist" className={cn("case-block", room)} aria-labelledby="c-built">
         <h2 id="c-built" className={giant}>

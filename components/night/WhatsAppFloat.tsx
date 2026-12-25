@@ -6,17 +6,24 @@ import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { onScrollFrame } from "@/lib/scroll-fx/loop";
 import { cn } from "@/lib/ui/cn";
 
-/** A round WhatsApp button: after the opening, and until the closing section offers its own. */
+/** A round WhatsApp button: after the opening, and until the closing section offers its own.
+ *  On phones it hides while scrolling down, so it never covers the ends of the lines being read. */
 export default function WhatsAppFloat() {
   const [show, setShow] = useState(false);
-  useEffect(
-    () =>
-      onScrollFrame(() => {
-        const end = document.getElementById("contact")?.getBoundingClientRect().top ?? Infinity;
-        setShow(scrollY > innerHeight * 0.9 && end > innerHeight * 0.7);
-      }),
-    [],
-  );
+  useEffect(() => {
+    let last = scrollY;
+    let down = false;
+    return onScrollFrame(() => {
+      // small jitters do not count as a change of direction
+      if (Math.abs(scrollY - last) > 6) {
+        down = scrollY > last;
+        last = scrollY;
+      }
+      const end = document.getElementById("contact")?.getBoundingClientRect().top ?? Infinity;
+      const inRange = scrollY > innerHeight * 0.9 && end > innerHeight * 0.7;
+      setShow(inRange && !(down && innerWidth <= 900));
+    });
+  }, []);
   return (
     <a
       href={SITE.whatsapp}

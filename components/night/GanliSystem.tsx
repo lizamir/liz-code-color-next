@@ -56,7 +56,7 @@ export default function GanliSystem() {
       </div>
 
       <figure className="m-0 px-[2%]">
-        <div className="rounded-[20px_20px_4px_4px] bg-device p-[1.4%] pb-[1.8%] shadow-[0_40px_60px_-30px_#151a2e99]">
+        <div className="rounded-[20px_20px_4px_4px] bg-device p-[1.4%] pb-[1.8%] shadow-[0_40px_60px_-30px_#1d1a2099]">
           <div className="relative grid overflow-hidden rounded-[9px]">
             {GANLI_ROLES.map((r, i) => (
               <Image
@@ -81,7 +81,7 @@ export default function GanliSystem() {
         </div>
         <div aria-hidden="true">
           <div className="mx-[7%] h-[clamp(4px,0.5vw,7px)] bg-[linear-gradient(90deg,#4b5069,#23273a_12%_88%,#4b5069)]" />
-          <div className="relative -mx-[2.2%] h-[clamp(11px,1.5vw,22px)] rounded-[4px_4px_50%_50%/4px_4px_100%_100%] bg-[linear-gradient(#f3f4fa,#c3c8da_22%,#8f95ad_70%,#6d7390)] shadow-[0_26px_30px_-14px_#151a2e80]">
+          <div className="relative -mx-[2.2%] h-[clamp(11px,1.5vw,22px)] rounded-[4px_4px_50%_50%/4px_4px_100%_100%] bg-[linear-gradient(#f3f4fa,#c3c8da_22%,#8f95ad_70%,#6d7390)] shadow-[0_26px_30px_-14px_#1d1a2080]">
             <i className="absolute start-1/2 top-0 h-[42%] w-[15%] translate-x-1/2 rounded-b-[8px] bg-[#9aa0b8]" />
           </div>
         </div>

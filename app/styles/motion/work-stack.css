@@ -74,7 +74,7 @@
   border-radius: 14px;
   background: var(--card);
   box-shadow:
-    0 40px 70px -32px rgba(4, 6, 18, 0.7),
+    0 40px 70px -32px rgba(8, 7, 10, 0.7),
     0 0 0 1px var(--line);
   transition: transform 0.45s var(--ease-out);
 }

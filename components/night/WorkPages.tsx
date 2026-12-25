@@ -10,7 +10,7 @@ import { onScrollFrame } from "@/lib/scroll-fx/loop";
 import { useMotionOff } from "@/lib/stores/a11y";
 import { cn } from "@/lib/ui/cn";
 
-const LOOK = ["bg-cream text-navy", "bg-dusk text-cream-2", "bg-mist text-navy"];
+const LOOK = ["bg-cream text-navy", "bg-ember text-cream-2", "bg-mist text-navy"];
 
 /** Three calendar pages, one per project. On tall enough screens each page is pinned and the next lands on it. */
 export default function WorkPages() {
@@ -50,7 +50,7 @@ export default function WorkPages() {
           <li key={w.slug} className={cn(!motionOff && "page-pin")} style={{ ["--i" as string]: i }}>
             <article
               className={cn(
-                "page-card relative rounded-[28px] shadow-[0_-18px_50px_-26px_#0e1124] mobile:rounded-[22px]",
+                "page-card relative rounded-[28px] shadow-[0_-18px_50px_-26px_#131217] mobile:rounded-[22px]",
                 LOOK[i % LOOK.length],
               )}
             >
@@ -108,7 +108,7 @@ export default function WorkPages() {
                 >
                   {w.screen ? (
                     <span className="block">
-                      <span className="block rounded-[16px] bg-device p-[10px] shadow-[0_34px_50px_-24px_#0e1124b0]">
+                      <span className="block rounded-[16px] bg-device p-[10px] shadow-[0_34px_50px_-24px_#131217b0]">
                         <Image
                           src={w.screen}
                           alt=""

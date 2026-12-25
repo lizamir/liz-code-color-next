@@ -18,7 +18,10 @@ export default function Morning() {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setOpen(true), { threshold: 0.45 });
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setOpen(true), {
+      // by how far it came in, not by how much of it fits: on a phone held sideways it is taller than the screen
+      rootMargin: "0px 0px -45% 0px",
+    });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -27,9 +30,9 @@ export default function Morning() {
     <section
       ref={root}
       id="morning"
-      data-hour={open ? "day" : "dawn"}
+      data-hour="day"
       aria-labelledby="morning-title"
-      className="relative flex min-h-svh flex-col overflow-hidden px-[clamp(18px,4vw,64px)] pt-[clamp(88px,12svh,120px)] pb-[clamp(24px,5svh,56px)] [transition:background_0.8s_var(--ease-out),color_0.4s]"
+      className="relative flex min-h-svh flex-col overflow-hidden px-[clamp(18px,4vw,64px)] pt-[clamp(88px,12svh,120px)] pb-[clamp(24px,5svh,56px)]"
     >
       <h2
         id="morning-title"

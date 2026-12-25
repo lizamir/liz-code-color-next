@@ -28,17 +28,17 @@
 }
 html[data-mode="night"] .cv {
   color-scheme: light;
-  --paper: #fbf9f4;
-  --paper-2: #f1eee6;
+  --paper: #fbf7ef;
+  --paper-2: #f3e9da;
   --card: #fff;
-  --ink: #151a2e;
-  --ink-2: #2a3150;
+  --ink: #1d1a20;
+  --ink-2: #3a343c;
   --on-ink: #fff;
-  --muted: #555b72;
-  --line: rgba(21, 26, 46, 0.13);
+  --muted: #5f5860;
+  --line: rgba(29, 26, 32, 0.13);
   --accent: #2b3fd6;
   --accent-ink: #2b3fd6;
-  --accent-soft: #e8ebfd;
+  --accent-soft: #f5ebdc;
   --on-accent: #fff;
   color: var(--ink);
 }

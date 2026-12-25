@@ -4,13 +4,13 @@ import { SITE } from "@/content";
 export default function ResumeHead() {
   return (
     <header className="flex flex-wrap [align-items:end] justify-between gap-6 border-b-4 border-b-ink pb-[22px]">
-      <div>
-        <h1 className="text-[length:clamp(3rem,8vw,5.4rem)] leading-[1.1] font-black print:text-[26pt]">
+      <div className="min-w-0">
+        <h1 className="text-[length:min(clamp(3rem,8vw,5.4rem),12.5vw)] leading-[1.1] font-black print:text-[26pt]">
           {SITE.person}
         </h1>
         <p className="mt-1 text-accent-ink [font:700_1.2rem_var(--font-display)]">{SITE.role}</p>
       </div>
-      <ul className="grid list-none gap-[2px] p-0 text-[0.95rem] [&_a]:inline-flex [&_a]:min-h-[44px] [&_a]:items-center print:[&_a]:min-h-0 [&_li]:flex [&_li]:min-h-[44px] [&_li]:items-center print:[&_li]:min-h-0">
+      <ul className="grid list-none gap-[2px] p-0 text-[0.95rem] wrap-anywhere [&_a]:inline-flex [&_a]:min-h-[44px] [&_a]:items-center print:[&_a]:min-h-0 [&_li]:flex [&_li]:min-h-[44px] [&_li]:items-center print:[&_li]:min-h-0">
         <li>
           <bdi>{SITE.phone}</bdi>
         </li>

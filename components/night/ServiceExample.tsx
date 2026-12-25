@@ -7,7 +7,7 @@ import { cn } from "@/lib/ui/cn";
 // Small working examples, one per service. Everything in them is a demo and stays on the page.
 
 const chip =
-  "min-h-[46px] rounded-[12px] px-4 py-2 text-[1.05rem] font-bold shadow-[inset_0_0_0_2px_#6b7bef] [transition:background_0.2s,color_0.2s] hover:shadow-[inset_0_0_0_2px_#fff] aria-pressed:bg-lamp aria-pressed:text-navy aria-pressed:shadow-none";
+  "min-h-[46px] rounded-[12px] px-4 py-2 text-[1.05rem] font-bold shadow-[inset_0_0_0_2px_#8a7f78] [transition:background_0.2s,color_0.2s] hover:shadow-[inset_0_0_0_2px_#fff] aria-pressed:bg-lamp aria-pressed:text-navy aria-pressed:shadow-none";
 const card = "rounded-[18px] bg-cream p-5 text-navy";
 
 function Chips<T extends string>({
@@ -121,7 +121,7 @@ function Auto() {
               style={{ animationDelay: `${i * 0.45}s` }}
               className={cn(
                 "block aspect-[1.5] rounded-[16px]",
-                run ? "flow-light bg-lamp" : i === 0 ? "bg-lamp" : "bg-cobalt-deep",
+                run ? "flow-light bg-lamp" : i === 0 ? "bg-lamp" : "bg-coal",
               )}
             />
             {f}
@@ -178,7 +178,7 @@ function System() {
             type="button"
             aria-pressed={on.includes(p)}
             onClick={() => setOn((l) => (l.includes(p) ? l.filter((x) => x !== p) : [...l, p]))}
-            className="grid aspect-[0.8] min-h-[84px] w-full place-items-center rounded-[26%/20%] bg-cobalt-deep text-[1rem] font-bold shadow-[inset_0_0_0_2px_#6b7bef] [transition:background_0.25s,color_0.25s] hover:shadow-[inset_0_0_0_2px_#fff] aria-pressed:bg-lamp aria-pressed:text-navy aria-pressed:shadow-none"
+            className="grid aspect-[0.8] min-h-[84px] w-full place-items-center rounded-[26%/20%] bg-coal text-[1rem] font-bold shadow-[inset_0_0_0_2px_#8a7f78] [transition:background_0.25s,color_0.25s] hover:shadow-[inset_0_0_0_2px_#fff] aria-pressed:bg-lamp aria-pressed:text-navy aria-pressed:shadow-none"
           >
             {p}
           </button>

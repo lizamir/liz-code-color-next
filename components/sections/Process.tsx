@@ -18,7 +18,7 @@ export default function Process() {
 
         <div className="grid grid-cols-[1fr_1.6fr] [align-items:start] gap-10 mobile:grid-cols-[1fr]">
           <div
-            className="reveal rounded-[28px] border border-line bg-[#e7ded3] [padding:18px_16px_20px] text-[#151a2e] shadow-[0_30px_50px_-34px_rgba(16,16,16,0.6)]"
+            className="reveal rounded-[28px] border border-line bg-[#e7ded3] [padding:18px_16px_20px] text-[#1d1a20] shadow-[0_30px_50px_-34px_rgba(16,16,16,0.6)]"
             role="img"
             aria-label="דוגמה לשיחת היכרות: בעלת סטודיו מספרת על העסק, ליז שואלת על הלקוחות ומציעה את הצעד הבא"
           >
@@ -30,7 +30,7 @@ export default function Process() {
                 L
               </i>
               <span>
-                ליז · Code &amp; Color <small className="block font-semibold text-[#555b72]">דוגמה לשיחת היכרות</small>
+                ליז · Code &amp; Color <small className="block font-semibold text-[#5f5860]">דוגמה לשיחת היכרות</small>
               </span>
             </div>
             <div aria-hidden="true">

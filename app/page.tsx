@@ -12,6 +12,7 @@ import OneNight from "@/components/night/OneNight";
 import Questions from "@/components/night/Questions";
 import Services from "@/components/night/Services";
 import Sky from "@/components/night/Sky";
+import Sunrise from "@/components/night/Sunrise";
 import WhatsAppFloat from "@/components/night/WhatsAppFloat";
 import Words from "@/components/night/Words";
 import WorkPages from "@/components/night/WorkPages";
@@ -29,6 +30,7 @@ export default function Home() {
         <Hero />
         <OneNight />
         <Behind />
+        <Sunrise />
         <Morning />
         <Services />
         <GanliSystem />
@@ -37,6 +39,7 @@ export default function Home() {
         <WorkPages />
         <HowAndWho />
         <Questions />
+        <Sky to="sunrise" />
       </main>
       <Closing />
       <WhatsAppFloat />

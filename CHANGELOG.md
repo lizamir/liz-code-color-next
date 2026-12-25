@@ -3,6 +3,29 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com), and versions follow [SemVer](https://semver.org).
 
+## [2.2.0] - 2026-12-25
+
+### Changed
+
+- New colours, **warm sunrise**: nights are a warm near-black, days are cream, and cobalt stays only on buttons,
+  bookings and links. The hours live in `app/styles/base/hours.css`; the skies between them pass through peach and
+  terracotta. The link preview card follows (`public/og-liz-sunrise.jpg`).
+- The night's windows and chat are larger, service rows answer the pointer, Ganli's page shows its dashboards from
+  the first screen, and on phones the WhatsApp button hides while scrolling down.
+- The home page closes in daylight: a sunrise leads into a cream contact section, with a dark footer under it.
+
+### Added
+
+- A painted sunrise between the night and the morning calendar (`components/night/Sunrise.tsx`): the same building
+  from 05:30 to 08:00, with a business that lives on appointments behind each window. With motion off it is simply
+  morning.
+
+### Fixed
+
+- On a phone held sideways the morning calendar opens, the opening fits one screen, and the night's conversations are
+  laid out flat so no message is cut. The CV no longer runs off narrow screens at the largest text size.
+- The menu mark clears at the top of the page, and phone menu links update the address.
+
 ## [2.1.0] - 2026-12-16
 
 ### Changed

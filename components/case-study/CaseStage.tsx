@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content";
 import Arrow from "@/components/ui/Arrow";
+import { screenOf } from "@/lib/projectScreens";
 
 // Five columns of screens on a tilted table: phones and desktops in turn, three to a column.
 const COLUMNS = ["m", "d", "m", "d", "m"] as const;
@@ -24,7 +25,7 @@ export default function CaseStage({ p }: { p: Project }) {
               {[0, 1, 2].map((r) => (
                 <div key={r} className={`cs-screen cs-screen-${kind}`}>
                   <Image
-                    src={`/mock/${p.mock}-${kind}.webp`}
+                    src={screenOf(p, kind, c + r)}
                     alt=""
                     width={kind === "d" ? 1440 : 560}
                     height={kind === "d" ? 900 : 1212}

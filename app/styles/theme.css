@@ -26,18 +26,19 @@
   /* the fixed colours of the homepage's objects (a lit slot, a page, a sheet): they stay the same at every hour */
   --color-lamp: #ffc83d;
   --color-cobalt: #2b3fd6;
-  --color-cobalt-deep: #2334b4;
-  --color-cream: #fbf9f4;
-  --color-cream-2: #f3f1ea;
-  --color-navy: #151a2e;
-  --color-dusk: #0e1124;
-  --color-mist: #e8ebfd;
-  --color-slate: #555b72;
-  --color-hair: #cfd3e6;
-  --color-sky: #d5dbff;
-  --color-haze: #b9c0e4;
+  --color-coal: #3d3843;
+  --color-cream: #fbf7ef;
+  --color-cream-2: #f6f1e7;
+  --color-navy: #1d1a20;
+  --color-dusk: #131217;
+  --color-ember: #2d2930;
+  --color-mist: #f5ebdc;
+  --color-slate: #5f5860;
+  --color-hair: #e0d5c4;
+  --color-sky: #ecdcc3;
+  --color-haze: #d9c8ae;
   --color-whatsapp: #0e7a3f;
-  --color-device: #0a0c18;
+  --color-device: #0e0d11;
 
   --font-heading: var(--font-head);
   --font-text: var(--font-body);

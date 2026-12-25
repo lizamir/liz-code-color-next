@@ -63,9 +63,9 @@
 /* The footer is always a dark sheet, in day and in night: it carries its own light-on-dark tokens, so anything
    inside that uses ink, muted or line (the day/night button, links) stays readable on it. */
 .footer {
-  --ink: #f3f1ea;
-  --on-ink: #151a2e;
-  --muted: #c9cde0;
+  --ink: #f6f1e7;
+  --on-ink: #1d1a20;
+  --muted: #d2cdc6;
   --line: rgba(255, 255, 255, 0.16);
   border-radius: clamp(36px, 5vw, 72px) clamp(36px, 5vw, 72px) 0 0;
 }

@@ -1,14 +1,17 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { HERO, SITE } from "@/content";
 import Window from "@/components/night/Window";
 import ShopSign from "@/components/night/ShopSign";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+import { cn } from "@/lib/ui/cn";
 
 const CELLS = 45;
 /** Windows that are already lit when you arrive, and the room behind each. */
-const LIT: Record<number, number> = { 3: 5, 9: 4, 15: 0, 22: 2, 27: 6, 41: 1 };
+const LIT: Record<number, number> = { 6: 5, 9: 4, 15: 0, 22: 2, 25: 4, 33: 3, 41: 1 };
+/** Lit on phones only: on a computer these two sit behind the menu, so their lights are lower on the wall. */
+const PHONE = [6, 9];
 
 /** The opening: a wall of dark windows built around the headline. A window lights up under the pointer. */
 export default function Hero() {
@@ -33,7 +36,7 @@ export default function Hero() {
       id="top"
       data-hour="night"
       aria-labelledby="hero-title"
-      className="relative h-svh min-h-[560px] overflow-hidden"
+      className="relative h-svh min-h-[560px] overflow-hidden [@media(max-height:480px)]:min-h-0"
       onPointerMove={light}
       onPointerDown={light}
       onPointerLeave={leave}
@@ -42,21 +45,21 @@ export default function Hero() {
         <div className="pointer-events-none z-1 col-[1/-1] row-[2/4] flex flex-col justify-center mobile:col-[1/-1] mobile:row-[2/5] mobile:justify-end">
           <h1
             id="hero-title"
-            className="font-heading text-[length:min(7vw,14svh)] leading-[1.1] font-black whitespace-nowrap mobile:text-[length:min(11.6vw,7.6svh)]"
+            className="font-heading text-[length:min(7vw,14svh)] leading-[1.1] font-black whitespace-nowrap mobile:text-[length:min(11.6vw,7.6svh)] mobile:[@media(max-height:480px)]:text-[length:min(6vw,12svh)]"
           >
             {HERO.lines.map(([a, b]) => (
               <span key={b} className="block">
-                <span className="mobile:block">{a} </span>
-                <span className="mobile:block">{b} </span>
+                <span className="mobile:block mobile:[@media(max-height:480px)]:inline">{a} </span>
+                <span className="mobile:block mobile:[@media(max-height:480px)]:inline">{b} </span>
               </span>
             ))}
           </h1>
         </div>
-        <div className="z-1 col-[1/10] row-[4/5] flex items-center gap-[clamp(20px,3vw,48px)] mobile:col-[1/-1] mobile:row-[5/7] mobile:flex-col mobile:items-start mobile:justify-center mobile:gap-[2svh]">
+        <div className="z-1 col-[1/10] row-[4/5] flex items-center gap-[clamp(20px,3vw,48px)] mobile:col-[1/-1] mobile:row-[5/7] mobile:flex-col mobile:items-start mobile:justify-center mobile:gap-[2svh] mobile:[@media(max-height:480px)]:flex-row mobile:[@media(max-height:480px)]:items-center mobile:[@media(max-height:480px)]:justify-start mobile:[@media(max-height:480px)]:gap-5">
           <a className="btn btn-wa flex-none rounded-[12px]" href={SITE.whatsapp} target="_blank" rel="noreferrer">
             <WhatsAppIcon size={22} /> {HERO.cta}
           </a>
-          <p className="max-w-[46ch] text-[1.2rem] leading-[1.5] text-muted mobile:-order-1 mobile:text-[1.05rem]">
+          <p className="max-w-[46ch] text-[1.2rem] leading-[1.5] text-muted mobile:-order-1 mobile:text-[1.05rem] mobile:[@media(max-height:480px)]:order-none">
             {HERO.lead}
           </p>
         </div>
@@ -67,7 +70,14 @@ export default function Hero() {
           {HERO.time}
         </span>
         {Array.from({ length: CELLS }, (_, i) => (
-          <Window key={i} room={LIT[i] ?? i * 5 + 2} on={i in LIT} className="mobile:[&:nth-of-type(n+13)]:hidden" />
+          <Fragment key={i}>
+            {PHONE.includes(i) && <Window room={LIT[i]} on className="wide:hidden" />}
+            <Window
+              room={LIT[i] ?? i * 5 + 2}
+              on={i in LIT && !PHONE.includes(i)}
+              className={cn((i > 11 || PHONE.includes(i)) && "mobile:hidden")}
+            />
+          </Fragment>
         ))}
       </div>
       <ShopSign

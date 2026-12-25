@@ -1,5 +1,8 @@
 # Design system: ink & cobalt (Dec 2026)
 
+> Updated 25 Dec 2026: the pages run on the hours in `app/styles/base/hours.css` (warm near-black nights, cream days).
+> Cobalt is now for buttons, bookings and links only, never a background. The table below is the earlier palette.
+
 Why this exists: in December 2026 the site moved from the rose palette to **ink & cobalt**, after studying how the
 designer Eden Jarmon builds sites (her skill page at academy.eden-jarmon.com/skill and the 19 demo sites built with
 it). Nothing was copied from her sites; these are the principles taken from them, applied to this brand.

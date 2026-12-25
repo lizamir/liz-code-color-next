@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Project } from "@/content";
 import { island } from "@/components/ui/Devices";
+import { screenOf } from "@/lib/projectScreens";
 
 /** The address shown in the browser bar: the live link's host and path, or the site's own address. */
 function address(p: Project) {
@@ -11,11 +12,11 @@ function address(p: Project) {
 }
 
 /** A phone built in CSS around the project's phone screenshot. */
-function Phone({ p, className }: { p: Project; className?: string }) {
+function Phone({ p, i = 0, className }: { p: Project; i?: number; className?: string }) {
   return (
     <div className={`cx-phone ${className ?? ""}`}>
       <i className={island} />
-      <Image src={`/mock/${p.mock}-m.webp`} alt="" width={560} height={1212} sizes="(max-width: 900px) 40vw, 18vw" />
+      <Image src={screenOf(p, "m", i)} alt="" width={560} height={1212} sizes="(max-width: 900px) 40vw, 18vw" />
     </div>
   );
 }
@@ -26,7 +27,6 @@ function Phone({ p, className }: { p: Project; className?: string }) {
  * Everything is built in CSS around the project's real screenshots; the moves read `--p` (lib/scroll-fx/scrub).
  */
 export default function CaseShowcase({ p }: { p: Project }) {
-  const desk = `/mock/${p.mock}-d.webp`;
   return (
     <section className="cx" data-hour="dawn" aria-label={`המסכים של ${p.title}`}>
       <div className="cx-grid">
@@ -41,7 +41,7 @@ export default function CaseShowcase({ p }: { p: Project }) {
         <figure className="cx-tile cx-table" data-scrub="1 0.2">
           <div className="cx-iso" aria-hidden="true">
             <Phone p={p} className="cx-iso-a" />
-            <Phone p={p} className="cx-iso-b" />
+            <Phone p={p} i={1} className="cx-iso-b" />
             <Phone p={p} className="cx-iso-c" />
           </div>
           <figcaption className="sr-only">שלושה טלפונים עם האתר, מונחים על שולחן</figcaption>
@@ -51,7 +51,13 @@ export default function CaseShowcase({ p }: { p: Project }) {
           <div className="cx-laptop" aria-hidden="true">
             <div className="cx-lid">
               <div className="cx-screen">
-                <Image src={desk} alt="" width={1440} height={900} sizes="(max-width: 900px) 90vw, 760px" />
+                <Image
+                  src={screenOf(p, "d", 1)}
+                  alt=""
+                  width={1440}
+                  height={900}
+                  sizes="(max-width: 900px) 90vw, 760px"
+                />
               </div>
             </div>
             <div className="cx-base" />
@@ -68,7 +74,13 @@ export default function CaseShowcase({ p }: { p: Project }) {
                 <i />
                 <span dir="ltr">{address(p)}</span>
               </div>
-              <Image src={desk} alt="" width={1440} height={900} sizes="(max-width: 900px) 90vw, 820px" />
+              <Image
+                src={screenOf(p, "d", 0)}
+                alt=""
+                width={1440}
+                height={900}
+                sizes="(max-width: 900px) 90vw, 820px"
+              />
             </div>
             <Phone p={p} className="cx-front" />
           </div>

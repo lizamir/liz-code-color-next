@@ -4,6 +4,10 @@ export const moked: Project = {
   slug: "moked",
   meta: "מוקד, סוכן AI בעברית לעסק קטן: עונה ללקוחות מתוך מאגר הידע של העסק, קובע תורים, ועוצר לבקש אישור לפני כל פעולה שמשנה משהו.",
   mock: "moked",
+  screens: {
+    d: ["/work/moked-demo-still.webp", "/work/moked-booked.webp"],
+    m: ["/work/moked-chat-still.webp", "/work/moked-booked-chat.webp"],
+  },
   no: "04",
   title: "MOKED · AI AGENT",
   kicker: "סוכן AI לעסק, כתוב בקוד",

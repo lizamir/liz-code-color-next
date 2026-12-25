@@ -7,6 +7,8 @@ export type Project = {
   /** a short description for search results, when the summary is too long for one (155 characters) */
   meta?: string;
   mock: string; // base name of /public/mock/<mock>-d.webp and -m.webp (desktop and phone screenshots)
+  /** More real screens (16:10 desktop, 560×1212 phone), so the page does not repeat the two above. */
+  screens?: { d?: string[]; m?: string[] };
   no: string;
   title: string;
   kicker: string;
