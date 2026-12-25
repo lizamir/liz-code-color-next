@@ -196,34 +196,6 @@ body:has([data-hour]) .a11y-panel {
   translate: 0 110%;
 }
 
-/* The loader: the slot of the logo lights up, then the page is there. Pure CSS, so it can never get stuck. */
-.night-loader {
-  visibility: hidden;
-  animation: loader-out 0.95s linear;
-}
-.night-loader rect:last-child {
-  animation: loader-slot 0.55s var(--ease-out) both;
-}
-@keyframes loader-out {
-  0%,
-  72% {
-    visibility: visible;
-    opacity: 1;
-  }
-  100% {
-    visibility: visible;
-    opacity: 0;
-  }
-}
-@keyframes loader-slot {
-  from {
-    fill: #2f3869;
-  }
-  to {
-    fill: #ffc83d;
-  }
-}
-
 /* The chosen service: cobalt pours in from the start side, like ink filling the row */
 .flood::before {
   content: "";

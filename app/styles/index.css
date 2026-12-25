@@ -44,5 +44,6 @@
 @import "./motion/services.css" layer(components);
 @import "./motion/case.css" layer(components);
 @import "./motion/night.css" layer(components);
+@import "./motion/intro.css" layer(components);
 
 @import "./accessibility-modes.css" layer(a11y);

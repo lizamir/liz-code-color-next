@@ -1,3 +1,4 @@
+import { BOOT } from "@/lib/siteHead";
 import { describe, expect, it } from "vitest";
 import { MARQUEE, NAV, PROJECTS, SERVICES, SITE } from "@/content";
 
@@ -17,5 +18,11 @@ describe("content rules", () => {
 
   it("does not name a city in public", () => {
     expect(JSON.stringify(SITE)).not.toContain("ירושלים");
+  });
+});
+
+describe("the boot script", () => {
+  it("is valid JavaScript (a syntax error would switch off the saved accessibility choices)", () => {
+    expect(() => new Function(BOOT)).not.toThrow();
   });
 });

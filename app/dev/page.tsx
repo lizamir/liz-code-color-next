@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Reveal from "@/components/motion/Reveal";
 import NavPill from "@/components/night/NavPill";
+import NightLoader from "@/components/night/NightLoader";
 import WhatsAppFloat from "@/components/night/WhatsAppFloat";
 import DevClosing from "@/components/night/dev/DevClosing";
 import DevOpening from "@/components/night/dev/DevOpening";
@@ -23,6 +24,7 @@ export const metadata: Metadata = pageMeta(TITLE, DESCRIPTION, "/dev/");
 export default function DevPage() {
   return (
     <>
+      <NightLoader />
       <div data-hour="night">
         <Header nav={DEV_NAV} other={{ href: "/", label: "לבעלי עסקים" }} themed={false} />
       </div>

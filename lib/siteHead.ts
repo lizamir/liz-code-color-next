@@ -5,7 +5,8 @@ import { intlPhone } from "@/lib/format";
 
 // Runs before first paint: marks JS as on (so reveal animations may start hidden) and restores the
 // visitor's day/night mode and accessibility choices, so nothing flashes.
-export const BOOT = `(function(){var d=document.documentElement;try{d.classList.add('js');if(localStorage.getItem('liz-mode')==='day')delete d.dataset.mode;var s=JSON.parse(localStorage.getItem('liz-a11y')||'{}');if(s.size)d.dataset.size=s.size;if(s.contrast)d.classList.add('a11y-contrast');if(s.motion)d.classList.add('a11y-nomotion');if(s.links)d.classList.add('a11y-links');if(s.spacing)d.classList.add('a11y-spacing')}catch(e){d.classList.add('js')}})();`;
+// It also plays the opening (NightLoader) once per visit, and lets a click or a key skip it.
+export const BOOT = `(function(){var d=document.documentElement;try{d.classList.add('js');if(localStorage.getItem('liz-mode')==='day')delete d.dataset.mode;var s=JSON.parse(localStorage.getItem('liz-a11y')||'{}');if(s.size)d.dataset.size=s.size;if(s.contrast)d.classList.add('a11y-contrast');if(s.motion)d.classList.add('a11y-nomotion');if(s.links)d.classList.add('a11y-links');if(s.spacing)d.classList.add('a11y-spacing');var off=function(){d.dataset.intro='off'};if(sessionStorage.getItem('liz-intro'))off();else{sessionStorage.setItem('liz-intro','1');setTimeout(off,4600);addEventListener('click',off,{once:true});addEventListener('keydown',off,{once:true})}}catch(e){d.classList.add('js')}})();`;
 
 /** Who this site is about, for search engines (schema.org). */
 export const JSON_LD = {
@@ -95,11 +96,11 @@ export function projectLd(p: Project) {
   };
 }
 
-const CARD = {
-  url: "/og-card.png",
+export const CARD = {
+  url: "/og-liz.jpg",
   width: 1200,
   height: 630,
-  alt: "כרטיס הביקור של ליז חג׳ג׳: מפתחת Full-Stack, יישום AI ואוטומציות",
+  alt: "ליז חג׳ג׳ בחלון מואר בלילה, ולידה הלוגו: אתרים וסוכני AI לעסקים שחיים מתורים",
 };
 
 /** Title, description, canonical and link preview of an inner page. A page-level openGraph replaces the layout's

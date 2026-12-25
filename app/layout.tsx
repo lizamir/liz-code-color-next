@@ -3,7 +3,7 @@ import { Gveret_Levin, IBM_Plex_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./styles/index.css";
 import { SITE } from "@/content";
-import { BOOT, JSON_LD } from "@/lib/siteHead";
+import { BOOT, CARD, JSON_LD } from "@/lib/siteHead";
 import AccessibilityToolbar from "@/components/layout/AccessibilityToolbar";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Cursor from "@/components/motion/Cursor";
@@ -62,16 +62,9 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: TITLE,
     description: DESCRIPTION,
-    images: [
-      {
-        url: "/og-card.png",
-        width: 1200,
-        height: 630,
-        alt: "כרטיס הביקור של ליז חג׳ג׳: מפתחת Full-Stack, יישום AI ואוטומציות",
-      },
-    ],
+    images: [CARD],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og-card.png"] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [CARD.url] },
   robots: { index: true, follow: true },
 };
 

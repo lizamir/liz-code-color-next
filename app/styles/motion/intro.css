@@ -1,0 +1,178 @@
+/* ───────────── The opening: a logo is written, the windows light up, the wall opens ─────────────
+   0.1s the L is drawn · 0.6s its cursor lights · 0.7s the name · 0.8s light travels out · 1.75s the wall opens · 2.6s done */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  visibility: hidden;
+  animation: intro-life 2.7s linear;
+}
+@keyframes intro-life {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+/* covers the seams between the windows until they start to open */
+.intro-base {
+  position: absolute;
+  inset: 0;
+  background: #0e1124;
+  animation: intro-gone 0s 1.75s both;
+}
+@keyframes intro-gone {
+  to {
+    visibility: hidden;
+  }
+}
+
+.intro i {
+  position: relative;
+  background: #0e1124;
+  animation: intro-open 0.55s cubic-bezier(0.7, 0, 0.3, 1) calc(1.75s + var(--far) * 0.32s) both;
+}
+@keyframes intro-open {
+  to {
+    transform: scale(0);
+    border-radius: 26%;
+  }
+}
+.intro i[data-window]::before,
+.intro i[data-window]::after {
+  content: "";
+  position: absolute;
+  inset: clamp(3px, 0.4vw, 7px);
+  border-radius: 26% / 18%;
+  background: #1a2044;
+  border: 1.5px solid #2a3161;
+}
+/* the light itself: it passes through every window once and stays in a few */
+.intro i[data-window]::after {
+  background: #ffc83d;
+  border-color: #ffc83d;
+  opacity: 0;
+  animation: intro-light 0.75s ease-out calc(0.72s + var(--far) * 0.6s) both;
+}
+.intro i[data-window]:nth-child(7n + 3)::after {
+  animation-name: intro-stay;
+}
+@keyframes intro-light {
+  35% {
+    opacity: 0.85;
+  }
+}
+@keyframes intro-stay {
+  35%,
+  to {
+    opacity: 1;
+  }
+}
+
+.intro-logo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: #f3f1ea;
+  animation: intro-leave 0.35s ease-in 1.62s both;
+}
+@keyframes intro-leave {
+  to {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+.intro-logo svg {
+  width: clamp(44px, min(13.5svh, 21vw), 132px);
+  animation: intro-pop 0.6s var(--ease-out) both;
+}
+@keyframes intro-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+.intro-logo path {
+  fill: none;
+  stroke: #0e1124;
+  stroke-width: 4.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  animation: intro-write 0.5s cubic-bezier(0.6, 0, 0.2, 1) 0.14s both;
+}
+@keyframes intro-write {
+  from {
+    stroke-dashoffset: 1.12;
+  }
+}
+.intro-cursor {
+  fill: #ffc83d;
+  animation: intro-blink 0.42s steps(1) 0.58s both;
+}
+@keyframes intro-blink {
+  0%,
+  66% {
+    opacity: 0;
+  }
+  33%,
+  100% {
+    opacity: 1;
+  }
+}
+.intro-logo b {
+  display: flex;
+  overflow: hidden;
+  margin-top: 0.3em;
+  padding-block: 0.06em;
+  font: 900 clamp(24px, min(6svh, 10vw), 58px) / 1 var(--font-display);
+}
+.intro-logo b span {
+  animation: intro-rise 0.5s var(--ease-out) calc(0.7s + var(--i) * 0.07s) both;
+}
+@keyframes intro-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+.intro-logo small {
+  margin-top: 0.7em;
+  padding-inline-start: 0.34em;
+  color: #ffc83d;
+  font: 700 clamp(10px, 1.7svh, 15px) / 1 var(--font-display);
+  letter-spacing: 0.34em;
+  animation: intro-type 0.5s steps(12) 0.88s both;
+}
+@keyframes intro-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* the page's own entrances wait for the wall to open */
+html:not([data-intro="off"]):has(.intro) .shop-sign[data-swing] {
+  animation-delay: 1.85s;
+}
+html:not([data-intro="off"], .a11y-nomotion):has(.intro) .lights-on {
+  animation-delay: calc(2.1s + var(--i) * 0.28s);
+}
+
+html[data-intro="off"] .intro,
+.a11y-nomotion .intro {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+  html:not([data-intro="off"]):has(.intro) .shop-sign[data-swing] {
+    animation-delay: 0s;
+  }
+}
+@media print {
+  .intro {
+    display: none;
+  }
+}
