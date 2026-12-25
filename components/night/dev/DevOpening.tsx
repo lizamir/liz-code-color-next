@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { DEV_PROOF, SITE } from "@/content";
+import Window from "@/components/night/Window";
 import { edge, quietLink } from "@/components/night/look";
 import { cn } from "@/lib/ui/cn";
 
 const APPROVAL =
   "הסוכן מוקד עוצר לפני שהוא קובע תור ושואל: לאשר? מתחת שני כפתורים, ״כן, לאשר״ ו״לא״. מתוך שיחה אמיתית שהוקלטה.";
+
+/** Two floors of the building between the name and the details. The lit ones, and the room behind each. */
+const FLOORS = 18;
+const LIT: Record<number, number> = { 2: 2, 7: 6, 10: 4, 14: 3 };
 
 /**
  * The recruiters' opening, exactly one screen: the name and the job, three facts, and the proof beside
@@ -17,20 +22,28 @@ export default function DevOpening() {
       data-hour="night"
       aria-labelledby="dev-title"
       className={cn(
-        "grid min-h-svh grid-cols-[minmax(0,1fr)_auto] grid-rows-[1fr_auto] gap-x-[4vw] gap-y-[3svh] pt-[104px] pb-[4svh] mobile:grid-cols-[minmax(0,1fr)] mobile:grid-rows-[1fr_auto_auto] mobile:gap-y-[2.2svh] mobile:pt-[max(100px,5.9rem)] mobile:[@media(max-height:839px)_and_(orientation:portrait)]:pb-[66px]",
+        "grid min-h-svh grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_minmax(0,1fr)_auto] gap-x-[4vw] gap-y-[3svh] pt-[104px] pb-[4svh] mobile:grid-cols-[minmax(0,1fr)] mobile:grid-rows-[1fr_auto_auto] mobile:gap-y-[2.2svh] mobile:pt-[max(100px,5.9rem)] mobile:[@media(max-height:839px)_and_(orientation:portrait)]:pb-[66px]",
         edge,
       )}
     >
       <h1
         id="dev-title"
-        className="self-center font-heading text-[length:min(5.7vw,16svh)] leading-[1.08] font-black mobile:text-[length:min(11.4vw,7svh)]"
+        className="font-heading text-[length:min(5.7vw,16svh)] leading-[1.08] font-black mobile:self-center mobile:text-[length:min(11.4vw,7svh)]"
       >
         <span className="block">{SITE.person}</span>{" "}
         <span className="block">
           מפתחת <span className="whitespace-nowrap text-lamp mobile:block">Full‑Stack</span>
         </span>
       </h1>
-      <figure className="row-span-2 m-0 grid justify-items-center gap-3 self-center mobile:row-auto mobile:justify-items-start mobile:gap-2 wide:me-10 mobile:[@media(max-height:600px)]:hidden">
+      <div
+        aria-hidden="true"
+        className="col-start-1 row-start-2 grid min-h-0 grid-cols-9 grid-rows-2 gap-[clamp(6px,0.8vw,14px)] mobile:hidden"
+      >
+        {Array.from({ length: FLOORS }, (_, i) => (
+          <Window key={i} room={LIT[i] ?? i * 5 + 2} on={i in LIT} />
+        ))}
+      </div>
+      <figure className="row-span-3 m-0 grid justify-items-center gap-3 self-center mobile:row-auto mobile:justify-items-start mobile:gap-2 wide:me-10 mobile:[@media(max-height:600px)]:hidden">
         <div className="rounded-[min(2.6vw,4.4svh)] bg-device p-[min(0.7vw,1.2svh)] shadow-[0_0_0_1.5px_var(--line),0_50px_80px_-30px_#000] mobile:rounded-[18px] mobile:p-0">
           {/* one <picture>, so a phone never downloads the desktop screen */}
           <picture>

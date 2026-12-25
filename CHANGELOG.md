@@ -3,6 +3,19 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com), and versions follow [SemVer](https://semver.org).
 
+## [2.2.1] - 2026-12-25
+
+### Added
+
+- `/dev/` opens with two floors of windows between the name and the details.
+- A stop button for everything that moves by itself in the BOLD demo, and the licences of Gveret Levin and Plex Mono.
+
+### Changed
+
+- Shorter titles for three project pages, plain hyphens in search titles and fuller business details for search engines.
+- Ganli demo: on phones the child's day has full-size buttons under the strip.
+- Development tools updated (`npm audit` is clean).
+
 ## [2.2.0] - 2026-12-25
 
 ### Changed
