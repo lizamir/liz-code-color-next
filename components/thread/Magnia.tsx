@@ -1,20 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { MAGNIA } from "@/content";
 import { CheckIcon, MailIcon } from "@/components/thread/magniaIcons";
 import { useScrollSteps } from "@/lib/hooks/useScrollSteps";
+import { useSlide } from "@/lib/hooks/useSlide";
+import { onScrollFrame } from "@/lib/scroll-fx/loop";
 
 const SHOW = MAGNIA.steps.findIndex((s) => s.id === "show");
 
 /**
  * The flagship. One request travels down one thread: every step ties another knot, and the kitchen of the customer
- * shows what happened. In the third step the thread hangs over the picture itself, and pulling it sideways turns the
- * old kitchen into the new one, and then everything in it opens, one part after the other.
+ * shows what happened. In the third step the thread hangs over the picture itself: scrolling (or a finger anywhere on
+ * the picture) carries it across, the old kitchen becomes the new one, and then everything in it opens.
  */
 export default function Magnia() {
-  const { step, go, motionOff, scene, stage } = useScrollSteps(MAGNIA.steps.length, 0.7);
+  const { step, go, flat, motionOff, scene, stage, within } = useScrollSteps(MAGNIA.steps.length, 0.7);
   const range = useRef<HTMLInputElement>(null);
   const photo = useRef<HTMLDivElement>(null);
   /** the visitor has the thread in hand: from now on it stays where it was left */
@@ -26,31 +28,74 @@ export default function Magnia() {
     setWas(step);
     if (step < SHOW) setAsked(null);
   }
-  const open = asked ?? step >= SHOW;
+  /** the thread has crossed the whole room */
+  const [across, setAcross] = useState(false);
+  const open = asked ?? across;
 
-  const put = (v: number) => {
-    photo.current?.style.setProperty("--cut", `${v}%`);
+  const cut = useRef(0);
+  const put = useCallback((v: number) => {
+    cut.current = v;
+    photo.current?.style.setProperty("--cut", `${v.toFixed(2)}%`);
     if (range.current) range.current.value = String(v);
-  };
+    setAcross((was) => (v > 97 ? true : v < 50 ? false : was));
+  }, []);
+
   useEffect(() => {
-    const el = range.current;
-    if (!el) return;
     if (step !== SHOW) held.current = false;
-    const from = Number(el.value);
-    const to = step < SHOW ? 0 : 100;
-    if (held.current) return;
-    if (motionOff) return put(to);
+    if (motionOff) {
+      if (!held.current) put(step < SHOW ? 0 : 100);
+      return;
+    }
     let raf = 0;
-    const t0 = performance.now();
+    let last = 0;
+    let goal = step < SHOW ? 0 : 100;
     const run = (t: number) => {
+      raf = 0;
       if (held.current) return;
-      const k = Math.min(1, Math.max(0, (t - t0) / 1700));
-      put(from + (to - from) * (k < 0.5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2));
-      if (k < 1) raf = requestAnimationFrame(run);
+      const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
+      last = t;
+      const left = goal - cut.current;
+      if (Math.abs(left) < 0.3) {
+        last = 0;
+        return put(goal);
+      }
+      // it follows the scrolling, but never crosses faster than the eye
+      put(cut.current + Math.max(-75 * dt, Math.min(75 * dt, left * Math.min(1, dt * 9))));
+      raf = requestAnimationFrame(run);
     };
-    raf = requestAnimationFrame(run);
-    return () => cancelAnimationFrame(raf);
-  }, [step, motionOff]);
+    const to = (v: number) => {
+      goal = v;
+      raf ||= requestAnimationFrame(run);
+    };
+    if (step !== SHOW || flat) {
+      to(goal);
+      return () => cancelAnimationFrame(raf);
+    }
+    let idle: ReturnType<typeof setTimeout>;
+    const read = () => {
+      const k = Math.min(1, Math.max(0, (within(SHOW) - 0.06) / 0.42));
+      to(k * 100);
+      clearTimeout(idle);
+      // the page stopped half way: the thread finishes by itself
+      if (k > 0 && k < 1) idle = setTimeout(() => to(k < 0.3 ? 0 : 100), 500);
+    };
+    read();
+    const off = onScrollFrame(read);
+    return () => {
+      off();
+      clearTimeout(idle);
+      cancelAnimationFrame(raf);
+    };
+  }, [step, flat, motionOff, put, within]);
+
+  const slide = useSlide({
+    off: step !== SHOW,
+    move: (x) => {
+      const r = photo.current!.getBoundingClientRect();
+      held.current = true;
+      put(Math.min(100, Math.max(0, ((x - r.left) / r.width) * 100)));
+    },
+  });
 
   return (
     <section id="agent" data-hour="night" aria-labelledby="agent-title" className="scene" {...scene}>
@@ -74,7 +119,7 @@ export default function Magnia() {
         </ol>
 
         <figure className="flag-show">
-          <div ref={photo} className="flag-photo" data-step={MAGNIA.steps[step].id}>
+          <div ref={photo} className="flag-photo" data-step={MAGNIA.steps[step].id} {...slide}>
             <Image
               src="/thread/kitchen-old.webp"
               alt="מטבח ישן עם ארונות פורמייקה, מקרר קטן והרבה מקום מבוזבז"
@@ -82,7 +127,7 @@ export default function Magnia() {
               height={1050}
               sizes="760px"
             />
-            <div className="flag-after" data-open={open ? "" : undefined} data-self={asked === null ? "" : undefined}>
+            <div className="flag-after" data-open={open ? "" : undefined}>
               <Image
                 src="/thread/kitchen-new.webp"
                 alt="אותו חדר עם מטבח חדש עד התקרה, בגרפיט ובאגוז, שכל פינה בו נפתחת לאחסון"
@@ -115,7 +160,7 @@ export default function Magnia() {
               className="flag-range"
               onInput={(e) => {
                 held.current = true;
-                photo.current?.style.setProperty("--cut", `${e.currentTarget.value}%`);
+                put(Number(e.currentTarget.value));
               }}
             />
             {step === SHOW && (

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { GANLI_ROLES } from "@/content";
 import { quietLink } from "@/components/night/look";
-import { unit, useScrollSteps } from "@/lib/hooks/useScrollSteps";
+import { pastOf, useScrollSteps } from "@/lib/hooks/useScrollSteps";
 import { onScrollFrame } from "@/lib/scroll-fx/loop";
 import { glide } from "@/lib/thread/frames";
 
@@ -33,7 +33,7 @@ export default function GanliSystem() {
     let raf = 0;
     const paint = () => {
       raf = 0;
-      const goal = flat ? n.step : glide(-sec.getBoundingClientRect().top / unit(sec, st, count), count);
+      const goal = flat ? n.step : glide(pastOf(sec, st, count), count);
       n.at += (goal - n.at) * (motionOff ? 1 : 0.14);
       if (Math.abs(goal - n.at) < 0.001) n.at = goal;
       [...el.children].forEach((c, i) => {

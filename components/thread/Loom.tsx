@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { unit } from "@/lib/hooks/useScrollSteps";
+import { pastOf } from "@/lib/hooks/useScrollSteps";
 import { onScrollFrame } from "@/lib/scroll-fx/loop";
 import { glide, pinTo, playReel, thrift } from "@/lib/thread/frames";
 import { cn } from "@/lib/ui/cn";
@@ -111,9 +111,7 @@ export default function Loom({ step, flat, motionOff, scene, stage }: Props) {
     let raf = 0;
     const paint = () => {
       raf = 0;
-      const x = flat
-        ? now.current.step
-        : glide(-el.getBoundingClientRect().top / unit(el, stage.current, REST.length), REST.length);
+      const x = flat ? now.current.step : glide(pastOf(el, stage.current, REST.length), REST.length);
       const i = Math.min(REST.length - 2, Math.floor(x));
       const goal = REST[i] + (REST[i + 1] - REST[i]) * (x - i);
       at = at < 0 ? goal : at + (goal - at) * 0.14;

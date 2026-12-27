@@ -8,7 +8,7 @@ import ServiceExample from "@/components/night/ServiceExample";
 import Turn from "@/components/thread/Turn";
 import { isle, tab, tabLit } from "@/components/ui/controls";
 import { cn } from "@/lib/ui/cn";
-import { unit, useScrollSteps } from "@/lib/hooks/useScrollSteps";
+import { pastOf, useScrollSteps } from "@/lib/hooks/useScrollSteps";
 import { glide } from "@/lib/thread/frames";
 import { hang, type Hanging } from "@/lib/thread/hang";
 
@@ -16,11 +16,11 @@ const COUNT = NIGHT_SERVICES.length;
 
 /**
  * The services on one long thread. Scrolling pulls the thread sideways, from the shop sign of the past to a whole
- * system. Every old tool swings on it, spins round when its turn comes and becomes the thing that does its job today;
+ * system. Every old tool swings on it, and the same scrolling turns it into what does its job today;
  * next to it that thing can be tried.
  */
 export default function Services() {
-  const { step, go, flat, motionOff, scene, stage } = useScrollSteps(COUNT, 0.85);
+  const { step, go, flat, motionOff, scene, stage, within } = useScrollSteps(COUNT, 0.85);
   const track = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const api = useRef<Hanging | null>(null);
@@ -38,7 +38,7 @@ export default function Services() {
     const sec = el.closest("section")!;
     const place = () => {
       const n = now.current;
-      const goal = flat ? n.step : glide(-sec.getBoundingClientRect().top / unit(sec, st, COUNT), COUNT);
+      const goal = flat ? n.step : glide(pastOf(sec, st, COUNT), COUNT);
       n.at += (goal - n.at) * (motionOff ? 1 : 0.24);
       if (Math.abs(goal - n.at) < 0.0005) n.at = goal;
       return n.at * st.clientWidth;
@@ -77,7 +77,14 @@ export default function Services() {
           {NIGHT_SERVICES.map((s, i) => {
             return (
               <div key={s.id} className="pull-room" inert={i !== step}>
-                <Turn id={s.id} active={i === step} near={Math.abs(i - step) < 2} motionOff={motionOff} />
+                <Turn
+                  id={s.id}
+                  index={i}
+                  active={i === step}
+                  near={Math.abs(i - step) < 2}
+                  motionOff={motionOff}
+                  within={flat ? null : within}
+                />
                 <div className="pull-new">
                   <h3>
                     <span className="sr-only">היום: </span>

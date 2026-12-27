@@ -251,7 +251,9 @@ export function hang(root: HTMLElement, canvas: HTMLCanvasElement, { still, trac
       } else {
         w.vx += ((-STIFF * w.x + pull) / w.mass - DRAG * w.vx) * dt;
         w.vy += ((-150 * w.y) / w.mass - 7 * w.vy) * dt;
-        w.x = Math.max(-95, Math.min(95, w.x + w.vx * dt));
+        // on a phone the words are close by: it swings less, so it never covers them
+        const reach = view < 700 ? 22 : 95;
+        w.x = Math.max(-reach, Math.min(reach, w.x + w.vx * dt));
         w.y += w.vy * dt;
       }
       energy += Math.abs(w.x) + Math.abs(w.y) + (Math.abs(w.vx) + Math.abs(w.vy)) * 0.1;

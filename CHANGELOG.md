@@ -3,6 +3,18 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com), and versions follow [SemVer](https://semver.org).
 
+## [2.5.3] - 2026-12-27
+
+### Changed
+
+- Scrolling turns each old tool in the services into today's, with a "then / today" switch in place of the pull cord.
+- Scrolling carries the thread across the kitchen, and the photo can be dragged from any point.
+- The opening button says what it does, and one press plays the film.
+
+### Fixed
+
+- The home page scenes advance by scroll on phones too, also when the browser bars are showing.
+
 ## [2.5.2] - 2026-12-27
 
 ### Changed

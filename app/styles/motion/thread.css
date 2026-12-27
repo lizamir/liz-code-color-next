@@ -474,6 +474,7 @@ html:has([data-world="thread"]) {
   aspect-ratio: 616/660;
   filter: drop-shadow(22px 30px 22px #0008);
   cursor: grab;
+  touch-action: pan-y;
   will-change: transform;
 }
 .pull-thing > * {
@@ -482,103 +483,54 @@ html:has([data-world="thread"]) {
   width: 100%;
   height: 100%;
 }
-.pull-when {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: end;
+/* then or now: a switch whose light slides between the two, as far as the thing has turned */
+.pull-old figcaption {
   width: 100%;
-  max-width: 540px;
-  margin-top: -3svh;
+  max-width: 440px;
 }
-.pull-when > :first-child {
-  justify-self: end;
-}
-.pull-when > :last-child {
-  justify-self: start;
-}
-/* the cord: it hangs from the thing, and a ring asks to be pulled */
-.pull-cord {
-  --pull: 0px;
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  min-width: 190px;
-  cursor: grab;
-  touch-action: none;
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-.pull-cord:active {
-  cursor: grabbing;
-}
-.pull-cord i {
+.turn-switch {
+  --k: 0;
   position: relative;
-  width: 40px;
-  height: 84px;
-  translate: 0 var(--pull);
-  transition: translate 0.55s cubic-bezier(0.3, 1.7, 0.5, 1);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 99px;
+  background: #202024;
+  box-shadow: inset 0 0 0 1.5px #ffffff2e;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.pull-cord[data-held] i {
-  transition: none;
-}
-.pull-cord i::before {
+.turn-switch::before {
   content: "";
   position: absolute;
-  bottom: 38px;
-  left: 50%;
-  width: 5px;
-  /* its upper end is behind the thing, so there is always more of it to pull */
-  height: 280px;
-  margin-left: -2.5px;
-  border-radius: 5px;
-  background: repeating-linear-gradient(155deg, #ff7a52 0 4px, #b3341f 4px 8px);
+  inset: 4px 4px 4px 50%;
+  border-radius: 99px;
+  background: #ff7a52;
+  transform: translateX(calc(var(--k) * -100%));
 }
-.pull-cord i::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 40px;
-  height: 40px;
-  border: 5px solid #ff7a52;
-  border-radius: 50%;
-  box-shadow: 0 0 18px 0 #ff7a5280;
-  transition: box-shadow 0.3s;
+.turn-switch button {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 52px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  color: #f7f5f3;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: inherit;
+  transition: color 0.2s;
 }
-.pull-cord:hover i::after,
-.pull-cord[data-held] i::after {
-  box-shadow: 0 0 26px 4px #ff7a52b3;
+.turn-switch small {
+  font-size: 0.85rem;
+  font-weight: 400;
 }
-.pull-cord:hover i {
-  translate: 0 calc(var(--pull) + 8px);
-}
-.pull-cord span {
-  transition: opacity 0.2s;
-}
-.pull-cord:is([data-held], [data-tug]) span {
-  opacity: 0;
-}
-.pull-cord[data-tug] i {
-  translate: 0 58px;
-  transition: translate 0.34s ease-in-out;
-}
-@media (prefers-reduced-motion: no-preference) {
-  :root:not(.a11y-nomotion) .pull-room:not([inert]) .pull-cord:not([data-held], [data-tug]) i {
-    animation: cord-ask 2.4s ease-in-out 0.8s 2;
-  }
-}
-@keyframes cord-ask {
-  0%,
-  45%,
-  100% {
-    transform: none;
-  }
-  18% {
-    transform: translateY(14px);
-  }
-  30% {
-    transform: translateY(-3px);
-  }
+.turn-switch button[aria-pressed="true"] {
+  color: #141416;
 }
 /* the leap: half way round everything is light */
 .pull-old {
@@ -1426,11 +1378,6 @@ html:has([data-world="thread"]) {
   scale: 1;
   transition-delay: calc(var(--n) * 330ms);
 }
-/* by itself it waits until the thread has crossed the room */
-.flag-after[data-open][data-self] > span,
-.flag-after[data-open][data-self] > b {
-  transition-delay: calc(1500ms + var(--n) * 330ms);
-}
 [data-part="lift"] {
   --n: 0;
   clip-path: inset(15.5% 29.5% 55.5% 27.8%);
@@ -1590,11 +1537,14 @@ html:has([data-world="thread"]) {
   height: 100%;
   margin: 0;
   opacity: 0;
+  /* for the keyboard; a finger or a mouse holds the picture itself (lib/hooks/useSlide.ts) */
+  pointer-events: none;
+}
+.flag-photo[data-step="show"] {
   cursor: ew-resize;
   touch-action: pan-y;
-}
-.flag-range:disabled {
-  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .flag-photo:has(.flag-range:focus-visible) {
   outline: 3px solid var(--accent);
@@ -1747,58 +1697,46 @@ html:has([data-world="thread"]) {
     overflow: hidden;
     clip-path: inset(50%);
   }
+  /* the thing beside its name, the switch under both, and then the thing to try */
   .pull-room {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template: auto auto auto 1fr / auto minmax(0, 1fr);
+    grid-template-areas: "thing name" "thing text" "switch switch" "try try";
     align-content: start;
-    gap: 10px;
-    padding: 50px 18px 16px;
+    gap: 0 16px;
+    padding: 40px 18px 10px;
   }
-  .pull-old {
-    grid-template-columns: auto auto;
-    align-items: end;
-    justify-content: center;
-    gap: 12px;
+  .pull-old,
+  .pull-new {
+    display: contents;
   }
   .pull-thing {
-    height: max(136px, min(25.5svh, 236px));
+    grid-area: thing;
+    height: clamp(118px, 22svh, 210px);
   }
-  .pull-when {
-    grid-template-columns: auto;
-    justify-items: center;
-    align-self: center;
-    width: auto;
-    margin: 0;
-  }
-  .pull-when > :is(:first-child, :last-child) {
+  .pull-old figcaption {
+    grid-area: switch;
     justify-self: center;
+    margin-block: 10px 12px;
   }
-  .pull-cord {
-    gap: 4px;
-    min-width: 0;
-    font-size: 1rem;
-  }
-  .pull-cord i {
-    width: 34px;
-    height: 52px;
-  }
-  .pull-cord i::before {
-    bottom: 32px;
-    height: 34px;
-  }
-  .pull-cord i::after {
-    width: 34px;
-    height: 34px;
-  }
-  .pull-new {
-    padding-top: 0;
+  .turn-switch button {
+    min-height: 46px;
   }
   .pull-new h3 {
+    grid-area: name;
+    padding-top: 14px;
     font-size: 1.6rem;
   }
   .pull-new > p {
-    margin: 4px 0 10px;
-    font-size: 1.08rem;
+    grid-area: text;
+    margin: 4px 0 0;
+    font-size: 1.05rem;
     line-height: 1.35;
+  }
+  .pull-try {
+    grid-area: try;
+    width: 100%;
+    max-width: 520px;
+    justify-self: center;
   }
   [data-world] :is(.ganli-title, .build-title) {
     font-size: min(6vw, 2.4rem);
@@ -1892,9 +1830,6 @@ html:has([data-world="thread"]) {
   }
   .pull-old {
     gap: 0;
-  }
-  .pull-cord i {
-    height: 60px;
   }
   .pull-new > p {
     margin-block: 6px 12px;
@@ -2040,7 +1975,86 @@ html:has([data-world="thread"]) {
 }
 @media (min-width: 600px) and (max-width: 900px) and (min-height: 900px) {
   .pull-thing {
-    height: 36svh;
+    height: 30svh;
+  }
+}
+/* a phone with the browser's bars open: the scenes still fit, so scrolling still moves them */
+@media (max-width: 900px) and (max-height: 720px) {
+  .pull-stage {
+    padding-top: 14px;
+  }
+  .pull-tabs {
+    margin-top: 8px;
+  }
+  .pull-room {
+    padding: 32px 18px 6px;
+  }
+  .pull-old figcaption {
+    margin-block: 6px 10px;
+  }
+  .pull-try {
+    --tap: 49px;
+    zoom: 0.9;
+  }
+  .flag-stage {
+    gap: 8px;
+    padding-block: 14px 10px;
+  }
+  .flag-show {
+    width: 100%;
+  }
+  .flag-photo {
+    width: min(100%, 46svh);
+    margin-inline: auto;
+  }
+  .flag-steps {
+    padding-bottom: 3.6em;
+  }
+  .flag-steps li p {
+    height: 3.2em;
+    line-height: 1.4;
+  }
+  .flag-end .btn {
+    min-height: 46px;
+  }
+}
+@media (max-width: 900px) and (max-height: 640px) {
+  .pull-title {
+    font-size: min(4.6vw, 1.4rem);
+  }
+  .pull-title span {
+    display: inline;
+  }
+  .pull-try {
+    --tap: 53px;
+    zoom: 0.84;
+  }
+  .flag-photo {
+    width: min(100%, 45svh);
+  }
+  .flag-card {
+    right: 4%;
+    bottom: 4%;
+    width: 92%;
+    font-size: 0.92rem;
+  }
+  .flag-chat {
+    gap: 6px;
+  }
+  .flag-chat b {
+    font-size: 1.5rem;
+  }
+  .flag-chat p {
+    padding: 7px 13px;
+  }
+  .flag-asked div {
+    padding-block: 4px;
+  }
+  .reel-view {
+    --w: min(78vw, 50svh);
+  }
+  .reel-foot {
+    margin-top: 2svh;
   }
 }
 /* without JavaScript the thread is a list */

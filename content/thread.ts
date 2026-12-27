@@ -2,7 +2,7 @@
 
 /** What is said while the camera travels along the thread. */
 export const FILM = {
-  pull: "למשוך בחוט",
+  pull: "לראות איך זה עובד",
   then: { title: "פעם הכול היה תלוי בכם.", text: "הפעמון בדלת, הפנקס, כל פנייה ביד." },
   change: { title: "אותו חוט, רק חכם.", text: "אני כותבת את הקוד שעובר בתוכו." },
   now: {

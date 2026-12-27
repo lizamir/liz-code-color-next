@@ -10,10 +10,18 @@ const UNIT = 0.55;
 export const unit = (scene: HTMLElement, stage: HTMLElement | null, count: number) =>
   Math.max(1, (scene.offsetHeight - (stage?.offsetHeight ?? 0)) / count);
 
+/** A scene may be this much taller than the screen: its title goes up a little before the scene stops. */
+const SPARE = 60;
+
+/** How many steps were scrolled so far, with the part of the present one. */
+export const pastOf = (scene: HTMLElement, stage: HTMLElement | null, count: number) =>
+  (-scene.getBoundingClientRect().top - (parseFloat(scene.style.getPropertyValue("--over")) || 0)) /
+  unit(scene, stage, count);
+
 /**
  * A scene that stays on the screen while the page scrolls through its steps (see .scene in motion/scenes.css).
  * Scrolling and pressing move the same `step`: `go(i)` answers at once and the page catches up with it.
- * `flat` is true when motion is off or the scene is taller than the screen; then nothing is pinned and only
+ * `flat` is true when motion is off or the scene is clearly taller than the screen; then nothing is pinned and only
  * pressing moves it, so no content can ever be cut. `pace` is the scrolling of one step, in screens.
  */
 export function useScrollSteps(count: number, pace = UNIT) {
@@ -23,6 +31,7 @@ export function useScrollSteps(count: number, pace = UNIT) {
   const lock = useRef(0);
   const [step, setStep] = useState(0);
   const [tall, setTall] = useState(false);
+  const [over, setOver] = useState(0);
   const flat = motionOff || tall;
   useKeepPlace(flat);
 
@@ -32,19 +41,28 @@ export function useScrollSteps(count: number, pace = UNIT) {
     // The screen without the phone's address bar moving it (min-height is 100svh). Once a scene is too tall for a
     // screen it stays flat there: it may be a little shorter when flat, and must not go back and forth.
     let key = "";
-    let latched = false;
+    let most = 0;
+    let gone = false;
     const measure = () => {
       const screen = parseFloat(getComputedStyle(el).minHeight) || innerHeight;
       const now = `${innerWidth}|${screen}|${getComputedStyle(document.documentElement).fontSize}`;
-      if (now !== key) latched = false;
+      if (now !== key) most = 0;
       key = now;
-      latched ||= el.offsetHeight > screen + 2;
-      setTall(latched);
+      most = Math.max(most, el.offsetHeight - screen);
+      setTall(most > SPARE);
+      setOver(most > 2 && most <= SPARE ? Math.ceil(most) : 0);
     };
     const watch = new ResizeObserver(measure);
     watch.observe(el);
     addEventListener("resize", measure);
+    // the first measure may be of the fallback font, which is taller
+    document.fonts?.ready.then(() => {
+      if (gone) return;
+      most = 0;
+      measure();
+    });
     return () => {
+      gone = true;
       watch.disconnect();
       removeEventListener("resize", measure);
     };
@@ -55,8 +73,7 @@ export function useScrollSteps(count: number, pace = UNIT) {
     if (!el || flat) return;
     return onScrollFrame(() => {
       if (performance.now() < lock.current) return;
-      const past = -el.getBoundingClientRect().top / unit(el, stage.current, count);
-      setStep(Math.min(count - 1, Math.max(0, Math.floor(past))));
+      setStep(Math.min(count - 1, Math.max(0, Math.floor(pastOf(el, stage.current, count)))));
     });
   }, [flat, count]);
 
@@ -67,7 +84,7 @@ export function useScrollSteps(count: number, pace = UNIT) {
       if (!el || flat) return;
       lock.current = performance.now() + 1200;
       // the middle of the step, so a small scroll either way does not leave it
-      const y = el.getBoundingClientRect().top + scrollY + (to + 0.5) * unit(el, stage.current, count);
+      const y = scrollY + (to + 0.5 - pastOf(el, stage.current, count)) * unit(el, stage.current, count);
       if (window.__lenis) {
         // focus may have just moved the page by itself: start from where it really is, or the ride is called off
         window.__lenis.scrollTo(scrollY, { immediate: true, force: true });
@@ -81,7 +98,12 @@ export function useScrollSteps(count: number, pace = UNIT) {
   const scene = {
     ref: root,
     "data-flat": flat ? "" : undefined,
-    style: { ["--travel" as string]: count * pace },
+    style: { ["--travel" as string]: count * pace, ["--over" as string]: `${over}px` },
   };
-  return { step, go, flat, motionOff, scene, stage };
+  /** How far the page is inside step `i`: 0 at its start, 1 at its end. */
+  const within = useCallback(
+    (i: number) => (root.current ? pastOf(root.current, stage.current, count) - i : 0),
+    [count],
+  );
+  return { step, go, flat, motionOff, scene, stage, within };
 }

@@ -111,11 +111,11 @@ test("scrolling flies the film from the old shop to the lit screens", async ({ p
     .toBe("1,1,1,1,1");
 });
 
-test("pulling the thread flies the whole film", async ({ page }) => {
+test("a press on the thread flies the whole film", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
   await page.goto("/");
   await page.waitForTimeout(500);
-  await page.getByRole("button", { name: "למשוך בחוט" }).press("Enter");
+  await page.getByRole("button", { name: "לראות איך זה עובד" }).press("Enter");
   await expect.poll(() => seen(page, "now"), { timeout: 15000 }).toBe(1);
 });
 
@@ -144,7 +144,7 @@ test("an old tool can be pulled, and it swings back", async ({ page }) => {
   await expect.poll(async () => Math.abs((await tool.boundingBox())!.x - box.x), { timeout: 12000 }).toBeLessThan(6);
 });
 
-test("an old tool turns into today's, and back by its button", async ({ page }) => {
+test("scrolling turns an old tool into today's, and the switch turns it back", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
@@ -153,36 +153,55 @@ test("an old tool turns into today's, and back by its button", async ({ page }) 
   const [was, now] = [room.getByRole("button", { name: /פנקס/ }), room.getByRole("button", { name: /יומן שמתמלא/ })];
   await expect(now).toHaveAttribute("aria-pressed", "true", { timeout: 15000 });
   const picture = () => room.locator("canvas").evaluate((c: HTMLCanvasElement) => c.toDataURL().length);
-  await page.waitForTimeout(3500);
+  await page.waitForTimeout(1500);
   const today = await picture();
-  await was.click();
+  await was.press("Enter");
   await expect(was).toHaveAttribute("aria-pressed", "true");
-  await page.waitForTimeout(3000);
+  await page.waitForTimeout(1500);
   expect(await picture()).not.toBe(today);
+  // and a slide of the switch, like a finger would
+  const b = (await room.locator(".turn-switch").boundingBox())!;
+  await page.mouse.move(b.x + b.width * 0.75, b.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width * 0.3, b.y + 20, { steps: 6 });
+  await page.mouse.up();
+  await expect(now).toHaveAttribute("aria-pressed", "true");
 });
 
-test("pulling the cord leaps to today, a short pull falls back", async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
-  await ride(page, "#services", 0, 0.85);
-  const room = page.locator(".pull-room").first();
-  const [was, now] = [room.getByRole("button", { name: /^פעם/ }), room.getByRole("button", { name: /^היום/ })];
-  const cord = room.locator(".pull-cord");
-  await was.click();
-  const pull = async (far: number) => {
-    const b = (await cord.boundingBox())!;
-    await page.mouse.move(b.x + b.width / 2, b.y + 50);
-    await page.mouse.down();
-    await page.mouse.move(b.x + b.width / 2, b.y + 50 + far, { steps: 6 });
-    await page.mouse.up();
-  };
-  await pull(20);
-  await expect(was).toHaveAttribute("aria-pressed", "true");
-  await pull(110);
-  await expect(now).toHaveAttribute("aria-pressed", "true");
-  await cord.press("Enter");
-  await expect(was).toHaveAttribute("aria-pressed", "true");
+test("on phones with the browser's bars open every scene still moves with the scroll", async ({ browser }) => {
+  for (const [width, height] of [
+    [375, 547],
+    [360, 560],
+    [393, 659],
+    [430, 739],
+  ]) {
+    const page = await browser.newPage({ viewport: { width, height }, isMobile: true, hasTouch: true });
+    await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
+    await page.goto("/");
+    await page.waitForTimeout(600);
+    await expect(page.locator(".scene[data-flat]"), `${width}x${height}`).toHaveCount(0);
+    const to = (id: string, part: number) =>
+      page.evaluate(
+        ([id, part]) => {
+          const el = document.querySelector<HTMLElement>(id as string)!;
+          const stage = el.querySelector<HTMLElement>(".scene-stage")!;
+          const y = el.getBoundingClientRect().top + scrollY + Number(part) * (el.offsetHeight - stage.offsetHeight);
+          scrollTo({ top: y, behavior: "instant" });
+        },
+        [id, part],
+      );
+    await to("#services", 0.75);
+    await expect(page.locator("#services").getByRole("button", { name: "CRM", exact: true })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    const cut = () => page.locator(".flag-range").evaluate((el: HTMLInputElement) => Number(el.value));
+    await to("#agent", 0.3);
+    await expect.poll(cut).toBe(0);
+    await to("#agent", 0.52);
+    await expect.poll(cut).toBe(100);
+    await page.close();
+  }
 });
 
 test("the site stays on the glass of the laptop in a window of any shape", async ({ page }) => {
@@ -224,7 +243,9 @@ test("the flagship follows one request, and the thread opens the new kitchen", a
   await expect(thread).toBeEnabled();
   await thread.focus();
   await thread.press("End");
-  await expect.poll(() => flag.locator(".flag-photo").evaluate((e) => e.style.getPropertyValue("--cut"))).toBe("100%");
+  await expect
+    .poll(() => flag.locator(".flag-photo").evaluate((e) => parseFloat(e.style.getPropertyValue("--cut"))))
+    .toBe(100);
   await flag.getByRole("button", { name: "סוגר את התיק" }).click();
   await expect(flag.getByText("תיק מוכן לפגישה")).toBeVisible();
 });
@@ -360,7 +381,7 @@ test("the opening fits every screen", async ({ page }) => {
     await page.waitForTimeout(400);
     const h1 = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
     expect(h1.y).toBeGreaterThan(70);
-    const button = (await page.getByRole("button", { name: "למשוך בחוט" }).boundingBox())!;
+    const button = (await page.getByRole("button", { name: "לראות איך זה עובד" }).boundingBox())!;
     expect(button.y + button.height).toBeLessThanOrEqual(height);
   }
 });

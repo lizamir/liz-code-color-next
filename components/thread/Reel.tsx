@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { NIGHT_WORK } from "@/content";
 import { quietLink } from "@/components/night/look";
 import { isle, tab } from "@/components/ui/controls";
-import { unit, useScrollSteps } from "@/lib/hooks/useScrollSteps";
+import { pastOf, useScrollSteps } from "@/lib/hooks/useScrollSteps";
 import { glide } from "@/lib/thread/frames";
 import { cn } from "@/lib/ui/cn";
 
@@ -35,7 +35,7 @@ export default function Reel() {
     let raf = 0;
     const paint = () => {
       raf = 0;
-      const goal = (flat ? n.step : glide(-sec.getBoundingClientRect().top / unit(sec, st, COUNT), COUNT)) + n.drag;
+      const goal = (flat ? n.step : glide(pastOf(sec, st, COUNT), COUNT)) + n.drag;
       const was = n.at;
       n.at += (goal - n.at) * (motionOff ? 1 : 0.16);
       if (Math.abs(goal - n.at) < 0.0008) n.at = goal;

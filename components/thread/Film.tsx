@@ -132,7 +132,7 @@ const small = "mt-3 text-[length:clamp(1.1rem,1.5vw,1.45rem)] leading-[1.45]";
 
 /**
  * The opening: one camera flight along one thread, from the bell of an old shop to the screens of today. Scrolling
- * flies it, and so does pulling the thread. Without motion it is the first picture and then the last one.
+ * flies it, and so does a press on the thread. Without motion it is the first picture and then the last one.
  */
 export default function Film() {
   const still = useMotionOff();
@@ -206,8 +206,7 @@ export default function Film() {
     };
   }, [still, tall]);
 
-  /** Pulling the thread: a press flies the whole way, a drag flies as far as it is pulled. */
-  const grab = useRef<{ y: number; at: number; far: boolean } | null>(null);
+  /** A press on the thread flies the whole way. */
   const fly = () => {
     const el = root.current;
     if (!el) return;
@@ -322,33 +321,8 @@ export default function Film() {
         </a>
         <button
           type="button"
-          className="pull group/pull relative inline-flex min-h-[54px] cursor-grab touch-none items-center gap-3.5 text-[1.1rem] font-bold active:cursor-grabbing"
-          onPointerDown={(e) => {
-            grab.current = { y: e.clientY, at: scrollY, far: false };
-            e.currentTarget.setPointerCapture(e.pointerId);
-          }}
-          onPointerMove={(e) => {
-            const g = grab.current;
-            if (!g || still) return;
-            const d = e.clientY - g.y;
-            if (Math.abs(d) > 6) g.far = true;
-            if (!g.far) return;
-            const y = Math.max(0, g.at + d * 9);
-            if (window.__lenis) window.__lenis.scrollTo(y, { duration: 0.5 });
-            else scrollTo({ top: y });
-          }}
-          onPointerUp={(e) => {
-            // a drag has already flown; the click that follows it should not fly again
-            if (grab.current?.far) e.currentTarget.dataset.dragged = "";
-            grab.current = null;
-          }}
-          onClick={(e) => {
-            if ("dragged" in e.currentTarget.dataset) {
-              delete e.currentTarget.dataset.dragged;
-              return;
-            }
-            fly();
-          }}
+          className="pull group/pull relative inline-flex min-h-[54px] cursor-pointer items-center gap-3.5 text-[1.1rem] font-bold"
+          onClick={fly}
         >
           <i aria-hidden="true" className="pull-thread" />
           {FILM.pull}
