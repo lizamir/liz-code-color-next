@@ -435,3 +435,47 @@ test("the footer word keeps its size with reduced motion", async ({ page }) => {
   });
   expect(heights).toBe(1);
 });
+
+test("on phones no words lie on the film's screens or on the kitchen, and the bar leaves the titles", async ({
+  page,
+}) => {
+  for (const [width, height] of [
+    [375, 547],
+    [393, 675],
+    [430, 739],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => {
+      const film = document.querySelector<HTMLElement>("#top")!;
+      scrollTo({ top: film.offsetHeight - innerHeight - 5, behavior: "instant" });
+    });
+    await expect(page.locator(".film-stage")).toHaveAttribute("data-now", "");
+    const gap = () =>
+      page.evaluate(() => {
+        const low = [...document.querySelectorAll(".film-panel")].map((p) => p.getBoundingClientRect().bottom);
+        return document.querySelector(".film-now")!.getBoundingClientRect().top - Math.max(...low);
+      });
+    await expect.poll(gap).toBeGreaterThan(-4);
+
+    for (const part of [0.1, 0.3, 0.7, 0.95]) {
+      await page.evaluate((part) => {
+        const el = document.querySelector<HTMLElement>("#agent")!;
+        const run = el.offsetHeight - el.querySelector<HTMLElement>(".scene-stage")!.offsetHeight;
+        scrollTo({ top: el.getBoundingClientRect().top + scrollY + run * part, behavior: "instant" });
+      }, part);
+      const under = () =>
+        page.evaluate(() => {
+          const frame = document.querySelector(".flag-frame")!.getBoundingClientRect();
+          const card = document.querySelector('.flag-card[aria-hidden="false"]')!.getBoundingClientRect();
+          const note = document.querySelector(".flag-show figcaption")!.getBoundingClientRect();
+          const seen = parseFloat(getComputedStyle(document.querySelector(".flag-frame")!).getPropertyValue("--seen"));
+          return card.top >= frame.top + (frame.height * seen) / 100 && card.bottom <= note.top + 1;
+        });
+      await expect.poll(under).toBe(true);
+    }
+  }
+  await page.mouse.wheel(0, -40);
+  await expect(page.locator("header").first()).not.toHaveClass(/translateY\(-140%\)/);
+  await expect(page.locator("header").first()).toHaveClass(/translateY\(-140%\)/, { timeout: 5000 });
+});

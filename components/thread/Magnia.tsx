@@ -104,6 +104,7 @@ export default function Magnia() {
           <h2 id="agent-title" className="flag-title">
             <span className="block">{MAGNIA.title[0]}</span> <span className="block">{MAGNIA.title[1]}</span>
           </h2>
+          <Image src="/thread/magnia.svg" alt="Magnia" width={655} height={216} unoptimized className="flag-logo" />
           <p className="flag-who">{MAGNIA.who}</p>
         </div>
 
@@ -119,57 +120,58 @@ export default function Magnia() {
         </ol>
 
         <figure className="flag-show">
-          <div ref={photo} className="flag-photo" data-step={MAGNIA.steps[step].id} {...slide}>
-            <Image
-              src="/thread/kitchen-old.webp"
-              alt="מטבח ישן עם ארונות פורמייקה, מקרר קטן והרבה מקום מבוזבז"
-              width={1400}
-              height={1050}
-              sizes="760px"
-            />
-            <div className="flag-after" data-open={open ? "" : undefined}>
+          {/* the photo and what the agent did, one under the other: nothing written ever lies on the kitchen */}
+          <div className="flag-frame">
+            <div ref={photo} className="flag-photo" data-step={MAGNIA.steps[step].id} {...slide}>
               <Image
-                src="/thread/kitchen-new.webp"
-                alt="אותו חדר עם מטבח חדש עד התקרה, בגרפיט ובאגוז, שכל פינה בו נפתחת לאחסון"
+                src="/thread/kitchen-old.webp"
+                alt="מטבח ישן עם ארונות פורמייקה, מקרר קטן והרבה מקום מבוזבז"
                 width={1400}
                 height={1050}
                 sizes="760px"
               />
-              {MAGNIA.parts.map((p) => (
-                <span key={p.id} data-part={p.id} aria-hidden="true" />
-              ))}
-              <span data-part="all" aria-hidden="true" />
-              {MAGNIA.parts.map((p) => (
-                <b key={p.id} data-name={p.id} aria-hidden="true">
-                  {p.name}
-                </b>
-              ))}
+              <div className="flag-after" data-open={open ? "" : undefined}>
+                <Image
+                  src="/thread/kitchen-new.webp"
+                  alt="אותו חדר עם מטבח חדש עד התקרה, בגרפיט ובאגוז, שכל פינה בו נפתחת לאחסון"
+                  width={1400}
+                  height={1050}
+                  sizes="760px"
+                />
+                {MAGNIA.parts.map((p) => (
+                  <span key={p.id} data-part={p.id} aria-hidden="true" />
+                ))}
+                <span data-part="all" aria-hidden="true" />
+                {MAGNIA.parts.map((p) => (
+                  <b key={p.id} data-name={p.id} aria-hidden="true">
+                    {p.name}
+                  </b>
+                ))}
+              </div>
+              <span className="flag-thread" aria-hidden="true">
+                <i />
+              </span>
+              <input
+                ref={range}
+                type="range"
+                min={0}
+                max={100}
+                defaultValue={0}
+                dir="ltr"
+                aria-label={MAGNIA.slide}
+                disabled={step !== SHOW}
+                className="flag-range"
+                onInput={(e) => {
+                  held.current = true;
+                  put(Number(e.currentTarget.value));
+                }}
+              />
+              {step === SHOW && (
+                <button type="button" className="flag-open" onClick={() => setAsked(!open)}>
+                  {open ? MAGNIA.close : MAGNIA.open}
+                </button>
+              )}
             </div>
-            <span className="flag-thread" aria-hidden="true">
-              <i />
-            </span>
-            <input
-              ref={range}
-              type="range"
-              min={0}
-              max={100}
-              defaultValue={0}
-              dir="ltr"
-              aria-label={MAGNIA.slide}
-              disabled={step !== SHOW}
-              className="flag-range"
-              onInput={(e) => {
-                held.current = true;
-                put(Number(e.currentTarget.value));
-              }}
-            />
-            {step === SHOW && (
-              <button type="button" className="flag-open" onClick={() => setAsked(!open)}>
-                {open ? MAGNIA.close : MAGNIA.open}
-              </button>
-            )}
-            <Image src="/thread/magnia.svg" alt="Magnia" width={655} height={216} unoptimized className="flag-logo" />
-
             <div className="flag-card flag-chat" aria-hidden={step !== 0}>
               <b className="tabular-nums">{MAGNIA.chat.time}</b>
               {MAGNIA.chat.lines.map((l) => (

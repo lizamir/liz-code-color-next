@@ -22,6 +22,10 @@ const CUTS: Record<
     h: number;
     /** how wide the screens stand, and their middle */ span: number;
     mid: number;
+    /** on a phone: from above the highest screen to under the lowest one; all of it stays above the words */
+    rise?: [number, number];
+    /** the same for the first picture: from the book to the foot of the bell */
+    first?: [number, number];
     pins: Partial<Record<Panel, Corners>>;
   }
 > = {
@@ -70,6 +74,8 @@ const CUTS: Record<
     h: 1440,
     span: 0.9,
     mid: 0.505,
+    rise: [0.165, 0.665],
+    first: [0.21, 0.745],
     pins: {
       lead: [
         [0.1022, 0.2938],
@@ -304,8 +310,8 @@ export default function Film() {
   );
 
   const hero = (
-    <div className={cn(say, "film-say", !still && "film-hero")}>
-      <h1 className="font-heading text-[length:clamp(1.8rem,min(3.9vw,7.2svh),4.3rem)] leading-[1.14] font-extrabold [--font-head:var(--font-ribua)] mobile:text-[length:min(7.6vw,4.7svh)]">
+    <div data-words="hero" className={cn(say, "film-say", !still && "film-hero")}>
+      <h1 className="font-heading text-[length:clamp(1.8rem,min(3.65vw,6.8svh),4.3rem)] leading-[1.14] font-extrabold [--font-head:var(--font-ribua)] mobile:text-[length:min(7.6vw,4.7svh)]">
         {HERO.lines.map((l) => (
           <span key={l[0]} className="block">
             {l.join(" ")}
@@ -331,7 +337,7 @@ export default function Film() {
     </div>
   );
   const words = (id: "then" | "change" | "now") => (
-    <div className={cn(say, "film-say", !still && `film-${id}`)}>
+    <div data-words={id} className={cn(say, "film-say", !still && `film-${id}`)}>
       <h2 className={big}>{FILM[id].title}</h2>
       <p className={small}>{FILM[id].text}</p>
       {id === "now" && (
@@ -367,7 +373,7 @@ export default function Film() {
                 type="button"
                 aria-pressed={asked.n > 0 && asked.i === i}
                 onClick={() => send(i, true)}
-                className={cn(chipClass, "mobile:px-3.5 mobile:text-[1rem]")}
+                className={cn(chipClass, "mobile:px-3 mobile:text-[1rem]")}
               >
                 {t.ask}
               </button>
@@ -459,19 +465,60 @@ function Picture({
       el.style.right = "0px";
       el.style.left = "auto";
       const full = cut.w * s;
+      const top = (h - cut.h * s) * (tall ? 0.35 : 0.5);
+      // on a phone nothing of the picture is behind the words: how high they stand, from the bottom of the screen
+      const low = parseFloat(getComputedStyle(out).paddingBottom);
+      const words = (id: string) => {
+        const w = out.querySelector<HTMLElement>(`[data-words="${id}"]`);
+        return w ? w.offsetHeight + low : 0;
+      };
+      const now = words("now");
+      const hero = words("hero");
+      out.style.setProperty("--words", `${now}px`);
+      out.style.setProperty("--words-hero", `${hero}px`);
       // on a narrow or a tall window it also steps back, until every screen is whole
-      const back = Math.min(1, out.clientWidth / (full * cut.span));
+      let back = Math.min(1, out.clientWidth / (full * cut.span));
+      let lift = 0;
+      // a phone on its side (the same measure as in thread.css): the screens on the left half, the words on the right
+      const beside = !tall && matchMedia("(max-height: 480px)").matches;
+      if (cut.rise && now) {
+        const [from, to] = cut.rise;
+        const room = out.clientHeight - now;
+        back = Math.min(back, room / ((to - from) * cut.h * s));
+        lift = (room - (to + from) * cut.h * s * back) / 2 - top;
+      } else if (now && beside) {
+        back = (out.clientWidth * 0.5) / (full * cut.span);
+        lift = out.clientHeight / 2 - 0.42 * cut.h * s * back - top;
+      } else if (now) {
+        // on a computer the cables of the screens on the right pass over the title, and never through it
+        const at = (y: number) => top + y * cut.h * s * back;
+        lift = Math.max(Math.min(0, out.clientHeight - now - 14 - at(0.68)), Math.min(0, 76 - at(0.24)));
+      }
+      if (cut.first && hero) {
+        const [from, to] = cut.first;
+        const bar = 74; // the logo and the menu
+        const small = Math.min(1, Math.max(0.8, (out.clientHeight - hero - bar) / ((to - from) * cut.h * s)));
+        el.style.setProperty("--back-hero", String(small));
+        el.style.setProperty("--lift-hero", `${bar - from * cut.h * s * small - top}px`);
+        el.style.setProperty("--pan-hero", `${Math.min(0, full * small - out.clientWidth) / 2}px`);
+        el.style.setProperty("--thin-hero", full * small < out.clientWidth - 1 ? "1" : "0");
+      }
+      const wide = full * back;
+      const spare = wide - out.clientWidth;
       el.style.setProperty("--back", String(back));
+      el.style.setProperty("--lift", `${lift}px`);
       el.style.setProperty(
         "--pan",
-        `${Math.max(0, Math.min(full * back - out.clientWidth, (1 - cut.mid) * full * back - out.clientWidth / 2))}px`,
+        `${beside ? wide * (1 - cut.mid - cut.span / 2) - out.clientWidth / 2 : spare < 0 ? spare / 2 : Math.max(0, Math.min(spare, (1 - cut.mid) * wide - out.clientWidth / 2))}px`,
       );
-      el.toggleAttribute("data-back", back < 0.995);
-      el.style.top = `${(h - cut.h * s) * (tall ? 0.35 : 0.5)}px`;
+      el.style.setProperty("--thin", spare < -1 ? "1" : "0");
+      el.toggleAttribute("data-back", back < 0.995 || lift < -1);
+      el.style.top = `${top}px`;
       el.style.setProperty("--s", String(s));
     };
     const watch = new ResizeObserver(fit);
     watch.observe(out);
+    out.querySelectorAll("[data-words]").forEach((w) => watch.observe(w));
     return () => watch.disconnect();
   }, [tall, cut]);
   return (

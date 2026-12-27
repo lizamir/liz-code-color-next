@@ -3,6 +3,17 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com), and versions follow [SemVer](https://semver.org).
 
+## [2.5.4] - 2026-12-27
+
+### Changed
+
+- On phones the words of the opening film stand under the picture, and on computers the cables pass over the title.
+- In the kitchen section everything the agent writes is under the photo, and the Magnia logo is beside the title.
+
+### Fixed
+
+- On phones the top bar no longer stays over the title of a pinned scene.
+
 ## [2.5.3] - 2026-12-27
 
 ### Changed
