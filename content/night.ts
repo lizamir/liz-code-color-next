@@ -120,7 +120,7 @@ export const NIGHT_WORK = [
   {
     slug: "telegram-bot",
     // the same page, with its old accent colour repainted to suit this one
-    mock: "bot-warm",
+    mock: "bot",
     kind: "לקוחה",
     title: "הסוכן של הקליניקה",
     text: "עונה בטלגרם מתוך המידע של הקליניקה, בודק מה פנוי ביומן וקובע תור רק אחרי אישור.",

@@ -3,6 +3,12 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com), and versions follow [SemVer](https://semver.org).
 
+## [2.5.1] - 2026-12-27
+
+### Changed
+
+- The Telegram bot demo wears the graphite and coral look and the One Thread logo, with new screenshots.
+
 ## [2.5.0] - 2026-12-27
 
 ### Added
