@@ -357,7 +357,8 @@ export function hang(root: HTMLElement, canvas: HTMLCanvasElement, { still, trac
 
   const size = new ResizeObserver(measure);
   size.observe(root);
-  const io = new IntersectionObserver(([e]) => {
+  const io = new IntersectionObserver((all) => {
+    const e = all[all.length - 1]; // several reports can come at once: the last one is now
     const now = e.isIntersecting;
     if (now && !seen && !still) weights.forEach((w, i) => (w.vx += i % 2 ? -160 : 190));
     seen = now;

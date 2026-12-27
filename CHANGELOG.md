@@ -3,6 +3,16 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com), and versions follow [SemVer](https://semver.org).
 
+## [2.5.2] - 2026-12-27
+
+### Changed
+
+- Every demo credits One Thread, with new screenshots for Community OS and Signature Engine.
+
+### Fixed
+
+- The old tools in the services now always turn into today's by themselves.
+
 ## [2.5.1] - 2026-12-27
 
 ### Changed

@@ -1,4 +1,4 @@
-# Liz Code & Color — portfolio
+# One Thread: portfolio
 
 Portfolio of **Liz Hajage**: full-stack, AI and automation. Next.js (App Router, static export), React, TypeScript.
 Live: https://lizhajage.co.il

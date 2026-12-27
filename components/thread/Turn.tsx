@@ -62,9 +62,14 @@ export default function Turn({ id, active, near, motionOff }: Props) {
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const load = new IntersectionObserver(([e]) => e.isIntersecting && setClose(true), { rootMargin: "120% 0px" });
+    const load = new IntersectionObserver((all) => all.some((e) => e.isIntersecting) && setClose(true), {
+      rootMargin: "120% 0px",
+    });
     // it waits until the whole of it is on the screen, so the change is not missed
-    const look = new IntersectionObserver(([e]) => setSeen(e.intersectionRatio > 0.85), { threshold: [0, 0.85, 0.9] });
+    // (several reports can come at once: the last one is where it is now)
+    const look = new IntersectionObserver((all) => setSeen(all[all.length - 1].intersectionRatio > 0.85), {
+      threshold: [0, 0.85, 0.9],
+    });
     load.observe(el);
     look.observe(el);
     return () => {
