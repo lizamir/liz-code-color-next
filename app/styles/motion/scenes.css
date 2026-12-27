@@ -1,0 +1,835 @@
+/* ───────────── The scenes after the story ─────────────
+   A scene stays on the screen while the page scrolls through its steps (lib/hooks/useScrollSteps.ts). When it cannot
+   fit, or motion is off, it is `data-flat`: an ordinary section that is moved only by its buttons.
+   Three colors only: near-black, cream, and yellow for light and for what is chosen. */
+.scene {
+  position: relative;
+}
+.scene:not([data-flat]) {
+  height: calc((1 + var(--travel)) * 100svh);
+}
+.scene-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  min-height: 100svh;
+  padding: 92px clamp(18px, 4vw, 64px) 40px;
+}
+.scene[data-flat] > .scene-stage {
+  position: relative;
+}
+
+/* ── The lift ── */
+.lift-stage {
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 4svh 4vw;
+  padding-block: 0;
+}
+.lift-title {
+  margin: 0;
+  padding-top: max(92px, 12svh);
+  font: 900 min(3.5vw, 6.6svh) / 1.14 var(--font-head);
+}
+/* the ground floor is at the bottom, as in a building */
+.lift-floors {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  align-self: start;
+  border-bottom: 5px solid var(--ink);
+}
+[data-hour] .lift-floor {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 48px;
+  padding: 0.24em 0.5em;
+  border-top: 2px solid var(--line);
+  color: var(--ink);
+  font: 900 min(2.5vw, 4.6svh) / 1.2 var(--font-head);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background 0.35s,
+    padding 0.45s var(--ease-out);
+}
+.lift-floor b {
+  min-width: 1em;
+  font-size: 0.7em;
+}
+[data-hour] .lift-floor:hover {
+  background: var(--paper-2);
+}
+[data-hour] .lift-floor[aria-pressed="true"] {
+  padding-inline-start: 1.1em;
+  background: #ffc83d;
+}
+.lift-shaft {
+  position: relative;
+  grid-area: 1 / 2 / 3 / 3;
+  display: grid;
+  align-items: center;
+  margin-inline-end: calc(clamp(18px, 4vw, 64px) * -1);
+  padding: 24px clamp(18px, 4vw, 64px);
+  overflow: hidden;
+  background: #1d1a20;
+}
+/* the floors that pass by, and the two cables */
+.lift-rail {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#3d3a45 0 0) 42% 0 / 3px 100% no-repeat,
+    linear-gradient(#3d3a45 0 0) 58% 0 / 3px 100% no-repeat;
+}
+.lift-rail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(#0000 0 326px, #3d3a45 326px 340px);
+  background-size: 100% 340px;
+  background-position-y: calc(var(--at) * 340px);
+  transition: background-position-y 0.95s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.lift-cab {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: min(66svh, 620px);
+  min-height: fit-content;
+  overflow: hidden;
+  border: 8px solid #3d3a45;
+  border-radius: 10px;
+  background: #131217;
+  color: #f6f1e7;
+}
+.lift-now {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  background: #3d3a45;
+  color: #ffc83d;
+  font: 900 2.1rem/52px var(--font-head);
+  text-align: center;
+}
+.lift-room {
+  grid-area: 2/1;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-items: start;
+  gap: 14px;
+  padding: clamp(16px, 2.2vw, 34px);
+  visibility: hidden;
+}
+.lift-room[data-on] {
+  visibility: visible;
+}
+.lift-name {
+  margin: 0;
+  font: 900 clamp(1.7rem, 3.2vw, 3.2rem) / 1.12 var(--font-head);
+}
+.lift-text {
+  max-width: 40ch;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  line-height: 1.45;
+}
+/* the working example sits right under its text, and fills the cab */
+.lift-room > :last-child {
+  margin-top: 18px;
+}
+@media (min-width: 1200px) and (min-height: 800px) {
+  .lift-room > :last-child {
+    zoom: 1.2;
+  }
+}
+.lift-door {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 50%;
+  border-right: 3px solid #1d1a20;
+  background:
+    linear-gradient(#1d1a20 0 0) 88% 50% / 8px 70px no-repeat,
+    #ffc83d;
+  transform: translateX(-101%);
+  transition: transform 0.62s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.lift-door:last-child {
+  right: 0;
+  left: auto;
+  border: 0;
+  border-left: 3px solid #1d1a20;
+  background-position:
+    12% 50%,
+    0 0;
+  transform: translateX(101%);
+}
+.lift-cab[data-closed] .lift-door {
+  transform: none;
+  transition: transform 0.38s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+/* ── Three keys, one system ── */
+.ganli-stage {
+  grid-template: auto auto / minmax(0, 0.8fr) minmax(0, 1.5fr);
+  align-content: center;
+  align-items: center;
+  gap: 2.4svh 4vw;
+  padding-block: 76px 24px;
+}
+.ganli-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: 900 min(4.3vw, 8svh) / 1.12 var(--font-head);
+}
+.ganli-who {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+.ganli-keys {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+[data-hour] .ganli-role {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 62px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 2px var(--line);
+  font: 900 clamp(1.4rem, 1.9vw, 1.9rem) / 1.15 var(--font-head);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s,
+    translate 0.45s var(--ease-out);
+}
+[data-hour] .ganli-role:hover {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+[data-hour] .ganli-role[aria-pressed="true"] {
+  translate: -12px 0;
+  background: #ffc83d;
+  box-shadow: none;
+}
+.ganli-key {
+  width: 46px;
+  flex: none;
+  fill: currentColor;
+  fill-rule: evenodd;
+  transform: scaleX(-1);
+  transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.ganli-role[aria-pressed="true"] .ganli-key {
+  transform: scaleX(-1) rotateX(180deg) rotate(-12deg);
+}
+.ganli-text {
+  display: grid;
+  min-height: 4.6em;
+  max-width: 36ch;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+.ganli-text p {
+  grid-area: 1/1;
+  margin: 0;
+}
+.ganli-text p:not([data-on]) {
+  visibility: hidden;
+}
+.ganli-screen {
+  width: min(100%, 86svh);
+  margin: 0;
+  padding: 0 2%;
+  justify-self: center;
+}
+
+/* ── A shop is built ── */
+.build-stage {
+  grid-template: 1fr auto auto 1fr / minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 5vw;
+}
+.build-title {
+  grid-area: 2/2;
+  margin: 0 0 3svh;
+  font: 900 min(4.3vw, 8svh) / 1.12 var(--font-head);
+}
+.build-stage > .shop {
+  grid-area: 1 / 1 / 5 / 2;
+  width: 100%;
+  max-height: calc(100svh - 140px);
+}
+.build-steps {
+  grid-area: 3/2;
+}
+.build-steps {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-hour] .build-steps button {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  width: 100%;
+  min-height: 54px;
+  color: var(--muted);
+  font: 900 clamp(1.5rem, 2.3vw, 2.3rem) / 1.2 var(--font-head);
+  text-align: start;
+  cursor: pointer;
+  transition: color 0.4s;
+}
+.build-steps b {
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  aspect-ratio: 1;
+  flex: none;
+  border: 2px solid #8a8087;
+  border-radius: 8px;
+  font-size: 0.8em;
+  line-height: 1;
+  transition:
+    background 0.4s,
+    border-color 0.4s,
+    color 0.4s;
+}
+.build-steps [data-done] b {
+  border-color: #ffc83d;
+  color: #ffc83d;
+}
+.build-steps [data-on] b {
+  border-color: #ffc83d;
+  background: #ffc83d;
+  color: #1d1a20;
+}
+[data-hour] .build-steps [data-on] button,
+[data-hour] .build-steps button:hover {
+  color: var(--ink);
+}
+.build-text {
+  max-width: 40ch;
+  margin: 0;
+  padding: 0 calc(clamp(1.5rem, 2.3vw, 2.3rem) * 2.06) 14px 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  line-height: 1.5;
+}
+
+/* The drawing. Its walls follow the hour it stands in; the light is always yellow. */
+.shop {
+  --wall: #efe4d2;
+  --edge: #1d1a20;
+  --off: #fffdf8;
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+[data-hour="night"] .shop,
+[data-hour="dusk"] .shop {
+  --wall: #2a2731;
+  --edge: #57525f;
+  --off: #131217;
+}
+.shop .lit {
+  fill: #ffc83d;
+}
+.shop .dark {
+  fill: #1d1a20;
+}
+.shop .ink {
+  fill: var(--ink);
+}
+.shop .line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.shop .wall {
+  fill: var(--wall);
+}
+.shop :is(.roof, .ground) {
+  fill: var(--edge);
+}
+.shop .pane {
+  fill: var(--off);
+  stroke: var(--edge);
+  stroke-width: 4;
+  transition: fill 0.4s calc(var(--i) * 0.11s);
+}
+.shop[data-stage="3"] .pane {
+  fill: #ffc83d;
+}
+.shop .board {
+  fill: #f6f1e7;
+  stroke: var(--edge);
+  stroke-width: 3;
+}
+.shop-name {
+  fill: #1d1a20;
+  font-family: var(--font-head);
+  font-weight: 900;
+  direction: rtl;
+}
+.shop .awning path {
+  fill: #1d1a20;
+  transition: fill 0.5s 0.5s;
+}
+.shop .awning [data-odd] {
+  fill: #57525f;
+}
+.shop[data-stage="3"] .awning [data-odd] {
+  fill: #ffc83d;
+}
+.shop:not([data-stage="3"]) :is(.shop-name, .shop-built .dark) {
+  opacity: 0;
+}
+.shop :is(.shop-name, .shop-built .dark) {
+  transition: opacity 0.5s 0.5s;
+}
+.shop-talk,
+.shop-plan,
+.shop-built {
+  transition:
+    opacity 0.45s,
+    clip-path 1.1s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.shop:not([data-stage="0"]) .shop-talk {
+  opacity: 0;
+}
+.shop-plan path {
+  fill: none;
+  stroke: #ffc83d;
+  stroke-width: 3;
+  stroke-dasharray: 11 8;
+}
+/* the plan is drawn from one side to the other, the building rises from the ground */
+.shop-plan {
+  clip-path: inset(-10px -10px -10px 0);
+}
+.shop[data-stage="0"] .shop-plan {
+  clip-path: inset(-10px -10px -10px 101%);
+}
+.shop:is([data-stage="2"], [data-stage="3"]) .shop-plan {
+  opacity: 0;
+  transition-delay: 0.8s;
+}
+.shop-built {
+  clip-path: inset(-10px -10px -10px -10px);
+}
+.shop:is([data-stage="0"], [data-stage="1"]) .shop-built {
+  clip-path: inset(101% -10px -10px -10px);
+}
+
+/* Liz in her window: the frame of every window in the story */
+.framed-window {
+  overflow: hidden;
+  border: 10px solid #ffc83d;
+  border-bottom-width: 22px;
+  border-radius: 10px;
+}
+
+/* ── Five stations, one tower (the path on /dev/) ── */
+.tower-stage {
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 3svh 5vw;
+  padding-bottom: 0;
+}
+.tower {
+  grid-area: 1 / 2 / 3 / 3;
+  display: flex;
+  flex-direction: column-reverse;
+  align-self: end;
+  gap: clamp(6px, 1.2svh, 12px);
+  padding: 0 clamp(10px, 1.4vw, 22px) clamp(14px, 3svh, 30px);
+  border-top: 14px solid #57525f;
+  background: #2a2731;
+}
+[data-hour] .tower button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: min(13.4svh, 124px);
+  padding: 0 clamp(14px, 1.8vw, 28px);
+  overflow: hidden;
+  border: 2px solid #57525f;
+  border-bottom-width: 6px;
+  border-radius: 5px;
+  background: #131217;
+  color: #d2cdc6;
+  font: 900 clamp(1.05rem, 1.7vw, 1.6rem) / 1.2 var(--font-head);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background 0.5s,
+    color 0.5s,
+    border-color 0.3s;
+}
+[data-hour] .tower button:hover {
+  border-color: #ffc83d;
+}
+[data-hour] .tower [data-lit] {
+  border-color: #ffc83d;
+  color: #ffc83d;
+}
+[data-hour] .tower [aria-pressed="true"] {
+  background: #ffc83d;
+  color: #1d1a20;
+}
+.tower svg {
+  width: auto;
+  height: min(9svh, 84px);
+  flex: none;
+  align-self: end;
+  fill: currentColor;
+}
+.tower-say {
+  display: grid;
+  align-self: center;
+}
+.tower-say > div {
+  grid-area: 1/1;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.25s,
+    translate 0.25s,
+    visibility 0.25s;
+}
+.tower-say > [data-on] {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.5s 0.25s,
+    translate 0.5s 0.25s var(--ease-out),
+    visibility 0s;
+}
+
+/* ── The hour between two parts: houses, the sun, windows ── */
+.sky {
+  --p: 0.7;
+  --sky-start: #f5ebdc;
+  --sky-end: #1f1c22;
+  position: relative;
+  height: clamp(220px, 46svh, 440px);
+  margin-block: -1px;
+  overflow: hidden;
+  background: var(--sky-start);
+}
+.sky-sunrise {
+  --sky-start: #1f1c22;
+  --sky-end: #fbf7ef;
+}
+.sky svg {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: 78%;
+  overflow: visible;
+  fill: var(--sky-end);
+}
+.sky i {
+  position: absolute;
+  top: 12%;
+  left: 24%;
+  width: clamp(110px, 24svh, 220px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffc83d;
+  transform: translateY(calc(var(--p) * 105%));
+}
+.sky-sunrise i {
+  transform: translateY(calc((1 - var(--p)) * 150%));
+}
+.sky rect {
+  fill: #ffc83d;
+  opacity: clamp(0, var(--p) * 16 - var(--i) - 2, 1);
+}
+.sky-sunrise rect {
+  fill: #1d1a20;
+  opacity: 1;
+}
+
+/* ── Phones ── */
+@media (max-width: 900px) {
+  .scene-stage {
+    padding: max(26px, 3svh) 18px 18px;
+  }
+  .lift-stage {
+    grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+    gap: 14px;
+    padding: 24px 0 0;
+  }
+  .lift-title {
+    padding: 0 18px;
+    font-size: min(5.8vw, 2.6rem);
+  }
+  .lift-floors {
+    flex-direction: row;
+    align-self: auto;
+    margin-inline: 18px;
+  }
+  [data-hour] .lift-floor {
+    flex: 1;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0;
+    border-top: 0;
+    font-size: 1.6rem;
+  }
+  .lift-floor b {
+    min-width: 0;
+    font-size: 1.35rem;
+    text-align: center;
+  }
+  .lift-floor span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  [data-hour] .lift-floor[aria-pressed="true"] {
+    padding-inline-start: 0;
+  }
+  .lift-shaft {
+    grid-area: auto;
+    margin: 0;
+    padding: 12px;
+  }
+  .lift-cab {
+    height: min(100%, 500px);
+    border-width: 5px;
+  }
+  .lift-now {
+    display: none;
+  }
+  .lift-room {
+    gap: 8px;
+    /* the last line stays clear of the accessibility button */
+    padding: 14px 14px 42px;
+  }
+  .lift-room > :last-child {
+    margin-top: 2px;
+  }
+  .lift-text {
+    line-height: 1.4;
+  }
+
+  .ganli-stage {
+    padding-block: max(26px, 3svh) 18px;
+    grid-template: none / minmax(0, 1fr);
+    gap: 9px;
+  }
+  .ganli-title {
+    font-size: min(8.2vw, 3rem);
+  }
+  .ganli-side {
+    display: contents;
+  }
+  .ganli-who {
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+  .ganli-screen {
+    order: 1;
+    width: min(100%, 48svh);
+  }
+  .ganli-keys {
+    order: 2;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 0;
+  }
+  [data-hour] .ganli-role {
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 0 6px;
+    font-size: 1.05rem;
+  }
+  [data-hour] .ganli-role[aria-pressed="true"] {
+    translate: none;
+  }
+  .ganli-key {
+    width: 22px;
+  }
+  .ganli-text {
+    order: 3;
+    min-height: 3em;
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .ganli-text ~ div {
+    order: 4;
+    column-gap: 14px;
+    margin: 0;
+  }
+  .ganli-text ~ div .btn {
+    padding-inline: 16px;
+  }
+
+  .build-stage {
+    grid-template: none / minmax(0, 1fr);
+    align-content: center;
+    gap: 14px;
+  }
+  .build-stage > * {
+    grid-area: auto !important;
+  }
+  .build-title {
+    margin: 0;
+    font-size: min(8.2vw, 3rem);
+  }
+  .build-stage > .shop {
+    max-height: 34svh;
+  }
+  .build-steps {
+    gap: 0;
+  }
+  [data-hour] .build-steps button {
+    min-height: 46px;
+    font-size: 1.3rem;
+  }
+  /* one text at a time, under its own stage */
+  .build-steps li:not([data-on]) .build-text {
+    display: none;
+  }
+  .build-steps {
+    min-height: 282px;
+    align-content: start;
+  }
+  .build-text {
+    padding: 0 2.7rem 8px 0;
+    line-height: 1.4;
+  }
+
+  .tower-stage {
+    grid-template: auto auto auto / minmax(0, 1fr);
+    align-content: space-between;
+    gap: 14px;
+  }
+  .tower {
+    grid-area: auto;
+    align-self: end;
+    gap: 5px;
+    padding-bottom: 8px;
+    border-top-width: 8px;
+  }
+  [data-hour] .tower button {
+    min-height: 46px;
+    border-bottom-width: 4px;
+    font-size: 0.95rem;
+    line-height: 1.1;
+    /* the drawings stay clear of the accessibility button */
+    padding-inline-end: 52px;
+  }
+  .tower svg {
+    height: 34px;
+  }
+}
+/* the tablet held upright has room for the names of the floors */
+@media (min-width: 600px) and (max-width: 900px) {
+  .ganli-screen {
+    width: min(100%, 70svh);
+  }
+}
+
+/* on a narrow screen the row of houses is drawn at its own size, from a place where whole houses show */
+@media (max-width: 780px) {
+  .sky svg {
+    right: auto;
+    left: calc(50% - 395px);
+    width: 1440px;
+    max-width: none;
+    height: 300px;
+  }
+}
+
+/* without JavaScript every floor, role and station is shown, one under the other */
+@media (scripting: none) {
+  .scene:not([data-flat]) {
+    height: auto;
+  }
+  .scene-stage {
+    position: relative;
+  }
+  .lift-cab,
+  .tower-say,
+  .ganli-text {
+    display: block;
+    height: auto;
+  }
+  .lift-room,
+  .tower-say > div,
+  .ganli-text p:not([data-on]) {
+    visibility: visible;
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene *::before,
+  .shop * {
+    transition: none;
+  }
+}
+html.a11y-nomotion :is(.scene *, .scene *::before, .shop *) {
+  transition: none;
+}
+
+/* ── What clients wrote: each message in its own window, whose light goes on when it is reached ── */
+.word {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 0;
+  padding: clamp(22px, 3.4vw, 56px);
+  border: 10px solid #1d1a20;
+  border-bottom-width: 22px;
+  border-radius: 10px;
+  background: #ffc83d;
+  color: #1d1a20;
+}
+.word-by {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+/* what stands on the sill */
+.word-by svg {
+  width: clamp(84px, 9vw, 150px);
+  flex: none;
+  margin-bottom: calc(clamp(22px, 3.4vw, 56px) * -1);
+  fill: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .word {
+    transition:
+      background 0.7s 0.15s,
+      color 0.4s 0.15s;
+  }
+  .js:not(.a11y-nomotion) .word:not([data-in="on"]) {
+    background: #2a2731;
+    color: #f6f1e7;
+  }
+}

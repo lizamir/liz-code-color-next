@@ -26,7 +26,7 @@ export default function Questions() {
     >
       <h2
         id="faq-title"
-        className="self-start font-heading text-[length:min(8vw,10rem)] leading-[1.1] font-black mobile:text-[length:14vw] wide:sticky wide:top-[110px]"
+        className="self-start font-heading text-[length:min(5.2vw,6.5rem)] leading-[1.1] font-black mobile:text-[length:10.4vw] wide:sticky wide:top-[110px]"
       >
         שאלות
       </h2>

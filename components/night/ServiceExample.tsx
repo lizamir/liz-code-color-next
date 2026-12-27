@@ -44,15 +44,15 @@ function Site() {
       <Chips label="סוג העסק" items={Object.keys(SITES) as (keyof typeof SITES)[]} value={kind} onPick={setKind} />
       <div className={cn(card, "mt-4 overflow-hidden p-0")} aria-live="polite">
         <div aria-hidden="true" className="flex gap-1.5 bg-mist px-4 py-3">
-          <i className="h-3.5 w-2.5 rounded-[4px] bg-cobalt" />
+          <i className="h-3.5 w-2.5 rounded-[4px] bg-navy" />
           <i className="h-3.5 w-2.5 rounded-[4px] bg-haze" />
           <i className="h-3.5 w-2.5 rounded-[4px] bg-haze" />
         </div>
-        <div className="px-6 pt-6 pb-7">
-          <b className="block font-heading text-[2rem] leading-[1.15] font-black [text-wrap:balance]">
+        <div className="px-6 pt-6 pb-7 mobile:px-4 mobile:pt-4 mobile:pb-4">
+          <b className="block font-heading text-[2rem] leading-[1.15] font-black [text-wrap:balance] mobile:text-[1.45rem]">
             {SITES[kind][0]}
           </b>
-          <span className="mt-5 inline-block rounded-[10px] bg-cobalt px-5 py-2.5 font-bold text-white">
+          <span className="mt-5 inline-block rounded-[10px] bg-navy px-5 py-2.5 font-bold text-white mobile:mt-3">
             {SITES[kind][1]}
           </span>
         </div>
@@ -113,9 +113,9 @@ function Auto() {
       <button type="button" className={chip} onClick={() => setRun((r) => r + 1)}>
         {run ? "להפעיל שוב" : "להפעיל פנייה אחת"}
       </button>
-      <ol key={run} className="mt-4 grid list-none grid-cols-4 gap-3 p-0 small:grid-cols-2">
+      <ol key={run} className="mt-4 grid list-none grid-cols-4 gap-3 p-0 small:gap-2">
         {FLOW.map((f, i) => (
-          <li key={f} className="grid gap-2 text-[1rem] leading-[1.25] font-bold">
+          <li key={f} className="grid content-start gap-2 text-[1rem] leading-[1.25] font-bold small:text-[0.9rem]">
             <i
               aria-hidden="true"
               style={{ animationDelay: `${i * 0.45}s` }}
@@ -145,17 +145,20 @@ function Crm() {
   return (
     <ul className={cn(card, "m-0 list-none py-2")}>
       {people.map((p, i) => (
-        <li key={p.name} className="flex items-center justify-between gap-4 border-b border-hair py-2.5 last:border-0">
+        <li
+          key={p.name}
+          className="flex flex-wrap items-center justify-between gap-x-4 border-b border-hair py-2.5 last:border-0"
+        >
           <b className="font-heading text-[1.3rem] font-black">{p.name}</b>
           <button
             type="button"
-            className="flex min-h-[46px] items-center gap-2.5 rounded-[10px] px-3 font-bold text-cobalt hover:bg-mist"
+            className="flex min-h-[46px] items-center gap-2.5 rounded-[10px] px-3 font-bold text-navy hover:bg-mist"
             aria-label={`${p.name}: ${STAGES[p.at]}. להעביר לשלב הבא`}
             onClick={() => setPeople((l) => l.map((x, j) => (j === i ? { ...x, at: (x.at + 1) % STAGES.length } : x)))}
           >
             <span aria-hidden="true" className="flex gap-1">
               {STAGES.map((s, k) => (
-                <i key={s} className={cn("h-5 w-3.5 rounded-[5px]", k <= p.at ? "bg-cobalt" : "bg-sky")} />
+                <i key={s} className={cn("h-5 w-3.5 rounded-[5px]", k <= p.at ? "bg-navy" : "bg-sky")} />
               ))}
             </span>
             {STAGES[p.at]}
@@ -171,14 +174,14 @@ function System() {
   const [on, setOn] = useState(["אתר", "יומן", "סוכן"]);
   return (
     <>
-      <div role="group" aria-label="החלקים של המערכת" className="grid grid-cols-6 gap-2.5 small:grid-cols-3">
+      <div role="group" aria-label="החלקים של המערכת" className="grid grid-cols-3 gap-2.5">
         {PARTS.map((p) => (
           <button
             key={p}
             type="button"
             aria-pressed={on.includes(p)}
             onClick={() => setOn((l) => (l.includes(p) ? l.filter((x) => x !== p) : [...l, p]))}
-            className="grid aspect-[0.8] min-h-[84px] w-full place-items-center rounded-[26%/20%] bg-coal text-[1rem] font-bold shadow-[inset_0_0_0_2px_#8a7f78] [transition:background_0.25s,color_0.25s] hover:shadow-[inset_0_0_0_2px_#fff] aria-pressed:bg-lamp aria-pressed:text-navy aria-pressed:shadow-none"
+            className="grid aspect-[2.2] min-h-[48px] w-full place-items-center rounded-[14px] bg-coal text-[1rem] font-bold shadow-[inset_0_0_0_2px_#8a7f78] [transition:background_0.25s,color_0.25s] hover:shadow-[inset_0_0_0_2px_#fff] aria-pressed:bg-lamp aria-pressed:text-navy aria-pressed:shadow-none small:aspect-[1.6]"
           >
             {p}
           </button>

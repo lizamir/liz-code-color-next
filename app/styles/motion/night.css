@@ -39,11 +39,15 @@ body:has([data-hour]) .cursor {
 /* on the homepage the accessibility button sits where lines end, above WhatsApp; on phones it hugs the edge */
 body:has([data-hour]) .a11y {
   inset-block-end: 20px;
-  inset-inline: auto 22px;
+  inset-inline: auto 6px;
   transition: translate 0.35s var(--ease-out);
 }
+body:has([data-hour]) .a11y-fab {
+  width: 48px;
+  height: 48px;
+}
 body:has(.wa-float[data-show]) .a11y {
-  translate: 0 -70px;
+  translate: 0 -60px;
 }
 body:has(.burger[aria-expanded="true"]) .a11y {
   visibility: hidden;

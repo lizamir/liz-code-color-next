@@ -36,8 +36,8 @@ html[data-mode="night"] .cv {
   --on-ink: #fff;
   --muted: #5f5860;
   --line: rgba(29, 26, 32, 0.13);
-  --accent: #2b3fd6;
-  --accent-ink: #2b3fd6;
+  --accent: #1d1a20;
+  --accent-ink: #1d1a20;
   --accent-soft: #f5ebdc;
   --on-accent: #fff;
   color: var(--ink);

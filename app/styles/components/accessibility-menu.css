@@ -43,11 +43,11 @@ html .a11y-panel.a11y-panel {
   color-scheme: light;
   --ink: #1d1a20;
   --paper-2: #f3e9da;
-  --accent-ink: #2b3fd6;
+  --accent-ink: #1d1a20;
 }
 html.a11y-contrast .a11y-panel.a11y-panel {
   --ink: #000;
-  --accent-ink: #14227f;
+  --accent-ink: #000;
 }
 .a11y-head {
   display: flex;

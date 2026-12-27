@@ -12,12 +12,20 @@ export default function FitWord({ children, className }: { children: React.React
     const el = ref.current;
     const box = el?.parentElement;
     if (!el || !box) return;
+    // with reduced motion every element gets a tiny transition, which would hide the size being measured
+    el.style.transition = "none";
+    let width = 0;
     const fit = () => {
       el.style.fontSize = "100px";
       const w = el.scrollWidth;
       if (w) el.style.fontSize = `${(100 * box.clientWidth) / w}px`;
     };
-    const ro = new ResizeObserver(fit);
+    // only a new width asks for a new size: the word itself changes the height
+    const ro = new ResizeObserver(() => {
+      if (box.clientWidth === width) return;
+      width = box.clientWidth;
+      fit();
+    });
     ro.observe(box);
     document.fonts?.ready.then(fit);
     fit();

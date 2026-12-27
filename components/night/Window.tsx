@@ -12,15 +12,16 @@ const ROOMS = [
     key="1"
     d="M22 80h26l-4 20H26zM34 80c-2-18-16-20-19-32 12 1 19 12 20 22 0-16 1-28 10-36 4 14-3 26-7 36 4-8 11-13 18-12-3 11-12 14-19 22z"
   />,
-  // someone working late
-  <path key="2" d="M35 40a9 9 0 1 1 .1 0zM19 82c0-24 5-37 16-37s16 13 16 37zM4 82h62v5H4zM9 60h20l4 21H13z" />,
+  // an alarm clock on the sill
+  <path
+    key="2"
+    fillRule="evenodd"
+    d="M35 50a21 21 0 1 0 .1 0zM35 56a15 15 0 1 1-.1 0zM33 60h4v13h-4zM25 70h12v4H25zM17 47l11-7 4 6-11 7zM53 47l-11-7-4 6 11 7z"
+  />,
   // curtains
   <path key="3" d="M0 0h70v5H0zM0 5h24C22 40 14 64 6 100H0zM70 5H46c2 35 10 59 18 95h6z" opacity=".8" />,
-  // a cat on the sill
-  <path
-    key="4"
-    d="M26 100c-3-20 3-28 9-32-3-4-4-9-3-17l6 5h7l6-5c1 9 0 14-4 18 6 6 8 16 7 31zM54 100c8-2 9-12 5-20 9 7 9 20 1 20z"
-  />,
+  // a table lamp
+  <path key="4" d="M24 42h22l10 28H14zM33 70h4v24h-4zM22 94h26v6H22z" />,
   // blinds, half way down
   <path key="5" d="M0 0h70v4H0zM0 9h70v4H0zM0 18h70v4H0zM0 27h70v4H0zM0 36h70v4H0zM0 45h70v5H0zM60 50h1.6v22H60z" />,
   // a bookshelf

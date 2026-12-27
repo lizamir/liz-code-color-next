@@ -31,7 +31,16 @@ export type Project = {
   challenge: string;
   approach: string[];
   highlights: { title: string; text: string }[];
-  gallery?: { src: string; alt: string; w: number; h: number }[];
+  /** Said under the gallery, e.g. that the data on the screens is made up. */
+  galleryNote?: string;
+  /** `phone` is a readable picture of the same screen for narrow displays. */
+  gallery?: {
+    src: string;
+    alt: string;
+    w: number;
+    h: number;
+    phone?: { src: string; alt?: string; w: number; h: number };
+  }[];
   /** A recorded demo shown at the top of the project page instead of the device mockup. */
   demo?: {
     chat: { src: string; still: string; w: number; h: number };

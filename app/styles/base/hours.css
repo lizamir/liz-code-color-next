@@ -1,7 +1,8 @@
 /* ───────────── The hours of the homepage ─────────────
    The homepage is one night in a closed business. A section says which hour it is (data-hour) and every
    token inside it follows, so the same Tailwind classes (bg-paper, text-ink, bg-accent) work at any hour.
-   Nights are a warm near-black and days are cream; cobalt stays on buttons and bookings. Yellow is light only: a lit window, never text on a light background. */
+   Nights are a warm near-black and days are cream; yellow is light and what can be pressed, never text on a light background.
+   Three colors, 60-30-10. */
 [data-hour] {
   background: var(--paper);
   color: var(--ink);
@@ -47,9 +48,9 @@
   --on-ink: #ffffff;
   --muted: #5f5860;
   --line: #e0d5c4;
-  --accent: #2b3fd6;
+  --accent: #1d1a20;
   --on-accent: #ffffff;
-  --accent-ink: #2b3fd6;
+  --accent-ink: #1d1a20;
   --slot-off: #fffdf8;
   --accent-soft: #f3e9da;
 }

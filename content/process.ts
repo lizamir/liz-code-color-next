@@ -1,10 +1,10 @@
 // How working together goes.
 
-// edit me: generic working steps, adjust them to how you really work.
+// Confirmed by Liz (27 Dec 2026): this is how she works.
 export const PROCESS = [
   { no: "01", title: "שיחת היכרות", text: "מבינים מה המטרה, מי הקהל ומה המגבלות: תקציב, זמן ומערכות קיימות." },
   { no: "02", title: "אפיון והצעה", text: "מגדירים מה נבנה ומה לא, מחלקים לשלבים ומסכמים לו״ז ומחיר לפני שמתחילים." },
-  { no: "03", title: "עיצוב ובנייה", text: "עובדים בקצרים, עם קישור חי לבדיקה בכל שלב, כדי שאין הפתעות בסוף." },
+  { no: "03", title: "עיצוב ובנייה", text: "עובדים בשלבים קצרים, עם קישור חי לבדיקה בכל שלב, כדי שאין הפתעות בסוף." },
   {
     no: "04",
     title: "מסירה וליווי",

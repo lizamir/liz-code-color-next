@@ -86,11 +86,23 @@ export default function CaseStory({ p }: { p: Project }) {
                   height={g.h}
                   sizes="(max-width: 900px) 100vw, 92vw"
                   loading="lazy"
-                  className="block h-auto w-full"
+                  className={cn("block h-auto w-full", g.phone && "upto-640:hidden")}
                 />
+                {g.phone && (
+                  <Image
+                    src={g.phone.src}
+                    alt={g.phone.alt ?? g.alt}
+                    width={g.phone.w}
+                    height={g.phone.h}
+                    sizes="(max-width: 640px) 92vw, 1px"
+                    loading="lazy"
+                    className="hidden h-auto w-full upto-640:block"
+                  />
+                )}
               </figure>
             ))}
           </div>
+          {p.galleryNote && <p className="mt-4 text-[1.05rem] text-muted">{p.galleryNote}</p>}
         </section>
       )}
     </>

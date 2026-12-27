@@ -43,11 +43,32 @@ export default function WorkPages() {
         id="work-title"
         className="mx-auto mb-[clamp(36px,5vw,80px)] max-w-[13em] text-center font-heading text-[length:clamp(2.4rem,5.2vw,5.3rem)] leading-[1.1] font-black [text-wrap:balance] mobile:text-[length:10.4vw]"
       >
-        עבודות שאפשר לפתוח ולנסות.
+        דברים שבניתי.
       </h2>
       <ol ref={list} className="m-0 grid list-none gap-[clamp(24px,3vw,48px)] p-0">
         {NIGHT_WORK.map((w, i) => (
-          <li key={w.slug} className={cn(!motionOff && "page-pin")} style={{ ["--i" as string]: i }}>
+          <li
+            key={w.slug}
+            // the next page may lie over the link that got the keyboard focus: move it down
+            onFocus={(e) => {
+              const card = e.currentTarget;
+              const link = e.target;
+              if (!link.matches(":focus-visible")) return;
+              // after the browser has done its own scrolling to the link
+              requestAnimationFrame(() => {
+                const next = card.nextElementSibling;
+                if (!next) return;
+                // the card may move along until it reaches its pin, so one step is not always enough
+                for (let n = 0; n < 6; n++) {
+                  const over = link.getBoundingClientRect().bottom + 24 - next.getBoundingClientRect().top;
+                  if (over <= 0) break;
+                  scrollBy({ top: -over, behavior: "instant" });
+                }
+              });
+            }}
+            className={cn(!motionOff && "page-pin")}
+            style={{ ["--i" as string]: i }}
+          >
             <article
               className={cn(
                 "page-card relative rounded-[28px] shadow-[0_-18px_50px_-26px_#131217] mobile:rounded-[22px]",
@@ -78,7 +99,7 @@ export default function WorkPages() {
                   <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2">
                     {w.link ? (
                       <a
-                        className="btn rounded-[12px] bg-cobalt text-white"
+                        className="btn rounded-[12px] bg-accent text-on-accent"
                         href={w.link.href}
                         target="_blank"
                         rel="noreferrer"

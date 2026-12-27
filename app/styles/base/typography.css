@@ -16,7 +16,7 @@
   letter-spacing: 0;
   color: var(--muted);
 }
-/* a small cobalt square, like a selected layer */
+/* a small square, like a selected layer */
 .eyebrow::before {
   content: "";
   width: 8px;

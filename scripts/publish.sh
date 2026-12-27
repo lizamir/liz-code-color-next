@@ -14,9 +14,13 @@ if [ -n "$(git status --porcelain)" ]; then
   echo "There are uncommitted changes. Commit them first." >&2
   exit 1
 fi
+if [ "$(git branch --show-current)" != "main" ]; then
+  echo "Publish only from main. Merge first." >&2
+  exit 1
+fi
 npm run check
 npm run build
-if grep -rIlE 'supabase\.co|sb_secret_|sb_publishable_|n8n\.cloud|eyJhbGci|sk-ant-|sk-proj-|sk_live_|gh[pousr]_[A-Za-z0-9]{20}|github_pat_|AIza[0-9A-Za-z_-]{30}|[0-9]{8,10}:AA[A-Za-z0-9_-]{30}|PRIVATE KEY' out/; then
+if grep -rIlE 'supabase\.co|sb_secret_|sb_publishable_|n8n\.cloud|eyJhbGci|sk-ant-|sk-proj-|sk_live_|gh[pousr]_[A-Za-z0-9]{20}|github_pat_|AIza[0-9A-Za-z_-]{30}|[0-9]{8,10}:AA[A-Za-z0-9_-]{30}|AKIA[0-9A-Z]{16}|xox[abprs]-|whsec_[A-Za-z0-9]|glpat-|npm_[A-Za-z0-9]{36}|PRIVATE KEY' out/; then
   echo "The files above hold something private. Nothing was published." >&2
   exit 1
 fi

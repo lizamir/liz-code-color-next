@@ -1,9 +1,8 @@
 /* ───────────── Liz Code & Color: design tokens ─────────────
    One brand palette with a day and a night mode (data-mode on <html>).
    Every text pair was checked against WCAG AA. Bright colors are fills; text uses the -ink variants. */
-/* Ink & cobalt (Dec 2026), after the formal palettes in Eden Jarmon's studio work: warm paper, deep navy ink and
-   one cobalt accent. 60% paper, 30% ink and the deep sections, 10% cobalt. Lammy keeps her pink sweater as her own
-   colour; the bulb's yellow is a spark, never text. Every text pair below passes WCAG AA (most pass AAA). */
+/* Three colors (Dec 2026): warm near-black, cream, and yellow for light and for what is chosen. 60% paper, 30% ink,
+   10% yellow. Yellow is never text on a light background. Lammy keeps her pink sweater as her own color. Every text pair below passes WCAG AA (most pass AAA). */
 :root {
   --paper: #fbf7ef;
   --paper-2: #f3e9da;
@@ -18,12 +17,12 @@
   --on-deep: #f6f1e7;
   --on-deep-2: #d2cdc6;
 
-  --accent: #2b3fd6;
-  --accent-rgb: 43, 63, 214;
-  --accent-ink: #2b3fd6; /* cobalt is dark enough to be text on paper (7.2:1) */
-  --accent-light: #f8cf9d; /* the accent as text on deep backgrounds */
+  --accent: #1d1a20;
+  --accent-rgb: 29, 26, 32;
+  --accent-ink: #1d1a20;
+  --accent-light: #ffc83d; /* the accent as text on deep backgrounds */
   --on-accent: #ffffff;
-  --accent-soft: #f5ebdc; /* a cobalt tint on paper */
+  --accent-soft: #f5ebdc; /* a tint on paper */
   --accent-2: #ecdcc3; /* the paired fill */
   --accent-2-rgb: 236, 220, 195;
   --blush: #f7e3cf; /* a soft touch, used sparingly */
@@ -50,7 +49,7 @@
   --grid-line: rgba(var(--accent-rgb), 0.07);
   --grid: 80px;
 }
-/* Night: the same palette after dark. Navy becomes the paper and the cobalt gets lighter so text stays readable. */
+/* Night: the same palette after dark. The ink becomes the paper, and yellow is the accent. */
 html[data-mode="night"] {
   color-scheme: dark;
   --paper: #131217;
@@ -63,9 +62,9 @@ html[data-mode="night"] {
   --line: rgba(246, 241, 231, 0.14);
   --deep: #0d0c10;
   --deep-2: #17151b;
-  --accent: #7d8cff;
-  --accent-rgb: 125, 140, 255;
-  --accent-ink: #aab4ff;
+  --accent: #ffc83d;
+  --accent-rgb: 255, 200, 61;
+  --accent-ink: #ffc83d;
   --accent-soft: #322e38;
-  --on-accent: #131217;
+  --on-accent: #1d1a20;
 }

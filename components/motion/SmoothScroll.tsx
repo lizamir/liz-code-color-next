@@ -24,6 +24,15 @@ export default function SmoothScroll() {
     window.__lenis = lenis;
     let frame = 0;
     const raf = (t: number) => {
+      if (lenis.isScrolling === "smooth") {
+        // Find in page, a focused link or a script moved the page: go along with it instead of pulling it back.
+        // And when less than a pixel is left, the movement is over.
+        const jumped = Math.abs(window.scrollY - lenis.animatedScroll) > 40;
+        const arrived = Math.abs(lenis.targetScroll - lenis.animatedScroll) < 0.6;
+        if (jumped || arrived) {
+          lenis.scrollTo(jumped ? window.scrollY : lenis.targetScroll, { immediate: true, force: true });
+        }
+      }
       lenis.raf(t);
       frame = requestAnimationFrame(raf);
     };
@@ -34,6 +43,20 @@ export default function SmoothScroll() {
       window.__lenis = null;
     };
   }, [enabled]);
+
+  // Browsers scroll to a text field by its caret, which can leave the field under the floating top bar.
+  useEffect(() => {
+    const onFocus = (e: FocusEvent) => {
+      const field = e.target as HTMLElement;
+      if (!field.matches("textarea, input:not([type=radio], [type=checkbox])")) return;
+      requestAnimationFrame(() => {
+        const { top } = field.getBoundingClientRect();
+        if (top < 96) scrollBy({ top: top - 96, behavior: "instant" });
+      });
+    };
+    addEventListener("focusin", onFocus);
+    return () => removeEventListener("focusin", onFocus);
+  }, []);
 
   return null;
 }

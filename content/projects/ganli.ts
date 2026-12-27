@@ -52,9 +52,27 @@ export const ganli: Project = {
       text: "סצנת Three.js שבה כל קובייה מונחת תוך כדי הגלילה, ונעצרת כשמבקשים הפחתת תנועה.",
     },
   ],
+  galleryNote: "מסכים מהמערכת, עם נתוני הדגמה.",
   gallery: [
-    { src: "/work/ganli-parent.webp", alt: "האזור האישי להורה: היום של נועה עם פס היום", w: 1600, h: 1000 },
-    { src: "/work/ganli-staff.webp", alt: "האזור האישי לצוות: הקבוצה עם פס יום קטן לכל ילד", w: 1600, h: 1000 },
+    {
+      src: "/work/ganli-parent.webp",
+      alt: "האזור האישי להורה: היום של נועה עם פס היום",
+      w: 1600,
+      h: 1000,
+      phone: {
+        src: "/work/ganli-parent-m.webp",
+        alt: "האזור האישי להורה בטלפון: היום של נועה, הרשמה לטיול ויום הולדת",
+        w: 780,
+        h: 1410,
+      },
+    },
+    {
+      src: "/work/ganli-staff.webp",
+      alt: "האזור האישי לצוות: הקבוצה עם פס יום קטן לכל ילד",
+      w: 1600,
+      h: 1000,
+      phone: { src: "/work/ganli-staff-m.webp", w: 780, h: 1384 },
+    },
     { src: "/work/ganli-mobile.webp", alt: "אתר גנלי בטלפון", w: 560, h: 1212 },
   ],
 };

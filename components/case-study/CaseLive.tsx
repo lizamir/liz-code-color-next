@@ -40,7 +40,7 @@ export default function CaseLive({ href, title, mock }: { href: string; title: s
 
       <a
         href="#after-demo"
-        className="sr-only focus:not-sr-only focus:inline-flex focus:min-h-[48px] focus:items-center focus:rounded-[12px] focus:bg-cobalt focus:px-6 focus:py-3 focus:font-bold focus:text-white"
+        className="sr-only focus:not-sr-only focus:inline-flex focus:min-h-[48px] focus:items-center focus:rounded-[12px] focus:bg-lamp focus:px-6 focus:py-3 focus:font-bold focus:text-navy"
       >
         דילוג על הדמו
       </a>

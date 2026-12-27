@@ -49,15 +49,15 @@
   background:
     linear-gradient(#131217, #131217) 50% 0 / 2.5px 100% no-repeat,
     linear-gradient(#131217, #131217) 0 34% / 100% 2.5px no-repeat,
-    linear-gradient(118deg, #1e1c24 38%, #25232c 38% 47%, #1e1c24 47% 53%, #232129 53% 57%, #1e1c24 57%);
+    #1d1a20;
 }
 /* the light itself: it passes through every window once and stays in a few */
 .intro i[data-window]::after {
-  border-color: #8a5f2a;
+  border-color: #ffc83d;
   background:
     linear-gradient(#131217, #131217) 50% 0 / 2.5px 100% no-repeat,
     linear-gradient(#131217, #131217) 0 34% / 100% 2.5px no-repeat,
-    radial-gradient(95% 75% at 50% 26%, #fff3cf, #ffd673 48%, #dd9434);
+    #ffc83d;
   opacity: 0;
   animation: intro-light 0.75s ease-out calc(0.72s + var(--far) * 0.6s) both;
 }

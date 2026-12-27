@@ -62,7 +62,7 @@ export default function Header({ home = true, nav = NAV, base = "/", other = TO_
     <header
       className={cn(
         "pointer-events-none fixed [inset:14px_0_auto] z-200 [transition:transform_0.5s_var(--ease-out)]",
-        hidden && !open && "[transform:translateY(-140%)]",
+        hidden && !open && "[transform:translateY(-140%)] has-[:focus-visible]:[transform:none]",
       )}
     >
       <div

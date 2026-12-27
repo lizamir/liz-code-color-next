@@ -28,7 +28,7 @@
   cursor: not-allowed;
   transform: none;
 }
-/* the primary action: a flat cobalt pill; hover lifts it on a soft cobalt shadow */
+/* the primary action: a flat pill; hover lifts it on a soft shadow */
 .btn-lime,
 .btn-accent {
   background: var(--accent);
