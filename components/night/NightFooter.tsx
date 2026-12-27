@@ -1,21 +1,38 @@
+import Image from "next/image";
 import Link from "next/link";
 import { NAV, SITE, type NavItem } from "@/content";
-import FitWord from "@/components/layout/FitWord";
+import Logo, { brandLink } from "@/components/layout/Logo";
 
-const WORDMARK = "Liz Code & Color";
+const title = "m-0 mb-1 text-[1rem] leading-[1.3] font-normal text-muted";
+const list =
+  "m-0 grid list-none justify-items-start p-0 [&_a]:inline-flex [&_a]:min-h-[44px] [&_a]:min-w-[44px] [&_a]:items-center [&_a]:text-[1.1rem] [&_a]:underline-offset-[0.3em] [&_a:hover]:underline";
 
-/** The footer of every page: links, and the name across the full width with its slot lit last. */
+/** The footer of every page: who, what is on this page, what else there is, and how to talk. */
 export default function NightFooter({ nav = NAV, base = "" }: { nav?: NavItem[]; base?: string }) {
   return (
-    <footer className="px-[clamp(18px,4vw,64px)] pb-[84px]">
-      <div className="flex flex-wrap justify-between gap-x-12 gap-y-4 border-t-[1.5px] border-line pt-6">
+    <footer className="px-[clamp(18px,4vw,64px)] pb-[96px]">
+      <div className="grid grid-cols-[minmax(0,1.7fr)_repeat(3,minmax(0,1fr))] gap-x-[4vw] gap-y-10 border-t border-line pt-[clamp(36px,4vw,60px)] mobile:grid-cols-2">
+        <div className="mobile:col-span-2">
+          <Link className={brandLink} href="/" aria-label={`${SITE.brand}, ${SITE.tagline}, לדף הבית`}>
+            <Logo />
+          </Link>
+          <p className="mt-4 max-w-[30ch] text-[1.1rem] leading-[1.5] text-muted">
+            אתרים, סוכני AI ואוטומציות, מהשיחה הראשונה ועד אחרי שהכול באוויר.
+          </p>
+        </div>
         <nav aria-label="קישורים בתחתית העמוד">
-          <ul className="m-0 flex list-none flex-wrap gap-x-7 p-0 [&_a]:inline-flex [&_a]:min-h-[44px] [&_a]:min-w-[44px] [&_a]:items-center [&_a]:font-bold [&_a:hover]:underline">
+          <p className={title}>{base ? "בדף הבית" : "בעמוד הזה"}</p>
+          <ul className={list}>
             {nav.map((n) => (
               <li key={n.href}>
                 <a href={`${base}${n.href}`}>{n.label}</a>
               </li>
             ))}
+          </ul>
+        </nav>
+        <div>
+          <p className={title}>עוד באתר</p>
+          <ul className={list}>
             <li>
               <Link href="/">לבעלי עסקים</Link>
             </li>
@@ -29,41 +46,37 @@ export default function NightFooter({ nav = NAV, base = "" }: { nav?: NavItem[];
               <Link href="/accessibility/">הצהרת נגישות</Link>
             </li>
           </ul>
-        </nav>
-        <ul className="m-0 flex list-none flex-wrap gap-x-7 p-0 [&_a]:inline-flex [&_a]:min-h-[44px] [&_a]:min-w-[44px] [&_a]:items-center [&_a]:font-bold [&_a:hover]:underline">
-          <li>
-            <a href={SITE.github} target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a href={SITE.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn
-            </a>
-          </li>
-          <li>
-            <a href={`mailto:${SITE.email}`} dir="ltr">
-              {SITE.email}
-            </a>
-          </li>
-        </ul>
-      </div>
-      <p className="mt-3 text-[1rem] text-muted">© {new Date().getFullYear()} ליז חג׳ג׳. עוצב ונכתב בקוד, בישראל.</p>
-      <div className="mt-[clamp(28px,4vw,60px)]" dir="ltr">
-        <div className="hop overflow-hidden" data-in="">
-          <FitWord className="m-0 w-max font-heading text-[100px] leading-[1.12] font-black whitespace-nowrap">
-            {[...WORDMARK].map((c, i) => (
-              <span key={i} style={{ ["--i" as string]: i }} className="whitespace-pre">
-                {c}
-              </span>
-            ))}
-            <span
-              style={{ ["--i" as string]: WORDMARK.length }}
-              className="slot-last ms-[0.12em] h-[0.62em] w-[0.42em] rounded-[26%/18%]"
-            />
-          </FitWord>
+        </div>
+        <div className="mobile:col-span-2">
+          <p className={title}>לדבר איתי</p>
+          <ul className={list}>
+            <li>
+              <a href={SITE.whatsapp} target="_blank" rel="noreferrer">
+                וואטסאפ
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${SITE.email}`} dir="ltr">
+                {SITE.email}
+              </a>
+            </li>
+            <li>
+              <a href={SITE.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href={SITE.github} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
+      <Image src="/thread/sign.webp" alt="" width={1900} height={643} sizes="100vw" className="foot-sign" />
+      <p className="mt-[clamp(30px,4vw,56px)] text-[1rem] text-muted">
+        © {new Date().getFullYear()} ליז חג׳ג׳. עוצב ונכתב בקוד, בישראל.
+      </p>
     </footer>
   );
 }

@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import type { ServiceId } from "@/content";
+import { chip } from "@/components/ui/controls";
 import { cn } from "@/lib/ui/cn";
 
 // Small working examples, one per service. Everything in them is a demo and stays on the page.
 
-const chip =
-  "min-h-[46px] rounded-[12px] px-4 py-2 text-[1.05rem] font-bold shadow-[inset_0_0_0_2px_#8a7f78] [transition:background_0.2s,color_0.2s] hover:shadow-[inset_0_0_0_2px_#fff] aria-pressed:bg-lamp aria-pressed:text-navy aria-pressed:shadow-none";
 const card = "rounded-[18px] bg-cream p-5 text-navy";
 
 function Chips<T extends string>({
@@ -52,7 +51,7 @@ function Site() {
           <b className="block font-heading text-[2rem] leading-[1.15] font-black [text-wrap:balance] mobile:text-[1.45rem]">
             {SITES[kind][0]}
           </b>
-          <span className="mt-5 inline-block rounded-[10px] bg-navy px-5 py-2.5 font-bold text-white mobile:mt-3">
+          <span className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-navy px-6 leading-none font-bold text-white mobile:mt-3">
             {SITES[kind][1]}
           </span>
         </div>
@@ -152,7 +151,7 @@ function Crm() {
           <b className="font-heading text-[1.3rem] font-black">{p.name}</b>
           <button
             type="button"
-            className="flex min-h-[46px] items-center gap-2.5 rounded-[10px] px-3 font-bold text-navy hover:bg-mist"
+            className="flex min-h-[var(--tap,44px)] items-center gap-2.5 rounded-full px-4 leading-none text-navy hover:bg-mist"
             aria-label={`${p.name}: ${STAGES[p.at]}. להעביר לשלב הבא`}
             onClick={() => setPeople((l) => l.map((x, j) => (j === i ? { ...x, at: (x.at + 1) % STAGES.length } : x)))}
           >
@@ -181,7 +180,7 @@ function System() {
             type="button"
             aria-pressed={on.includes(p)}
             onClick={() => setOn((l) => (l.includes(p) ? l.filter((x) => x !== p) : [...l, p]))}
-            className="grid aspect-[2.2] min-h-[48px] w-full place-items-center rounded-[14px] bg-coal text-[1rem] font-bold shadow-[inset_0_0_0_2px_#8a7f78] [transition:background_0.25s,color_0.25s] hover:shadow-[inset_0_0_0_2px_#fff] aria-pressed:bg-lamp aria-pressed:text-navy aria-pressed:shadow-none small:aspect-[1.6]"
+            className={cn(chip, "min-h-[54px] w-full px-2")}
           >
             {p}
           </button>

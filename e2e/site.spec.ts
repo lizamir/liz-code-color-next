@@ -2,17 +2,20 @@ import { expect, test, type Page } from "@playwright/test";
 
 test("the business site leads to the technical page", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("הסוכן קובע");
-  await page.getByRole("link", { name: "למגייסים" }).first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("הסוכן עונה");
+  await page
+    .locator("#process")
+    .getByRole("link", { name: /למגייסים/ })
+    .click();
   await expect(page).toHaveURL(/\/dev\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Full‑Stack");
 });
 
 test("the brief writes a ready message", async ({ page }) => {
   await page.goto("/");
-  await page.getByLabel("יש לי").fill("סטודיו");
+  await page.getByLabel("איזה עסק יש לכם?").fill("סטודיו");
   await page.getByRole("button", { name: "יומן ותזכורות" }).click();
-  await expect(page.locator("#contact .shop-name")).toHaveText("סטודיו");
+  await expect(page.locator("#contact .plate b")).toHaveText("סטודיו");
   await expect(page.locator("#message")).toContainText("היי ליז, יש לי סטודיו, ואני רוצה יומן ותזכורות.");
   await expect(page.getByRole("link", { name: "לפתוח בוואטסאפ" })).toHaveAttribute("href", /wa\.me.*text=/);
 });
@@ -71,7 +74,11 @@ test("a service opens its working example, by keyboard too", async ({ page }) =>
   await booking.focus();
   await page.keyboard.press("Enter");
   await expect(booking).toHaveAttribute("aria-pressed", "true");
-  await page.locator("#services").getByRole("button", { name: "16:30" }).click();
+  // the room slides in; a click in the middle of the ride would make Playwright scroll the page elsewhere
+  const slot = page.locator("#services").getByRole("button", { name: "16:30" });
+  await expect(slot).toBeInViewport({ ratio: 1 });
+  await page.waitForTimeout(1500);
+  await slot.click();
   await expect(page.getByText("התור נקבע: יום שלישי, 16:30")).toBeVisible();
 });
 
@@ -81,68 +88,194 @@ test("Ganli shows each role its own screen", async ({ page }) => {
   await expect(page.getByRole("img", { name: /המסך של הורה/ })).toBeVisible();
 });
 
-const story = [/לפתוח את החלון/, "16:30", "לסגור את החלון", /לפתוח את החלון/, "לתת לו לענות", "לסגור את החלון"];
-const ending = [/לפתוח את החלון/, "אחזור אליה בבוקר", "לסגור את החלון", /להפוך את השלט/];
+/** What a part of the film's text looks like right now: 0 is hidden, 1 is there. */
+const seen = (page: Page, part: string) =>
+  page.locator(`.film-${part}`).evaluate((el) => Number(getComputedStyle(el).opacity));
 
-test("three windows become bookings, and the building opens as a full calendar", async ({ page }) => {
+test("scrolling flies the film from the old shop to the lit screens", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
   await page.goto("/");
-  for (const name of [...story, ...ending]) await page.getByRole("button", { name }).first().click();
-  await expect(page.getByRole("heading", { name: /היומן מלא/ })).toBeVisible();
-  await expect(page.locator('[data-cell="3-2"]')).toContainText("נועה");
-  await expect(page.locator('[data-cell="2-4"]')).toContainText("לחזור לדנה");
+  await expect(page.locator(".film canvas")).not.toHaveClass(/opacity-0/);
+  expect(await seen(page, "hero")).toBe(1);
+  const fly = (part: number) =>
+    page
+      .locator(".film")
+      .evaluate((el, p) => scrollTo(0, p * (el as HTMLElement).offsetHeight - p * innerHeight), part);
+  await fly(0.3);
+  await expect.poll(() => seen(page, "then")).toBe(1);
+  expect(await seen(page, "hero")).toBe(0);
+  await fly(1);
+  await expect.poll(() => seen(page, "now")).toBe(1);
+  await expect
+    .poll(() => page.locator(".film-panel").evaluateAll((all) => all.map((el) => getComputedStyle(el).opacity).join()))
+    .toBe("1,1,1,1,1");
 });
 
-test("the night works without motion, by keyboard", async ({ page }) => {
+test("pulling the thread flies the whole film", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
+  await page.goto("/");
+  await page.waitForTimeout(500);
+  await page.getByRole("button", { name: "למשוך בחוט" }).press("Enter");
+  await expect.poll(() => seen(page, "now"), { timeout: 15000 }).toBe(1);
+});
+
+test("without motion the film is two pictures with every word", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("button", { name: /לפתוח את החלון/ }).focus();
-  for (let step = 1; step <= 10; step++) {
-    await page.keyboard.press("Enter");
-    await expect(page.locator(".story-stage")).toHaveAttribute("data-step", String(step));
-    await expect(page.locator(".story [data-next]")).toBeFocused();
-  }
-  await expect(page.getByRole("heading", { name: /היומן מלא/ })).toBeVisible();
+  await expect(page.locator(".film canvas")).toHaveCount(0);
+  for (const name of [/תלוי בכם/, /רק חכם/, /הכול קורה מעצמו/])
+    await expect(page.getByRole("heading", { name })).toBeVisible();
 });
 
-test("scrolling alone tells the whole night", async ({ page }) => {
+test("an old tool can be pulled, and it swings back", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await page.mouse.move(400, 300);
-  for (let i = 0; i < 60 && (await page.locator(".story-stage").getAttribute("data-step")) !== "10"; i++) {
-    await page.mouse.wheel(0, 200);
-    await page.waitForTimeout(60);
+  await ride(page, "#services", 0, 0.85);
+  await page.waitForTimeout(2500);
+  const tool = page.locator(".pull-thing").first();
+  const box = (await tool.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 160, box.y + box.height / 2, { steps: 8 });
+  await page.waitForTimeout(400);
+  expect(box.x - (await tool.boundingBox())!.x).toBeGreaterThan(40);
+  await page.mouse.up();
+  await expect.poll(async () => Math.abs((await tool.boundingBox())!.x - box.x), { timeout: 12000 }).toBeLessThan(6);
+});
+
+test("an old tool turns into today's, and back by its button", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await ride(page, "#services", 1, 0.85);
+  const room = page.locator(".pull-room").nth(1);
+  const [was, now] = [room.getByRole("button", { name: /פנקס/ }), room.getByRole("button", { name: /יומן שמתמלא/ })];
+  await expect(now).toHaveAttribute("aria-pressed", "true", { timeout: 15000 });
+  const picture = () => room.locator("canvas").evaluate((c: HTMLCanvasElement) => c.toDataURL().length);
+  await page.waitForTimeout(3500);
+  const today = await picture();
+  await was.click();
+  await expect(was).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(3000);
+  expect(await picture()).not.toBe(today);
+});
+
+test("pulling the cord leaps to today, a short pull falls back", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await ride(page, "#services", 0, 0.85);
+  const room = page.locator(".pull-room").first();
+  const [was, now] = [room.getByRole("button", { name: /^פעם/ }), room.getByRole("button", { name: /^היום/ })];
+  const cord = room.locator(".pull-cord");
+  await was.click();
+  const pull = async (far: number) => {
+    const b = (await cord.boundingBox())!;
+    await page.mouse.move(b.x + b.width / 2, b.y + 50);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2, b.y + 50 + far, { steps: 6 });
+    await page.mouse.up();
+  };
+  await pull(20);
+  await expect(was).toHaveAttribute("aria-pressed", "true");
+  await pull(110);
+  await expect(now).toHaveAttribute("aria-pressed", "true");
+  await cord.press("Enter");
+  await expect(was).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the site stays on the glass of the laptop in a window of any shape", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
+  for (const [width, height] of [
+    [1440, 1100],
+    [1000, 900],
+    [717, 937],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await page.evaluate(() => {
+      const el = document.querySelector("#process") as HTMLElement;
+      scrollTo({ top: el.getBoundingClientRect().top + scrollY + el.offsetHeight - innerHeight, behavior: "instant" });
+    });
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() => {
+            const pic = document.querySelector(".loom-pic")!.getBoundingClientRect();
+            const on = document.querySelector(".loom-live > div")!.getBoundingClientRect();
+            return Math.max(Math.abs(pic.width - on.width), Math.abs(pic.left - on.left), Math.abs(pic.top - on.top));
+          }),
+        { timeout: 10000 },
+      )
+      .toBeLessThan(2);
   }
-  await expect(page.getByRole("heading", { name: /היומן מלא/ })).toBeVisible();
+});
+
+test("the flagship follows one request, and the thread opens the new kitchen", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
+  await page.goto("/");
+  const flag = page.locator("#agent");
+  await expect(flag).toContainText("בבנייה");
+  await expect(flag).toContainText("חנות לדוגמה");
+  await ride(page, "#agent", 2, 0.7);
+  const thread = flag.getByRole("slider");
+  await expect(thread).toBeEnabled();
+  await thread.focus();
+  await thread.press("End");
+  await expect.poll(() => flag.locator(".flag-photo").evaluate((e) => e.style.getPropertyValue("--cut"))).toBe("100%");
+  await flag.getByRole("button", { name: "סוגר את התיק" }).click();
+  await expect(flag.getByText("תיק מוכן לפגישה")).toBeVisible();
+});
+
+test("requests keep arriving at the last picture, and can be stopped", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
+  await page.goto("/");
+  await page.evaluate(() => {
+    const film = document.querySelector<HTMLElement>("#top")!;
+    scrollTo({ top: film.offsetHeight - innerHeight - 5, behavior: "instant" });
+  });
+  const film = page.locator("#top");
+  await expect(film.locator('button[aria-pressed="true"]')).toHaveText("יש תור מחר?", { timeout: 8000 });
+  await film.getByRole("button", { name: "עצירת התנועה" }).click();
+  const running = () =>
+    film.evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length);
+  await expect.poll(running).toBe(0);
+  // a visitor's own press is still answered
+  await film.getByRole("button", { name: "אפשר להזיז?" }).click();
+  await expect(film.locator('[aria-live="polite"]')).toContainText("כן, לחמישי");
+  await expect.poll(running).toBeGreaterThan(0);
 });
 
 /** Scrolls a pinned scene to the middle of one of its steps. */
-const ride = (page: Page, scene: string, step: number) =>
+const ride = (page: Page, scene: string, step: number, pace = 0.55) =>
   page.evaluate(
-    ([q, i]) => {
+    ([q, i, unit]) => {
       const el = document.querySelector(q as string)!;
-      const y = el.getBoundingClientRect().top + scrollY + ((i as number) + 0.5) * 0.55 * innerHeight;
+      const y = el.getBoundingClientRect().top + scrollY + ((i as number) + 0.5) * (unit as number) * innerHeight;
       scrollTo({ top: y, behavior: "instant" });
     },
-    [scene, step] as const,
+    [scene, step, pace] as const,
   );
 
-test("scrolling rides the lift, turns the keys and builds the shop", async ({ page }) => {
+test("scrolling pulls the thread, turns the keys and weaves the cloth", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
   await page.goto("/");
-  await ride(page, "#services", 5);
-  await expect(page.locator("#services").getByRole("heading", { name: "מערכת שלמה", exact: true })).toBeVisible();
-  await ride(page, "#ganli", 2);
+  await ride(page, "#services", 5, 0.85);
+  await expect(page.locator("#services").getByRole("heading", { name: /מערכת שלמה$/, level: 3 })).toBeVisible();
+  await ride(page, "#ganli", 2, 0.75);
   await expect(page.getByRole("img", { name: /המסך של הורה/ })).toBeVisible();
-  await ride(page, "#process .scene", 3);
-  await expect(page.locator("#process .shop")).toHaveAttribute("data-stage", "3");
+  await ride(page, "#process .scene", 3, 1.1);
+  await expect(page.locator("#process .scene")).toHaveAttribute("data-step", "3");
 });
 
 test("without motion nothing is pinned, and the buttons move every scene", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".scene[data-flat]")).toHaveCount(3);
+  await expect(page.locator(".scene[data-flat]")).toHaveCount(5);
   await page.locator("#process").getByRole("button", { name: "מסירה וליווי" }).click();
-  await expect(page.locator("#process .shop")).toHaveAttribute("data-stage", "3");
+  await expect(page.locator("#process .scene")).toHaveAttribute("data-step", "3");
   await page.goto("/dev/");
   await page.getByRole("button", { name: /BotCamp/ }).click();
   await expect(page.getByRole("heading", { name: /BotCamp/ })).toBeVisible();
@@ -166,7 +299,7 @@ test("turning the phone or stopping motion keeps the section on the screen", asy
   await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await ride(page, "#ganli", 1);
+  await ride(page, "#ganli", 1, 0.75);
   await page.waitForTimeout(300);
   const seen = () =>
     page.locator("#ganli").evaluate((el) => {
@@ -214,10 +347,10 @@ test("a section link, then another page, without motion", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("a low window opens its room on the screen", async ({ page }) => {
+test("the opening fits every screen", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
   for (const [width, height] of [
-    [1280, 632],
+    [1440, 900],
     [1280, 560],
     [844, 390],
     [320, 568],
@@ -225,10 +358,10 @@ test("a low window opens its room on the screen", async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
     await page.waitForTimeout(400);
-    await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
-    await page.getByRole("button", { name: /לפתוח את החלון/ }).click();
-    await page.waitForTimeout(1300);
-    await expect(page.locator(".story-room [data-next]")).toBeInViewport();
+    const h1 = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
+    expect(h1.y).toBeGreaterThan(70);
+    const button = (await page.getByRole("button", { name: "למשוך בחוט" }).boundingBox())!;
+    expect(button.y + button.height).toBeLessThanOrEqual(height);
   }
 });
 

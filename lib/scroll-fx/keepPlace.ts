@@ -11,7 +11,7 @@ let place: Place | null = null;
 /** Until this time the place is not updated: the page is still settling. */
 let held = 0;
 
-const parts = () => [...document.querySelectorAll<HTMLElement>(".story, .scene, main > *, main ~ *")];
+const parts = () => [...document.querySelectorAll<HTMLElement>(".film, .story, .scene, main > *, main ~ *")];
 
 /** The place is also kept for a reload and for the browser's back button. */
 const KEY = "liz-place:";
@@ -49,7 +49,7 @@ function remember() {
     const r = el.getBoundingClientRect();
     return r.top <= line && r.bottom > line;
   };
-  const scene = [...document.querySelectorAll<HTMLElement>(".story, .scene")].find(onLine);
+  const scene = [...document.querySelectorAll<HTMLElement>(".film, .story, .scene")].find(onLine);
   const el = scene ?? [...document.querySelectorAll<HTMLElement>("main > *, main ~ *")].find(onLine);
   if (!el) return;
   const { top, height } = el.getBoundingClientRect();

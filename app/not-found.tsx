@@ -24,7 +24,7 @@ export default function NotFound() {
           אולי הקישור ישן, ואולי נפלה טעות בהקלדה. שאר האתר פתוח.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-          <Link className="btn rounded-[12px] bg-lamp text-navy" href="/">
+          <Link className="btn bg-lamp text-navy" href="/">
             לדף הבית
           </Link>
           <Link className={quietLink} href="/#work">

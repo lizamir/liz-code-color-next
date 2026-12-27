@@ -1,3 +1,6 @@
+import Wordmark from "@/components/ui/Wordmark";
+import { SITE } from "@/content";
+
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/ui/cn";
 
@@ -35,19 +38,8 @@ export default function NightLoader() {
         <Wall key={w.cols} {...w} />
       ))}
       <div className="intro-logo" dir="ltr">
-        <svg viewBox="0 0 40 40">
-          <rect width="40" height="40" rx="11" fill="#f6f1e7" />
-          <path d="M13 9v22h12" pathLength="1" />
-          <rect className="intro-cursor" x="27" y="26.4" width="6.4" height="9.2" rx="1.6" />
-        </svg>
-        <b>
-          {"Liz".split("").map((c, i) => (
-            <span key={c} style={{ "--i": i } as CSSProperties}>
-              {c}
-            </span>
-          ))}
-        </b>
-        <small>CODE &amp; COLOR</small>
+        <Wordmark draw />
+        <small dir="auto">{SITE.tagline}</small>
       </div>
     </div>
   );

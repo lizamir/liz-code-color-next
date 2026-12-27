@@ -24,18 +24,18 @@
   --color-on-idea: var(--on-idea);
 
   /* the fixed colours of the homepage's objects (a lit slot, a page, a sheet): they stay the same at every hour */
-  --color-lamp: #ffc83d;
-  --color-coal: #3d3843;
-  --color-cream: #fbf7ef;
-  --color-cream-2: #f6f1e7;
-  --color-navy: #1d1a20;
-  --color-dusk: #131217;
-  --color-ember: #2d2930;
-  --color-mist: #f5ebdc;
-  --color-slate: #5f5860;
-  --color-hair: #e0d5c4;
-  --color-sky: #ecdcc3;
-  --color-haze: #d9c8ae;
+  --color-lamp: var(--fix-lamp);
+  --color-coal: var(--fix-coal);
+  --color-cream: var(--fix-cream);
+  --color-cream-2: var(--fix-cream-2);
+  --color-navy: var(--fix-navy);
+  --color-dusk: var(--fix-dusk);
+  --color-ember: var(--fix-ember);
+  --color-mist: var(--fix-mist);
+  --color-slate: var(--fix-slate);
+  --color-hair: var(--fix-hair);
+  --color-sky: var(--fix-sky);
+  --color-haze: var(--fix-haze);
   --color-whatsapp: #0e7a3f;
   --color-device: #0e0d11;
 

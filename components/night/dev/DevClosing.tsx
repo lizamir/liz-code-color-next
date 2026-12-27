@@ -22,7 +22,7 @@ export default function DevClosing() {
           {SITE.email}
         </a>
         <div className="mt-[clamp(28px,3.4vw,52px)] flex flex-wrap items-center gap-x-8 gap-y-3">
-          <a className="btn btn-wa rounded-[14px]" href={SITE.whatsapp} target="_blank" rel="noreferrer">
+          <a className="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noreferrer">
             <WhatsAppIcon /> וואטסאפ
           </a>
           <a className={quietLink} href={`tel:${intlPhone(SITE.phone)}`}>

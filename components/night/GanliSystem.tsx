@@ -2,25 +2,64 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { GANLI_ROLES } from "@/content";
 import { quietLink } from "@/components/night/look";
-import { useScrollSteps } from "@/lib/hooks/useScrollSteps";
-import { cn } from "@/lib/ui/cn";
+import { unit, useScrollSteps } from "@/lib/hooks/useScrollSteps";
+import { onScrollFrame } from "@/lib/scroll-fx/loop";
+import { glide } from "@/lib/thread/frames";
 
-/** The key of one role. It turns when it is the one in use. */
-function Key() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 48 24" className="ganli-key">
-      <path d="M12 1a11 11 0 1 0 10.400 14.500H30l3-3 3 3 3-3 3 3 5-5-4-4H22.400A11 11 0 0 0 12 1zm-2 7a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" />
-    </svg>
-  );
-}
-
-/** A whole system for a real client: three keys, and each one opens another screen in the laptop. Scrolling turns them. */
+/**
+ * A whole system for a real client: three keys, three doors one behind the other. Scrolling turns the key and swings
+ * the front screen open on its hinge, exactly as far as the page has moved, and the next one stands behind it.
+ */
 export default function GanliSystem() {
-  const { step: at, go, scene, stage } = useScrollSteps(GANLI_ROLES.length);
+  const { step: at, go, flat, motionOff, scene, stage } = useScrollSteps(GANLI_ROLES.length, 0.75);
+  const doors = useRef<HTMLDivElement>(null);
+  const now = useRef({ step: at, at: 0, wake: () => {} });
+
+  useEffect(() => {
+    now.current.step = at;
+    now.current.wake();
+  }, [at]);
+
+  useEffect(() => {
+    const el = doors.current;
+    const st = stage.current;
+    if (!el || !st) return;
+    const n = now.current;
+    const sec = el.closest("section")!;
+    const count = GANLI_ROLES.length;
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const goal = flat ? n.step : glide(-sec.getBoundingClientRect().top / unit(sec, st, count), count);
+      n.at += (goal - n.at) * (motionOff ? 1 : 0.14);
+      if (Math.abs(goal - n.at) < 0.001) n.at = goal;
+      [...el.children].forEach((c, i) => {
+        const d = n.at - i;
+        const door = c as HTMLElement;
+        door.style.setProperty("--open", Math.min(1, Math.max(0, d)).toFixed(4));
+        door.style.setProperty("--back", Math.min(2, Math.max(0, -d)).toFixed(4));
+        door.style.visibility = d >= 0.995 ? "hidden" : "visible";
+      });
+      if (n.at !== goal) wake();
+    };
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    n.wake = wake;
+    wake();
+    const off = onScrollFrame(wake);
+    return () => {
+      off();
+      cancelAnimationFrame(raf);
+      n.wake = () => {};
+    };
+  }, [flat, motionOff, stage]);
+
   return (
-    <section id="ganli" data-hour="mist" aria-labelledby="ganli-title" className="scene" {...scene}>
+    <section id="ganli" data-hour="night" aria-labelledby="ganli-title" className="scene" {...scene}>
       <div ref={stage} className="scene-stage ganli-stage">
         <h2 id="ganli-title" className="ganli-title">
           <span className="block">מערכת אחת.</span> <span className="block">כל אחד רואה רק את מה ששלו.</span>
@@ -33,7 +72,7 @@ export default function GanliSystem() {
           <div role="group" aria-label="מי נכנס למערכת" className="ganli-keys">
             {GANLI_ROLES.map((r, i) => (
               <button key={r.id} type="button" aria-pressed={i === at} onClick={() => go(i)} className="ganli-role">
-                <Key />
+                <Image src="/thread/key.webp" alt="" width={320} height={102} sizes="90px" className="ganli-key" />
                 {r.label}
               </button>
             ))}
@@ -46,7 +85,7 @@ export default function GanliSystem() {
             ))}
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-x-7 gap-y-2">
-            <a className="btn btn-accent rounded-[12px]" href="/demos/ganli/login/">
+            <a className="btn btn-accent" href="/demos/ganli/login/">
               <span>לנסות את המערכת</span>
             </a>
             <Link className={quietLink} href="/work/ganli/" data-title="גנלי">
@@ -56,35 +95,19 @@ export default function GanliSystem() {
         </div>
 
         <figure className="ganli-screen">
-          <div className="rounded-[20px_20px_4px_4px] bg-device p-[1.4%] pb-[1.8%] shadow-[0_40px_60px_-30px_#1d1a2099]">
-            <div className="relative grid overflow-hidden rounded-[9px]">
-              {GANLI_ROLES.map((r, i) => (
+          <div ref={doors} className="doors">
+            {GANLI_ROLES.map((r, i) => (
+              <div key={r.id} className="door" style={{ zIndex: GANLI_ROLES.length - i }}>
                 <Image
-                  key={r.id}
                   src={r.src}
                   alt={`המסך של ${r.label} במערכת גנלי, עם נתוני הדגמה`}
                   aria-hidden={i !== at}
                   width={1600}
                   height={1000}
                   sizes="(max-width: 900px) 94vw, 860px"
-                  className={cn(
-                    "col-start-1 row-start-1 h-auto w-full [transition:clip-path_0.7s_var(--ease-out)]",
-                    // the chosen screen opens like a shutter over the previous one
-                    i === at ? "z-1 [clip-path:inset(0)]" : "[clip-path:inset(0_0_100%_0)]",
-                  )}
                 />
-              ))}
-              <i
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-2 bg-[linear-gradient(112deg,#ffffff2e_0_18%,#fff0_18.3%)]"
-              />
-            </div>
-          </div>
-          <div aria-hidden="true">
-            <div className="mx-[7%] h-[clamp(4px,0.5vw,7px)] bg-[linear-gradient(90deg,#3d3a45,#1d1a20_12%_88%,#3d3a45)]" />
-            <div className="relative -mx-[2.2%] h-[clamp(11px,1.5vw,22px)] rounded-[4px_4px_50%_50%/4px_4px_100%_100%] bg-[linear-gradient(#fffdf8,#d9d3c8_22%,#a39c94_70%,#7d767a)] shadow-[0_26px_30px_-14px_#1d1a2080]">
-              <i className="absolute start-1/2 top-0 h-[42%] w-[15%] translate-x-1/2 rounded-b-[8px] bg-[#a39c94]" />
-            </div>
+              </div>
+            ))}
           </div>
           <figcaption className="mt-4 text-[1rem] text-muted mobile:mt-2">
             מסכים אמיתיים מהמערכת, עם נתוני הדגמה.

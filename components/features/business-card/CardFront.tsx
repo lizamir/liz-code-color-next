@@ -12,9 +12,7 @@ export default function CardFront({ flipped }: { flipped: boolean }) {
           fill="currentColor"
         />
       </svg>
-      <p className="bc-tag" dir="ltr">
-        CODE &amp; COLOR
-      </p>
+      <p className="bc-tag">{SITE.tagline}</p>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="bc-photo" src="/liz.webp" alt="ליז חג׳ג׳" width={720} height={960} draggable={false} />
       <div className="bc-id">

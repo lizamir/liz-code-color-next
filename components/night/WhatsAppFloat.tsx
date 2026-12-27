@@ -20,7 +20,7 @@ export default function WhatsAppFloat() {
         last = scrollY;
       }
       const end = document.getElementById("contact")?.getBoundingClientRect().top ?? Infinity;
-      const story = document.querySelector(".story")?.getBoundingClientRect().bottom ?? 0;
+      const story = document.querySelector(".film, .story")?.getBoundingClientRect().bottom ?? 0;
       const inRange = scrollY > innerHeight * 0.9 && story < innerHeight * 0.6 && end > innerHeight * 0.7;
       setShow(inRange && !(down && innerWidth < 1400));
     });

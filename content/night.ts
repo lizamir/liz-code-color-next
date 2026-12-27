@@ -4,9 +4,9 @@
 export const HERO = {
   lines: [
     ["האתר מביא", "פניות."],
-    ["הסוכן קובע", "תורים."],
+    ["הסוכן עונה", "מיד."],
   ],
-  lead: "אני בונה לעסקים שחיים מתורים אתר, ואת מה שעובד מאחוריו: תשובות ללקוחות, יומן ותזכורות.",
+  lead: "אני בונה לעסקים אתר, ואת מה שעובד מאחוריו: סוכנים שעונים ללקוחות, ואוטומציות שמחברות הכול.",
   cta: "ספרו לי על העסק",
   time: "23:47",
   sign: ["סגור", "אבל הסוכן ער"],
@@ -107,7 +107,7 @@ export const GANLI_ROLES = [
   },
 ] as const;
 
-/** Three works to open and try. `kind` is always shown: a client, or Liz's own project. */
+/** Works to open and try. `kind` is always shown: a client, Liz's own project, or a demo brand. */
 export const NIGHT_WORK = [
   {
     slug: "adida",
@@ -119,7 +119,8 @@ export const NIGHT_WORK = [
   },
   {
     slug: "telegram-bot",
-    mock: "bot",
+    // the same page, with its old accent colour repainted to suit this one
+    mock: "bot-warm",
     kind: "לקוחה",
     title: "הסוכן של הקליניקה",
     text: "עונה בטלגרם מתוך המידע של הקליניקה, בודק מה פנוי ביומן וקובע תור רק אחרי אישור.",
@@ -134,7 +135,23 @@ export const NIGHT_WORK = [
     text: "סוכן שירות שעונה, קובע תורים ופותח פניות לצוות. שום פעולה לא יוצאת בלי אישור.",
     link: { href: "https://lizhajage.co.il/moked/demo.html", label: "לראות שיחה מוקלטת" },
   },
+  {
+    slug: "maagal-studio",
+    mock: "maagal",
+    kind: "מותג הדגמה",
+    title: "מעגל",
+    text: "סטודיו פילאטיס עם טבעת של שמונה אימונים. כל עיגול שבוחרים מחליף את כל המסך.",
+    link: { href: "/demos/maagal/", label: "להיכנס לאתר" },
+  },
+  {
+    slug: "glow-studio",
+    mock: "glow",
+    kind: "מותג הדגמה",
+    title: "GLOW",
+    text: "סטודיו לטיפוח באור יום. בוחרים תחום טיפול, וההסבר מתחלף במקום.",
+    link: { href: "/demos/glow.html", label: "להיכנס לאתר" },
+  },
 ];
 
 /** What the closing sentence offers, so nobody has to start from an empty line. */
-export const WISHES = ["אתר חדש", "סוכן שקובע תורים", "יומן ותזכורות", "מערכת שלמה"];
+export const WISHES = ["אתר חדש", "סוכן שעונה ללקוחות", "יומן ותזכורות", "מערכת שלמה"];

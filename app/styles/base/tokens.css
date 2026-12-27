@@ -4,6 +4,20 @@
 /* Three colors (Dec 2026): warm near-black, cream, and yellow for light and for what is chosen. 60% paper, 30% ink,
    10% yellow. Yellow is never text on a light background. Lammy keeps her pink sweater as her own color. Every text pair below passes WCAG AA (most pass AAA). */
 :root {
+  /* the colours of objects, the same at every hour; a world (data-world) may repaint them */
+  --fix-lamp: #ffc83d;
+  --fix-coal: #3d3843;
+  --fix-cream: #fbf7ef;
+  --fix-cream-2: #f6f1e7;
+  --fix-navy: #1d1a20;
+  --fix-dusk: #131217;
+  --fix-ember: #2d2930;
+  --fix-mist: #f5ebdc;
+  --fix-slate: #5f5860;
+  --fix-hair: #e0d5c4;
+  --fix-sky: #ecdcc3;
+  --fix-haze: #d9c8ae;
+
   --paper: #fbf7ef;
   --paper-2: #f3e9da;
   --card: #ffffff;

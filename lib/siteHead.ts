@@ -13,10 +13,10 @@ export const BOOT = `(function(){var d=document.documentElement;try{d.classList.
 
 /** The picture of a shared link. */
 export const CARD = {
-  url: "/og-liz-sunrise.jpg",
+  url: "/og-one-thread.jpg",
   width: 1200,
   height: 630,
-  alt: "ליז חג׳ג׳ בחלון מואר בלילה, ולידה הלוגו: אתרים וסוכני AI לעסקים שחיים מתורים",
+  alt: "הלוגו one thread על קיר בטון: המילה one מחוט אדום שזור, והמילה thread מסיב אור כתום",
 };
 
 /** Who this site is about, for search engines (schema.org). */
@@ -56,7 +56,7 @@ export const JSON_LD = {
       "@id": `${SITE.url}/#business`,
       name: SITE.name,
       alternateName: SITE.person,
-      description: "אתרים, סוכני AI, אוטומציות ומערכות לעסקים קטנים שעובדים עם תורים.",
+      description: "אתרים, סוכני AI, אוטומציות ומערכות לעסקים קטנים.",
       url: SITE.url,
       logo: `${SITE.url}/icon.svg`,
       image: `${SITE.url}${CARD.url}`,

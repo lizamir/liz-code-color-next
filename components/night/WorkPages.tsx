@@ -10,9 +10,7 @@ import { onScrollFrame } from "@/lib/scroll-fx/loop";
 import { useMotionOff } from "@/lib/stores/a11y";
 import { cn } from "@/lib/ui/cn";
 
-const LOOK = ["bg-cream text-navy", "bg-ember text-cream-2", "bg-mist text-navy"];
-
-/** Three calendar pages, one per project. On tall enough screens each page is pinned and the next lands on it. */
+/** Three projects, one per page. On tall enough screens each page is pinned and the next lands on it. */
 export default function WorkPages() {
   const list = useRef<HTMLOListElement>(null);
   const motionOff = useMotionOff();
@@ -41,7 +39,7 @@ export default function WorkPages() {
     >
       <h2
         id="work-title"
-        className="mx-auto mb-[clamp(36px,5vw,80px)] max-w-[13em] text-center font-heading text-[length:clamp(2.4rem,5.2vw,5.3rem)] leading-[1.1] font-black [text-wrap:balance] mobile:text-[length:10.4vw]"
+        className="mx-auto mb-[clamp(36px,5vw,80px)] max-w-[13em] text-center font-heading text-[length:clamp(1.7rem,3.2vw,3.4rem)] leading-[1.1] font-black [text-wrap:balance] mobile:text-[length:10.4vw]"
       >
         דברים שבניתי.
       </h2>
@@ -69,24 +67,11 @@ export default function WorkPages() {
             className={cn(!motionOff && "page-pin")}
             style={{ ["--i" as string]: i }}
           >
-            <article
-              className={cn(
-                "page-card relative rounded-[28px] shadow-[0_-18px_50px_-26px_#131217] mobile:rounded-[22px]",
-                LOOK[i % LOOK.length],
-              )}
-            >
-              {/* the punched strip every page is torn from */}
-              <header className="flex items-center justify-between gap-4 px-[clamp(18px,3vw,48px)] py-4 [border-bottom:2px_dashed_color-mix(in_srgb,currentColor_30%,transparent)]">
-                <b className="text-[1.15rem]">{w.kind}</b>
-                <span aria-hidden="true" className="flex gap-[clamp(8px,1.4vw,20px)]">
-                  {Array.from({ length: 7 }, (_, k) => (
-                    <i key={k} className={cn("h-[13px] w-[13px] rounded-full bg-paper", k > 3 && "small:hidden")} />
-                  ))}
-                </span>
-              </header>
+            <article className="page-card wall relative overflow-hidden rounded-[18px] text-ink shadow-[0_-18px_50px_-20px_#0009] mobile:rounded-[14px]">
               <div className="grid min-h-[min(62svh,600px)] grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-[4vw] px-[clamp(18px,3vw,48px)] py-[clamp(22px,3.4svh,44px)] mobile:grid-cols-1 mobile:gap-6">
                 <div>
-                  <h3 className="font-heading text-[length:clamp(2.2rem,4.6vw,4.8rem)] leading-[1.08] font-black [text-wrap:balance]">
+                  <p className="mb-3 text-[1.1rem] font-bold text-accent">{w.kind}</p>
+                  <h3 className="font-heading text-[length:clamp(1.6rem,2.9vw,3.1rem)] leading-[1.08] font-black [text-wrap:balance]">
                     <Link
                       href={`/work/${w.slug}/`}
                       data-title={w.title}
@@ -98,12 +83,7 @@ export default function WorkPages() {
                   <p className="mt-4 max-w-[36ch] text-[1.25rem] leading-[1.5] mobile:text-[1.1rem]">{w.text}</p>
                   <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2">
                     {w.link ? (
-                      <a
-                        className="btn rounded-[12px] bg-accent text-on-accent"
-                        href={w.link.href}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
+                      <a className="btn bg-accent text-on-accent" href={w.link.href} target="_blank" rel="noreferrer">
                         {w.link.label}
                       </a>
                     ) : w.soon ? (

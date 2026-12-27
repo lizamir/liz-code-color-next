@@ -14,9 +14,9 @@ export const unit = (scene: HTMLElement, stage: HTMLElement | null, count: numbe
  * A scene that stays on the screen while the page scrolls through its steps (see .scene in motion/scenes.css).
  * Scrolling and pressing move the same `step`: `go(i)` answers at once and the page catches up with it.
  * `flat` is true when motion is off or the scene is taller than the screen; then nothing is pinned and only
- * pressing moves it, so no content can ever be cut.
+ * pressing moves it, so no content can ever be cut. `pace` is the scrolling of one step, in screens.
  */
-export function useScrollSteps(count: number) {
+export function useScrollSteps(count: number, pace = UNIT) {
   const motionOff = useMotionOff();
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -68,8 +68,11 @@ export function useScrollSteps(count: number) {
       lock.current = performance.now() + 1200;
       // the middle of the step, so a small scroll either way does not leave it
       const y = el.getBoundingClientRect().top + scrollY + (to + 0.5) * unit(el, stage.current, count);
-      if (window.__lenis) window.__lenis.scrollTo(y, { duration: 0.8, force: true });
-      else scrollTo({ top: y });
+      if (window.__lenis) {
+        // focus may have just moved the page by itself: start from where it really is, or the ride is called off
+        window.__lenis.scrollTo(scrollY, { immediate: true, force: true });
+        window.__lenis.scrollTo(y, { duration: 0.8, force: true });
+      } else scrollTo({ top: y });
     },
     [flat, count],
   );
@@ -78,7 +81,7 @@ export function useScrollSteps(count: number) {
   const scene = {
     ref: root,
     "data-flat": flat ? "" : undefined,
-    style: { ["--travel" as string]: count * UNIT },
+    style: { ["--travel" as string]: count * pace },
   };
   return { step, go, flat, motionOff, scene, stage };
 }

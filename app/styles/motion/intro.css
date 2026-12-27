@@ -146,10 +146,8 @@
 }
 .intro-logo small {
   margin-top: 0.7em;
-  padding-inline-start: 0.34em;
   color: #ffc83d;
-  font: 700 clamp(10px, 1.7svh, 15px) / 1 var(--font-display);
-  letter-spacing: 0.34em;
+  font: 400 clamp(15px, 2.4svh, 22px) / 1.1 var(--font-display);
   animation: intro-type 0.5s steps(12) 0.88s both;
 }
 @keyframes intro-type {

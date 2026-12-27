@@ -1,43 +1,53 @@
+import localFont from "next/font/local";
 import Header from "@/components/layout/Header";
 import NavPill from "@/components/night/NavPill";
 import Reveal from "@/components/motion/Reveal";
-import Closing from "@/components/night/Closing";
 import GanliSystem from "@/components/night/GanliSystem";
 import HowAndWho from "@/components/night/HowAndWho";
-import NightLoader from "@/components/night/NightLoader";
 import Questions from "@/components/night/Questions";
-import Services from "@/components/night/Services";
-import Sky from "@/components/night/Sky";
 import WhatsAppFloat from "@/components/night/WhatsAppFloat";
-import WindowStory from "@/components/night/WindowStory";
-import Words from "@/components/night/Words";
-import WorkPages from "@/components/night/WorkPages";
+import Closing from "@/components/thread/Closing";
+import Film from "@/components/thread/Film";
+import Loader from "@/components/thread/Loader";
+import Magnia from "@/components/thread/Magnia";
+import Reel from "@/components/thread/Reel";
+import Services from "@/components/thread/Services";
+import Strand from "@/components/thread/Strand";
+import Words from "@/components/thread/Words";
 
-/** The business site as one story in one building: a night of three windows, a lift ride through the services, a shop
- *  that is built while you scroll, and the visitor's own name on its sign. Each section says which hour it is
- *  (data-hour) and its colors follow. The technical side lives on /dev/. */
+// the quiet weight of Ribua, for every headline after the opening
+const fine = localFont({
+  variable: "--font-ribua-fine",
+  src: [{ path: "./fonts/ribua/Ribua-Regular.woff2", weight: "400" }],
+  display: "swap",
+});
+
+/** The business site as one journey along one thread: from the bell of an old shop to the screens of today, past the
+ *  tools it replaces, and up to the visitor's own name on a plate. `data-world` repaints the tokens for this page
+ *  (motion/thread.css). The technical side lives on /dev/. */
 export default function Home() {
   return (
-    <>
-      <NightLoader />
+    <div data-world="thread" className={fine.variable}>
+      <Loader />
       <div data-hour="night">
         <Header themed={false} />
       </div>
       <main id="main">
-        <WindowStory />
+        <Film />
         <Services />
+        <Magnia />
         <GanliSystem />
+        <Strand />
         <Words />
-        <Sky to="evening" />
-        <WorkPages />
+        <Reel />
+        <Strand />
         <HowAndWho />
         <Questions />
-        <Sky to="sunrise" />
       </main>
       <Closing />
       <WhatsAppFloat />
       <NavPill />
       <Reveal />
-    </>
+    </div>
   );
 }

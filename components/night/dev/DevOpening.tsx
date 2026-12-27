@@ -69,7 +69,7 @@ export default function DevOpening() {
             סוכני AI ואוטומציות. פתוחה למשרה ולשילוב בצוותים.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
-            <Link className="btn rounded-[12px] bg-lamp text-navy" href="/resume/">
+            <Link className="btn bg-lamp text-navy" href="/resume/">
               קורות חיים
             </Link>
             <a className={quietLink} href={SITE.github} target="_blank" rel="noreferrer">

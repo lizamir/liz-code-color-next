@@ -1,0 +1,1758 @@
+/* ───────────── The world of the thread (the homepage) ─────────────
+   The past is a charcoal wall and a red thread. In the middle of the opening film the thread becomes a fibre, and
+   from there on the page is today: a graphite wall, and white light with a coral glow. Inside [data-world="thread"] the tokens of every hour are repainted, so the shared components follow. */
+[data-world="thread"],
+[data-world="thread"] [data-hour] {
+  --paper: #141416;
+  --paper-2: #202024;
+  --card: #202024;
+  --ink: #f7f5f3;
+  --ink-2: #e3e0dd;
+  --on-ink: #141416;
+  --muted: #c9c6c3;
+  --line: #434347;
+  --edge: #85838a;
+  --deep: #141416;
+  --accent: #ff7a52;
+  --accent-rgb: 255, 122, 82;
+  --on-accent: #141416;
+  --accent-ink: #ff9d7e;
+  --accent-light: #ff9d7e;
+  --slot-off: #202024;
+  --accent-soft: #202024;
+  --fix-lamp: #ff7a52;
+  --fix-navy: #1a1a1d;
+  --fix-coal: #2a2a2f;
+  --fix-cream: #f7f5f3;
+  --fix-cream-2: #f7f5f3;
+  --fix-mist: #e9e6e3;
+  --fix-slate: #56555a;
+  --fix-hair: #d4d1ce;
+  --fix-sky: #d4d1ce;
+  --fix-haze: #b5b2af;
+  --font-head: var(--font-ribua-fine), var(--font-ribua-text), "Arial Hebrew", sans-serif;
+  /* headlines speak quietly, in the regular weight of Ribua; only the opening is heavy */
+  --font-weight-black: 400;
+}
+[data-world="thread"] {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-world="thread"] [data-hour="dusk"] {
+  --paper: #1a1a1d;
+  --paper-2: #26262b;
+}
+body:has([data-world="thread"]) {
+  background: #141416;
+}
+[data-world="thread"] :is(h1, h2, h3) {
+  word-spacing: normal;
+  letter-spacing: 0;
+}
+[data-world="thread"] .slot-last {
+  border-radius: 0.08em;
+  background: #ff7a52;
+}
+/* what scrolls up fades out before it reaches the islands of the menu */
+[data-world="thread"] header::before {
+  content: "";
+  position: absolute;
+  inset: -14px 0 auto;
+  z-index: -1;
+  height: 104px;
+  background: linear-gradient(#141416 52%, #14141600);
+}
+/* the photographed wall, darkened so text always reads on it */
+.wall {
+  background:
+    linear-gradient(#151517ad, #151517ad),
+    url("/thread/wall.webp") center / cover,
+    #1a1a1d;
+}
+
+/* a page of work lies in the lamp's light, over the wall */
+.page-card.wall {
+  background:
+    radial-gradient(75% 110% at 26% 30%, #6b4a3f66, #6b4a3f00 75%),
+    linear-gradient(#1a1a1da6, #1a1a1da6),
+    url("/thread/wall.webp") center / cover,
+    #2a2a2f;
+}
+
+/* ── The film ── */
+.film,
+.film-stage {
+  --hero: 1;
+  --then: 0;
+  --change: 0;
+  --now: 0;
+  --on: 0;
+  --cool: 0;
+  /* the dark behind the words follows the film from charcoal to graphite */
+  --shade: color-mix(in srgb, #141416 calc(var(--cool) * 100%), #191614);
+}
+.film-screens {
+  transform: scale(var(--s, 1));
+}
+.film[data-flat] {
+  --on: 1;
+}
+.film-picture {
+  transform-origin: 100% 0;
+  translate: calc(var(--pan, 0px) * var(--cool, 1));
+  scale: calc(1 - (1 - var(--back, 1)) * var(--cool, 1));
+}
+/* where the picture ends before the screen does, it ends in the dark */
+.film-picture[data-back] {
+  mask: linear-gradient(#000 74%, rgb(0 0 0 / calc(1 - var(--cool, 1))) 100%);
+}
+.film[data-flat] > :last-child {
+  --hero: 0;
+  --cool: 1;
+  --shade: #141416;
+}
+/* what happens on the screens of today: each one lights up when its turn comes */
+.film-panel {
+  --lit: clamp(0, (var(--on) - var(--turn)) * 7, 1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: var(--lit);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.film-card {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+.film-in {
+  width: 100%;
+  height: 100%;
+}
+.film-card {
+  position: relative;
+}
+.film-in + .film-in,
+.film-hit {
+  position: absolute;
+  inset: 0;
+}
+.film-in[data-replay] {
+  animation: film-answer 0.5s calc(var(--at) + 0.12s) ease-out backwards;
+}
+.film-out {
+  opacity: 0;
+  animation: film-leave 0.25s var(--at) ease-in backwards;
+}
+@keyframes film-answer {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes film-leave {
+  from {
+    opacity: 1;
+  }
+}
+/* a conversation is written line by line */
+.film-chat .film-in[data-replay] {
+  animation: none;
+}
+.film-chat .film-in[data-replay] p {
+  animation: film-line 0.5s calc(var(--at) + 0.15s + var(--nth) * 0.75s) var(--ease-out) backwards;
+}
+@keyframes film-line {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.94);
+  }
+}
+/* the light has arrived: it runs once over the glass */
+.film-hit {
+  border-radius: inherit;
+  background: linear-gradient(105deg, #ffb08f00 38%, #ffb08f59 50%, #ffb08f00 62%) 160% 0 / 260% 100% no-repeat;
+  box-shadow: inset 0 0 0 3px #ff9d7e;
+  opacity: 0;
+  animation: film-hit 1.3s var(--at) ease-out;
+}
+@keyframes film-hit {
+  0% {
+    opacity: 0;
+    background-position: 160% 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: -60% 0;
+  }
+}
+[data-replay] svg {
+  transform-origin: 50% 12%;
+  animation: film-icon 0.9s calc(var(--at) + 0.3s) ease-out;
+}
+.film-chip-remind [data-replay] svg {
+  animation-name: film-bell;
+}
+@keyframes film-icon {
+  35% {
+    transform: scale(1.14);
+  }
+}
+@keyframes film-bell {
+  20% {
+    transform: rotate(14deg);
+  }
+  45% {
+    transform: rotate(-11deg);
+  }
+  70% {
+    transform: rotate(5deg);
+  }
+}
+/* the light itself: a short spark that travels along the photographed fibre up to its screen */
+.film-fibres {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: var(--now);
+}
+.film-fibres path {
+  fill: none;
+  stroke: #ff7a52;
+  stroke-width: 13;
+  filter: blur(5px);
+  stroke-linecap: round;
+  stroke-dasharray: 0.09 2;
+  stroke-dashoffset: 0.1;
+  opacity: 0;
+  animation: film-spark 1.25s calc(var(--at) - 1.1s) cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+.film-fibres path:last-child {
+  stroke: #ffd9c9;
+  stroke-width: 3;
+  filter: blur(0.8px);
+  --full: 1;
+}
+@keyframes film-spark {
+  0% {
+    stroke-dashoffset: 0.1;
+    opacity: 0;
+  }
+  12%,
+  86% {
+    opacity: var(--full, 0.85);
+  }
+  100% {
+    stroke-dashoffset: -0.96;
+    opacity: 0;
+  }
+}
+/* the camera breathes: picture and screens move as one, so nothing ever leaves its glass */
+.film-sway {
+  animation: film-sway 22s ease-in-out infinite paused;
+}
+[data-live] .film-sway {
+  animation-play-state: running;
+}
+.film-stage[data-hold] :is(.film-fibres path, .film-card *) {
+  animation-play-state: paused;
+}
+@keyframes film-sway {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: scale(1.03) translate(-0.9%, 0.5%);
+  }
+  65% {
+    transform: scale(1.022) translate(0.8%, -0.4%);
+  }
+}
+.film-system {
+  border-radius: 18px;
+}
+.film-system img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.film-stage[data-now] .film-hero,
+.film-stage:not([data-now]) .film-now {
+  visibility: hidden;
+}
+.film-stage[data-now] .film-now {
+  pointer-events: auto;
+}
+.film-chip .film-in {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+}
+.film-chip {
+  border-radius: 14px;
+  background: radial-gradient(90% 90% at 50% 100%, #ff7a5259, #ff7a5200), #1f1f23e6;
+  color: #fff;
+  font: 700 46px/1 var(--font-body);
+  white-space: nowrap;
+}
+.film-chip svg {
+  width: 74px;
+  height: 74px;
+  color: #ff9d7e;
+}
+.film-chat .film-in {
+  padding: 26px 20px;
+  display: grid;
+  align-content: end;
+  gap: 18px;
+}
+.film-chat {
+  border-radius: 20px;
+  background: #1f1f23e6;
+  color: #fff;
+  font: 700 38px/1.2 var(--font-body);
+}
+.film-chat p {
+  max-width: 88%;
+  padding: 16px 20px;
+  border-radius: 22px 22px 22px 4px;
+  background: #3b3b41;
+}
+.film-chat p:nth-child(even) {
+  justify-self: end;
+  border-radius: 22px 22px 4px 22px;
+  background: #ff7a52;
+  color: #191614;
+}
+/* the words stand on the side the thread leaves free, and the wall is darker there */
+.film-shade {
+  background:
+    linear-gradient(to top, var(--shade) 0, transparent 26%),
+    radial-gradient(
+      90% 95% at 100% 100%,
+      color-mix(in srgb, var(--shade) 92%, transparent) 0,
+      color-mix(in srgb, var(--shade) 72%, transparent) 38%,
+      transparent 74%
+    );
+}
+.film-say {
+  text-wrap: pretty;
+}
+.film-hero {
+  opacity: var(--hero);
+  visibility: visible;
+  translate: 0 calc((1 - var(--hero)) * -40px);
+}
+.film-then,
+.film-change,
+.film-now {
+  pointer-events: none;
+}
+.film-then {
+  opacity: var(--then);
+}
+.film-change {
+  opacity: var(--change);
+}
+.film-now {
+  opacity: var(--now);
+}
+/* a finger-wide piece of the thread, with a loop to hold */
+.pull-thread {
+  position: relative;
+  width: 30px;
+  height: 54px;
+}
+.pull-thread::before {
+  content: "";
+  position: absolute;
+  inset: -30px auto 20px 50%;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(155deg, #d8475a 0 3px, #8d1426 3px 6px);
+}
+.pull-thread::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border: 4px solid #c8a56a;
+  border-radius: 50%;
+}
+.pull-thread {
+  transition: translate 0.45s var(--ease-spring);
+}
+.pull:hover .pull-thread {
+  translate: 0 7px;
+}
+.pull:active .pull-thread {
+  translate: 0 14px;
+}
+
+/* ── The services along the thread ── */
+.pull-stage {
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+  column-gap: 4vw;
+  padding-inline: 0;
+  padding-bottom: 0;
+  overflow: clip;
+}
+.pull-title {
+  margin: 0;
+  padding-inline-start: clamp(18px, 4vw, 64px);
+  font: 400 min(2.3vw, 4.3svh) / 1.16 var(--font-head);
+}
+.pull-tabs {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-self: start;
+  margin-inline-end: clamp(18px, 4vw, 64px);
+}
+.pull-tabs img {
+  display: none;
+}
+.pull-track {
+  grid-column: 1 / -1;
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.pull-room {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 5vw;
+  width: 100vw;
+  padding: max(13svh, 112px) clamp(18px, 7vw, 130px) 4svh;
+}
+.pull-old {
+  display: grid;
+  justify-items: center;
+  gap: 2.4svh;
+  margin: 0;
+}
+.pull-thing {
+  position: relative;
+  z-index: 1;
+  height: min(47svh, 600px, 37vw);
+  aspect-ratio: 616/660;
+  filter: drop-shadow(22px 30px 22px #0008);
+  cursor: grab;
+  will-change: transform;
+}
+.pull-thing > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pull-when {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  width: 100%;
+  max-width: 540px;
+  margin-top: -3svh;
+}
+.pull-when > :first-child {
+  justify-self: end;
+}
+.pull-when > :last-child {
+  justify-self: start;
+}
+/* the cord: it hangs from the thing, and a ring asks to be pulled */
+.pull-cord {
+  --pull: 0px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 190px;
+  cursor: grab;
+  touch-action: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.pull-cord:active {
+  cursor: grabbing;
+}
+.pull-cord i {
+  position: relative;
+  width: 40px;
+  height: 84px;
+  translate: 0 var(--pull);
+  transition: translate 0.55s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.pull-cord[data-held] i {
+  transition: none;
+}
+.pull-cord i::before {
+  content: "";
+  position: absolute;
+  bottom: 38px;
+  left: 50%;
+  width: 5px;
+  /* its upper end is behind the thing, so there is always more of it to pull */
+  height: 280px;
+  margin-left: -2.5px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(155deg, #ff7a52 0 4px, #b3341f 4px 8px);
+}
+.pull-cord i::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 5px solid #ff7a52;
+  border-radius: 50%;
+  box-shadow: 0 0 18px 0 #ff7a5280;
+  transition: box-shadow 0.3s;
+}
+.pull-cord:hover i::after,
+.pull-cord[data-held] i::after {
+  box-shadow: 0 0 26px 4px #ff7a52b3;
+}
+.pull-cord:hover i {
+  translate: 0 calc(var(--pull) + 8px);
+}
+.pull-cord span {
+  transition: opacity 0.2s;
+}
+.pull-cord:is([data-held], [data-tug]) span {
+  opacity: 0;
+}
+.pull-cord[data-tug] i {
+  translate: 0 58px;
+  transition: translate 0.34s ease-in-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.a11y-nomotion) .pull-room:not([inert]) .pull-cord:not([data-held], [data-tug]) i {
+    animation: cord-ask 2.4s ease-in-out 0.8s 2;
+  }
+}
+@keyframes cord-ask {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+  18% {
+    transform: translateY(14px);
+  }
+  30% {
+    transform: translateY(-3px);
+  }
+}
+/* the leap: half way round everything is light */
+.pull-old {
+  --leap: 0;
+}
+.pull-thing::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(#ffe3d8 0, #ff7a52b3 26%, #ff7a5200 68%);
+  opacity: var(--leap);
+  scale: calc(0.5 + var(--leap) * 0.75);
+}
+.pull-thing canvas {
+  scale: calc(1 + var(--leap) * 0.1);
+  filter: brightness(calc(1 + var(--leap) * 0.55));
+}
+.hang [data-hang],
+.pull-track [data-hang] {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+[data-pulling],
+[data-pulling] * {
+  cursor: grabbing !important;
+}
+.pull-new {
+  padding-top: 3.6svh;
+}
+.pull-new h3 {
+  font: 400 min(3vw, 5.6svh) / 1.1 var(--font-head);
+}
+.pull-new > p {
+  max-width: 40ch;
+  margin: 1.6svh 0 3.2svh;
+  font-size: clamp(1.1rem, 1.45vw, 1.4rem);
+  line-height: 1.45;
+}
+.pull-try {
+  max-width: 600px;
+}
+
+/* ── Ganli's keys ── */
+[data-world] .ganli-key {
+  width: 74px;
+  height: auto;
+}
+[data-world] .ganli-role {
+  background: #202024;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+}
+[data-world] .ganli-role[aria-pressed="true"] {
+  translate: none;
+  background: #ff7a52;
+  box-shadow: none;
+  color: #141416;
+  font-weight: 700;
+}
+/* three doors, one behind the other */
+.doors {
+  position: relative;
+  aspect-ratio: 16/10;
+  perspective: 2600px;
+  perspective-origin: 40% 45%;
+}
+.door {
+  --open: 0;
+  --back: 0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 1.1%;
+  border-radius: 18px;
+  background: #0c0c0e;
+  box-shadow:
+    0 0 0 1.5px #ffffff3d,
+    0 40px 60px -30px #000;
+  transform-origin: 0 50%;
+  transform: translate3d(calc(var(--back) * 3.2%), calc(var(--back) * -3.4%), calc(var(--back) * -90px))
+    rotateY(calc(var(--open) * -104deg));
+  /* the door is edge-on by the time it is gone */
+  opacity: calc((1 - var(--open)) * 6);
+}
+.door img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: top;
+}
+.door::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #141416;
+  opacity: calc(min(var(--back), 1) * 0.62 + var(--open) * 0.5);
+}
+[data-world] :is(.ganli-title, .build-title) {
+  font-weight: 400;
+  font-size: min(2.7vw, 5.2svh);
+}
+[data-world] :is(.ganli-role, .build-steps button) {
+  font-weight: 400;
+}
+
+/* ── The works, on a thread that bends around the visitor ── */
+.reel-stage {
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  overflow: clip;
+  padding-inline: 0;
+  padding-bottom: 30px;
+}
+.reel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-inline: clamp(18px, 4vw, 64px);
+}
+.reel-title {
+  margin: 0;
+  font: 400 clamp(1.7rem, 3vw, 3.2rem) / 1.12 var(--font-head);
+}
+.reel-view {
+  --w: min(50vw, 74svh);
+  --bend: 33deg;
+  /* far enough for the screens to stand side by side, with a little air between them */
+  --r: calc(var(--w) * 1.86);
+  display: grid;
+  place-items: center;
+  perspective: 1500px;
+  perspective-origin: 50% 46%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.reel-view:active {
+  cursor: grabbing;
+}
+.reel-ring {
+  --sway: 0;
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 16/10;
+  margin-top: 7svh;
+  transform-style: preserve-3d;
+}
+.reel-card {
+  --turn: calc(var(--d) * var(--bend));
+  --far: 0;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translate3d(calc(sin(var(--turn)) * var(--r) * -1), 0, calc((1 - cos(var(--turn))) * var(--r)))
+    rotateY(var(--turn));
+  opacity: calc(2.6 - var(--far));
+}
+/* its piece of the thread: together they make one bend */
+.reel-card::before {
+  content: "";
+  position: absolute;
+  top: -8.4svh;
+  left: -5.6%;
+  width: 111.2%;
+  height: 4px;
+  border-radius: 4px;
+  background: #ffe3d8;
+  box-shadow:
+    0 0 10px 1px #ff7a52,
+    0 0 26px 4px #ff6a3d80;
+}
+.reel-hang {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% -8.4svh;
+  transform-style: preserve-3d;
+  transform: rotate(calc(var(--sway) * 1deg));
+}
+.reel-hang::before,
+.reel-hang::after {
+  content: "";
+  position: absolute;
+  top: -8.4svh;
+  left: 12%;
+  width: 2.5px;
+  height: 8.6svh;
+  background: #ffd2c2;
+  box-shadow: 0 0 9px 1px #ff7a52b0;
+}
+.reel-hang::after {
+  left: auto;
+  right: 12%;
+}
+.reel-screen,
+.reel-phone {
+  position: absolute;
+  overflow: hidden;
+  background: #0c0c0e;
+  box-shadow:
+    0 0 0 1.5px #ffffff38,
+    0 40px 60px -26px #000;
+}
+.reel-screen {
+  inset: 0;
+  padding: 1.3%;
+  border-radius: 18px;
+}
+.reel-screen img {
+  width: 100%;
+  height: 100%;
+  border-radius: 11px;
+  object-fit: cover;
+  object-position: top;
+}
+.reel-phone {
+  right: -4%;
+  bottom: -9%;
+  width: 19%;
+  aspect-ratio: 9/19;
+  padding: 0.8%;
+  border-radius: 20px;
+  opacity: calc(1.5 - var(--far) * 2.4);
+  transform: translateZ(70px);
+}
+.reel-phone img {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+  object-position: top;
+}
+/* the ones at the side wait in the dark */
+.reel-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #141416;
+  opacity: calc(min(var(--far), 1) * 0.5);
+  transition: opacity 0.3s;
+}
+.reel-card:not([data-on]):hover .reel-screen::after {
+  opacity: 0.2;
+}
+.reel-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 36px;
+  margin-top: 5.5svh;
+  padding-inline: clamp(18px, 4vw, 64px);
+}
+.reel-say {
+  display: grid;
+}
+.reel-say article {
+  grid-area: 1/1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.1fr) auto;
+  align-items: center;
+  gap: 8px 3vw;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 12px;
+}
+.reel-say article[data-on] {
+  visibility: visible;
+  opacity: 1;
+  translate: 0;
+  transition:
+    opacity 0.45s 0.1s,
+    translate 0.6s 0.1s var(--ease-out);
+}
+.reel-nav {
+  display: inline-flex;
+  align-items: center;
+}
+[data-hour] .reel-nav button {
+  width: 44px;
+  padding: 0;
+  color: var(--ink);
+}
+[data-hour] .reel-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ── Paper tags ── */
+.tag {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 13em;
+  margin: 0;
+  padding: clamp(74px, 6.4vw, 104px) clamp(26px, 2.7vw, 46px) clamp(28px, 2.6vw, 42px);
+  background: url("/thread/tag.webp") center / 100% 100% no-repeat;
+  color: #1a1a1d;
+  filter: drop-shadow(16px 24px 20px #0007);
+}
+/* the glow fades out instead of ending at the edge of its canvas */
+#contact .hang > canvas {
+  mask: linear-gradient(to right, #0000, #000 2.6% 97.4%, #0000);
+}
+.plate {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1100/361;
+  border: 1.5px solid #ff7a52;
+  border-radius: 22px;
+  background: #1c1c20;
+  box-shadow:
+    0 0 34px -6px #ff7a5266,
+    0 34px 44px -26px #000;
+}
+.plate b {
+  max-width: 84cqw;
+  max-height: 27cqw;
+  overflow: hidden;
+  color: #f7f5f3;
+  font-family: var(--font-head);
+  font-weight: 400;
+  line-height: 1.12;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 3px #0009;
+}
+
+/* ── The loom ── */
+[data-world] .build-stage {
+  grid-template: 1fr auto auto 1fr / minmax(0, 1.5fr) minmax(0, 1fr);
+  overflow: clip;
+  isolation: isolate;
+}
+[data-world] .build-title {
+  grid-area: 2/1;
+}
+[data-world] .build-steps {
+  grid-area: 3/1;
+  max-width: 560px;
+}
+[data-world] .build-steps [data-done] b {
+  border-color: #ff7a52;
+  color: #ff9d7e;
+}
+[data-world] .build-steps [data-on] b {
+  border-color: #ff7a52;
+  background: #ff7a52;
+  color: #141416;
+}
+.build-stage {
+  --fin: 0;
+  --live: 0;
+}
+.loom {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #18181a;
+}
+/* The picture and the two screens on it share one box, so they can never part. The box starts large and at the end
+   it is as large as the free half allows (Loom.tsx measures both). */
+.loom-pic {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--w, 118vw);
+  aspect-ratio: 16/9;
+  transform-origin: 0 50%;
+  translate: calc(var(--x0, -24vw) + var(--fin) * var(--dx, 0px)) -50%;
+  scale: calc(1 - var(--fin) * var(--less, 0));
+  mask: linear-gradient(to left, #0000, #000 14%), linear-gradient(#0000, #000 12% 84%, #0000);
+  mask-composite: intersect;
+}
+.loom-pic > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+.loom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, #141416f2 0, #141416d9 32%, #14141600 60%);
+  opacity: calc(1 - var(--fin) * 0.9);
+}
+.loom-live {
+  opacity: var(--live);
+}
+.loom-live > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1200px;
+  height: 675px;
+  transform-origin: 0 0;
+  transform: scale(var(--s, 1));
+}
+.loom-live img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  border-radius: 26px;
+  object-fit: cover;
+  object-position: top;
+  transform-origin: 0 0;
+  opacity: 0.94;
+}
+.loom-live img + img {
+  border-radius: 80px;
+}
+.loom-note {
+  position: absolute;
+  bottom: 34px;
+  left: clamp(84px, 7vw, 110px);
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  opacity: var(--live);
+}
+
+/* ── Who: she stands in a loop of drawn thread ── */
+.who {
+  position: relative;
+  width: min(100%, 620px);
+  justify-self: center;
+}
+.who img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.who-line {
+  position: absolute;
+  inset: 0;
+}
+/* the thread is drawn round her, once, when she comes into view */
+@property --drawn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+.who-line {
+  --drawn: 360deg;
+  mask: conic-gradient(from 215deg at 49.6% 46%, #000 var(--drawn), #0000 calc(var(--drawn) + 12deg));
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not(.a11y-nomotion) .who-line {
+      animation: who-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 48%;
+    }
+  }
+}
+@keyframes who-draw {
+  from {
+    --drawn: 0deg;
+  }
+}
+.faq-hang > canvas {
+  mask: linear-gradient(to right, #0000, #000 12% 88%, #0000);
+}
+
+/* ── The opening ── */
+.thread-intro {
+  --font-display: var(--font-ribua-text), sans-serif;
+}
+.thread-intro .intro-base {
+  background: #191614;
+  animation: thread-gone 0.75s ease-in-out 1.7s both;
+}
+@keyframes thread-gone {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.thread-intro small {
+  color: #ff9d7e;
+}
+
+/* the name is laid stroke by stroke, and lights up at its end */
+.intro-logo .wordmark-draw {
+  width: min(76vw, 640px);
+  height: auto;
+  overflow: visible;
+}
+.intro-logo .wordmark-draw path {
+  stroke: inherit;
+  stroke-width: inherit;
+  stroke-dasharray: 1 1.2;
+  animation: thread-in 0.34s cubic-bezier(0.45, 0, 0.4, 1) calc(0.08s + var(--i) * 0.105s) both;
+}
+@keyframes thread-in {
+  from {
+    stroke-dashoffset: 1.1;
+  }
+}
+.intro-logo .wordmark-draw circle {
+  transform-origin: 1160px 200px;
+  animation: thread-lit 0.4s var(--ease-out) 1.25s both;
+}
+@keyframes thread-lit {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+/* ── The sign at the end of the page ── */
+.foot-sign {
+  display: none;
+}
+[data-world] .foot-sign,
+[data-world] ~ * .foot-sign {
+  display: block;
+  width: calc(100% + 2 * clamp(18px, 4vw, 64px));
+  max-width: none;
+  height: auto;
+  margin: 24px calc(-1 * clamp(18px, 4vw, 64px)) 0;
+  mask: linear-gradient(#0000, #000 26% 74%, #0000);
+}
+
+/* ── The flagship: one request down one thread ── */
+.flag-stage {
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 0.8fr) minmax(0, 1.1fr);
+  grid-template-areas: "head show" "steps show" "end show";
+  align-content: center;
+  gap: 2.6svh 5vw;
+  padding-block: 84px 28px;
+}
+.flag-head {
+  grid-area: head;
+}
+.flag-title {
+  margin: 0;
+  font:
+    400 min(3.1vw, 5.8svh) / 1.2 var(--font-ribua-fine),
+    var(--font-head);
+}
+.flag-who {
+  margin: 1.4svh 0 0;
+  max-width: 38ch;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+.flag-steps {
+  --knot: 13px;
+  position: relative;
+  grid-area: steps;
+  display: grid;
+  align-content: start;
+  min-height: calc(5 * 44px + 3.3em);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flag-steps li {
+  position: relative;
+  padding-inline-start: 38px;
+}
+/* the thread between the knots: yarn until the request arrives, lit after it passed */
+.flag-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: -22px;
+  right: 9px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(#ff7a52 0 0) top / 100% 0% no-repeat #5b2a2c;
+  transition: background-size 0.6s var(--ease-out);
+}
+.flag-steps li[data-past]::before {
+  background-size: 100% 100%;
+}
+.flag-steps li::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 2px;
+  width: 17px;
+  height: 17px;
+  border: 3px solid #a8474a;
+  border-radius: 50%;
+  background: #141416;
+  transition:
+    background 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.flag-steps li:is([data-on], [data-past])::after {
+  border-color: #ff7a52;
+  background: #ff7a52;
+}
+.flag-steps li[data-on]::after {
+  box-shadow: 0 0 0 5px #ff7a5233;
+}
+.flag-steps button {
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 1.3rem;
+  text-align: start;
+  transition: color 0.3s;
+}
+.flag-steps button:hover,
+.flag-steps li[data-on] button {
+  color: var(--ink);
+}
+.flag-steps li p {
+  display: grid;
+  max-width: 40ch;
+  max-height: 0;
+  margin: 0;
+  overflow: hidden;
+  line-height: 1.5;
+  opacity: 0;
+  visibility: hidden;
+}
+/* the room opens at once and only the words fade in: two half-open steps would make the scene taller than the screen */
+.flag-steps li[data-on] p {
+  transition: opacity 0.4s;
+  max-height: 5em;
+  opacity: 1;
+  visibility: visible;
+}
+.flag-end {
+  grid-area: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+}
+.flag-end p {
+  flex: 0 1 34ch;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.flag-show {
+  grid-area: show;
+  align-self: center;
+  justify-self: end;
+  width: min(100%, 100svh);
+  margin: 0;
+}
+.flag-show figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.flag-photo {
+  --cut: 0%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  aspect-ratio: 1200/905;
+}
+.flag-photo > img:not(.flag-logo) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.flag-after {
+  clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+}
+/* so what is written on the photo can be read */
+.flag-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #141416d9, #14141626 62%, #14141680);
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.flag-photo[data-step="show"]::after {
+  opacity: 0.25;
+}
+.flag-logo {
+  position: absolute;
+  z-index: 3;
+  top: 4.5%;
+  right: 4%;
+  width: 19%;
+  height: auto;
+  padding: 0;
+  filter: drop-shadow(0 0 10px #141416);
+}
+.flag-thread {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: var(--cut);
+  width: 5px;
+  margin-left: -2.5px;
+  background: repeating-linear-gradient(155deg, #ff7a52 0 5px, #b3341f 5px 10px);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.flag-thread i {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  translate: -50% -50%;
+  border: 6px solid #ff7a52;
+  border-radius: 50%;
+  background:
+    linear-gradient(#ff7a52 0 0) 36% 50% / 3px 15px no-repeat,
+    linear-gradient(#ff7a52 0 0) 64% 50% / 3px 15px no-repeat,
+    #141416e6;
+}
+[data-step="show"] .flag-thread {
+  opacity: 1;
+}
+.flag-range {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.flag-range:disabled {
+  pointer-events: none;
+}
+.flag-photo:has(.flag-range:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.flag-card {
+  position: absolute;
+  z-index: 3;
+  right: 5%;
+  bottom: 6%;
+  width: min(74%, 400px);
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 14px;
+  transition:
+    opacity 0.35s,
+    translate 0.5s var(--ease-out),
+    visibility 0.35s;
+}
+.flag-card[aria-hidden="false"] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0.18s;
+}
+.flag-chat {
+  display: grid;
+  gap: 10px;
+}
+.flag-chat b {
+  font:
+    400 clamp(2.4rem, 4.4vw, 4rem) / 1 var(--font-ribua-fine),
+    var(--font-head);
+}
+.flag-chat p {
+  justify-self: end;
+  max-width: 88%;
+  margin: 0;
+  padding: 11px 17px;
+  border-radius: 20px 20px 20px 6px;
+  background: #ff7a52;
+  color: #141416;
+  line-height: 1.35;
+}
+.flag-chat p[data-me] {
+  justify-self: start;
+  border-radius: 20px 20px 6px 20px;
+  background: #f6f1e7;
+}
+:is(.flag-asked, .flag-mail, .flag-file) {
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: #f6f1e7;
+  color: #141416;
+}
+.flag-asked div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 7px;
+}
+.flag-asked dd {
+  margin: 0;
+  font-weight: 700;
+}
+.flag-mail {
+  display: grid;
+  gap: 6px;
+}
+.flag-mail span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.flag-mail p {
+  margin: 0;
+}
+:is(.flag-mail, .flag-file) b {
+  font-size: 1.25rem;
+}
+.flag-mail em {
+  justify-self: start;
+  margin-top: 6px;
+  color: #a5341a;
+  font-style: normal;
+  font-weight: 700;
+}
+.flag-file ul {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.flag-file li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.flag-file svg {
+  color: #b23a1c;
+}
+
+/* ── Phones ── */
+@media (max-width: 900px) {
+  .film-shade {
+    background: linear-gradient(to top, var(--shade) 0 20.5%, transparent 36%);
+  }
+  .film-shade::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, color-mix(in srgb, var(--shade) 90%, transparent) 0 34%, transparent 62%);
+    opacity: var(--hero, 1);
+  }
+  .pull-thread::before {
+    top: 0;
+  }
+  .pull-stage {
+    grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+    padding-top: 22px;
+  }
+  .pull-title {
+    font-size: min(5.2vw, 2.2rem);
+  }
+  .pull-tabs {
+    justify-content: space-between;
+    margin: 10px 18px 0;
+  }
+  [data-hour] .pull-tabs button {
+    flex: 1;
+    min-width: 44px;
+    height: 48px;
+    padding: 0;
+  }
+  .pull-tabs img {
+    display: block;
+    width: auto;
+    height: 34px;
+    opacity: 0.72;
+  }
+  .pull-tabs [aria-pressed="true"] img {
+    opacity: 1;
+  }
+  .pull-tabs span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pull-room {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 10px;
+    padding: 50px 18px 16px;
+  }
+  .pull-old {
+    grid-template-columns: auto auto;
+    align-items: end;
+    justify-content: center;
+    gap: 12px;
+  }
+  .pull-thing {
+    height: max(136px, min(25.5svh, 236px));
+  }
+  .pull-when {
+    grid-template-columns: auto;
+    justify-items: center;
+    align-self: center;
+    width: auto;
+    margin: 0;
+  }
+  .pull-when > :is(:first-child, :last-child) {
+    justify-self: center;
+  }
+  .pull-cord {
+    gap: 4px;
+    min-width: 0;
+    font-size: 1rem;
+  }
+  .pull-cord i {
+    width: 34px;
+    height: 52px;
+  }
+  .pull-cord i::before {
+    bottom: 32px;
+    height: 34px;
+  }
+  .pull-cord i::after {
+    width: 34px;
+    height: 34px;
+  }
+  .pull-new {
+    padding-top: 0;
+  }
+  .pull-new h3 {
+    font-size: 1.6rem;
+  }
+  .pull-new > p {
+    margin: 4px 0 10px;
+    font-size: 1.08rem;
+    line-height: 1.35;
+  }
+  [data-world] :is(.ganli-title, .build-title) {
+    font-size: min(6vw, 2.4rem);
+  }
+  [data-world] .ganli-key {
+    width: 34px;
+  }
+  [data-world] .build-stage {
+    --photo: max(240px, min(54svh, 100svh - 390px));
+    grid-template: none / minmax(0, 1fr);
+    align-content: start;
+    gap: 0;
+  }
+  .loom {
+    background: none;
+    inset: 56px 0 auto;
+    height: var(--photo);
+  }
+  [data-world] .build-steps {
+    margin-top: calc(var(--photo) - 24px);
+  }
+  .loom::after {
+    content: none;
+  }
+  .loom-note {
+    top: calc(56px + var(--photo) - 64px);
+    bottom: auto;
+    left: 18px;
+    font-size: 0.95rem;
+  }
+  .who {
+    width: min(100%, 400px);
+  }
+  .reel-title {
+    font-size: min(8vw, 2.8rem);
+  }
+  .reel-view {
+    --w: min(78vw, 58svh);
+    --bend: 40deg;
+    --r: calc(var(--w) * 1.5);
+    perspective: 900px;
+  }
+  .reel-phone {
+    width: 25%;
+    border-radius: 14px;
+  }
+  .reel-phone img {
+    border-radius: 11px;
+  }
+  .reel-foot {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    margin-top: 6svh;
+    padding-bottom: 6px;
+  }
+  .reel-say {
+    grid-column: 1/-1;
+  }
+  .reel-say article {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .plate {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+}
+/* a low laptop: everything a little tighter, so the scenes still stay on the screen */
+@media (min-width: 901px) and (max-height: 820px) {
+  [data-world] :is(.pull-stage, .build-stage) {
+    padding-top: 30px;
+  }
+  .reel-stage {
+    padding-bottom: 14px;
+  }
+  .reel-view {
+    --w: min(48vw, 62svh);
+  }
+  .reel-ring {
+    margin-top: 11svh;
+  }
+  .pull-room {
+    padding-top: 100px;
+    padding-bottom: 12px;
+  }
+  .pull-new {
+    padding-top: 1svh;
+  }
+  .pull-thing {
+    height: 41svh;
+  }
+  .pull-old {
+    gap: 0;
+  }
+  .pull-cord i {
+    height: 60px;
+  }
+  .pull-new > p {
+    margin-block: 6px 12px;
+  }
+  .pull-try {
+    /* the choices stay 44px high after the zoom */
+    --tap: 53px;
+    zoom: 0.84;
+  }
+  [data-world] .build-stage {
+    padding-bottom: 14px;
+  }
+  [data-world] .build-title {
+    margin-bottom: 8px;
+  }
+  [data-world] .build-steps {
+    gap: 0;
+  }
+  [data-world] .build-steps button {
+    min-height: 46px;
+    font-size: 1.4rem;
+  }
+  [data-world] .build-text {
+    padding-bottom: 6px;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+  [data-world] .ganli-stage {
+    padding-block: 26px 12px;
+    row-gap: 8px;
+  }
+  [data-world] .ganli-screen {
+    width: min(100%, 80svh);
+  }
+  [data-world] .ganli-role {
+    min-height: 50px;
+  }
+}
+@media (max-width: 900px) {
+  .flag-stage {
+    grid-template: auto auto auto auto / minmax(0, 1fr);
+    grid-template-areas: "head" "show" "steps" "end";
+    align-content: center;
+    gap: 1.6svh;
+    padding-block: 24px 18px;
+  }
+  .flag-title {
+    font-size: min(7.4vw, 3.9svh);
+  }
+  .flag-who {
+    margin-top: 6px;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+  .flag-show {
+    justify-self: center;
+    width: min(100%, 52svh);
+  }
+  .flag-show figcaption {
+    margin-top: 6px;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+  .flag-card {
+    width: min(86%, 340px);
+  }
+  :is(.flag-asked, .flag-mail, .flag-file) {
+    padding: 12px 16px;
+  }
+  /* the steps lie along the thread, and only the present one is read */
+  .flag-steps {
+    grid-template-columns: repeat(5, 1fr);
+    padding-bottom: 4.6em;
+    min-height: 0;
+  }
+  .flag-steps li {
+    position: static;
+    padding: 0;
+  }
+  .flag-steps li::after,
+  .flag-steps li:not(:last-child)::before {
+    content: none;
+  }
+  .flag-steps button {
+    position: relative;
+    width: 100%;
+    padding: 24px 2px 0;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .flag-steps button::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    right: 0;
+    width: 100%;
+    height: 3px;
+    background: #5b2a2c;
+    transition: background 0.4s;
+  }
+  .flag-steps li:is([data-on], [data-past]) button::before {
+    background: #ff7a52;
+  }
+  .flag-steps button::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: calc(50% - 7.5px);
+    width: 15px;
+    height: 15px;
+    border: 3px solid #a8474a;
+    border-radius: 50%;
+    background: #141416;
+  }
+  .flag-steps li:is([data-on], [data-past]) button::after {
+    border-color: #ff7a52;
+    background: #ff7a52;
+  }
+  .flag-steps li p {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    max-width: none;
+    height: 4em;
+  }
+  .flag-end p {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-height: 780px) {
+  .flag-stage {
+    gap: 10px 5vw;
+    padding-block: 24px 16px;
+  }
+  .flag-show {
+    width: min(100%, 96svh);
+  }
+  .flag-end p {
+    display: none;
+  }
+}
+@media (min-width: 600px) and (max-width: 900px) and (min-height: 900px) {
+  .pull-thing {
+    height: 36svh;
+  }
+}
+/* without JavaScript the thread is a list */
+@media (scripting: none) {
+  .pull-track {
+    display: block;
+    width: auto;
+  }
+  .film {
+    height: auto !important;
+  }
+}

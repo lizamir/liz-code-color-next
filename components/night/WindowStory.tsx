@@ -201,7 +201,7 @@ export default function WindowStory() {
             </h1>
             <p className="story-text">{HERO.lead}</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <a className="btn btn-wa rounded-[12px]" href={SITE.whatsapp} target="_blank" rel="noreferrer">
+              <a className="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noreferrer">
                 <WhatsAppIcon size={22} /> {HERO.cta}
               </a>
               {skip}
@@ -226,7 +226,7 @@ export default function WindowStory() {
             </h2>
             <p className="story-text">{MORNING.text}</p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <a className="btn btn-wa rounded-[12px]" href={SITE.whatsapp} target="_blank" rel="noreferrer">
+              <a className="btn btn-wa" href={SITE.whatsapp} target="_blank" rel="noreferrer">
                 <WhatsAppIcon size={22} /> {HERO.cta}
               </a>
               <button type="button" onClick={() => go(0)} className="story-skip" data-next={morning ? "" : undefined}>

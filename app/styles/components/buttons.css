@@ -5,10 +5,10 @@
   justify-content: center;
   gap: 12px;
   min-height: 54px;
-  padding: 16px 30px;
+  padding: 0 28px;
   border-radius: 999px;
   border: 0;
-  font: 600 1.0625rem/1 var(--font-display);
+  font: 700 1.0625rem/1 var(--font-display);
   letter-spacing: 0;
   transition:
     transform 0.3s var(--ease-spring),
@@ -57,9 +57,9 @@
   color: var(--paper);
 }
 .btn-sm {
-  min-height: 46px;
-  padding: 12px 22px;
-  font-size: 0.95rem;
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 1rem;
 }
 .btn-wa {
   background: #0e7a3f;

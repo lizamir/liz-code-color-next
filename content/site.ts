@@ -1,7 +1,11 @@
 // Contact details and the availability badge.
 
 export const SITE = {
-  name: "Liz Code & Color",
+  name: "One Thread",
+  // edit me: the two lines of the logo, and the big word at the end of every page
+  brand: "One Thread",
+  tagline: "Web & Automation",
+  wordmark: "Liz Hajage",
   person: "ליז חג׳ג׳",
   personEn: "Liz Hajage",
   role: "מפתחת Full‑Stack, יישום AI ואוטומציות",

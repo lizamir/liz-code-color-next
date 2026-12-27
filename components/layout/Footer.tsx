@@ -20,7 +20,11 @@ export default function Footer({
     <footer className="footer bg-deep pt-[70px] pb-10 text-on-deep mobile:pb-[110px] [&_a:not(.brand)]:font-semibold [&_a:not(.brand):hover]:text-accent-light">
       <div className="container">
         <div className="grid grid-cols-[auto_1fr_auto_auto] items-center gap-10 border-b border-b-[rgba(255,255,255,0.16)] pb-9 tablet:grid-cols-[1fr_1fr] mobile:grid-cols-[1fr] mobile:gap-6">
-          <Link className={cn(brandLink, "text-white")} href="/" aria-label="Liz Code and Color, לדף הבית">
+          <Link
+            className={cn(brandLink, "text-white")}
+            href="/"
+            aria-label={`${SITE.brand}, ${SITE.tagline}, לדף הבית`}
+          >
             <Logo onDark />
           </Link>
           <nav aria-label="קישורים בתחתית העמוד">
@@ -56,7 +60,9 @@ export default function Footer({
           <ThemePicker inline className="p-0" />
         </div>
         <div className="flex flex-wrap justify-between gap-5 pt-[26px] text-[0.9rem] text-on-deep-2">
-          <span>© {new Date().getFullYear()} Liz Code &amp; Color · ISRAEL</span>
+          <span>
+            © {new Date().getFullYear()} {SITE.name}
+          </span>
           <span>עוצב ונבנה על ידי ליז, בקוד.</span>
         </div>
         <div className="mt-12 overflow-hidden">

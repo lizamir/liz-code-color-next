@@ -1,9 +1,10 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { NAV, WISHES, type NavItem } from "@/content";
 import NightFooter from "@/components/night/NightFooter";
 import Shop from "@/components/night/Shop";
+import { chip } from "@/components/ui/controls";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { mailLink, whatsappLink } from "@/lib/links";
 
@@ -45,13 +46,22 @@ function Blank({
       autoComplete="off"
       onChange={(e) => onChange(e.target.value.replace(/\n/g, " "))}
       onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
-      className="block min-h-[46px] min-w-0 flex-1 resize-none overflow-hidden border-0 border-b-[4px] border-solid border-lamp bg-transparent p-0 px-1 text-inherit [font:inherit] placeholder:text-[#7b7078] placeholder:opacity-100 mobile:w-full mobile:basis-full"
+      className="block min-h-[46px] min-w-0 flex-1 resize-none overflow-hidden border-0 border-b-[4px] border-solid border-lamp bg-transparent p-0 px-1 text-inherit [font:inherit] placeholder:text-muted placeholder:opacity-100 mobile:w-full mobile:basis-full"
     />
   );
 }
 
 /** The end, in daylight so it stands out: one sentence about the business becomes a ready WhatsApp message, and its name goes up on the shop's sign. It is sent only from WhatsApp. */
-export default function Closing({ nav = NAV, base = "" }: { nav?: NavItem[]; base?: string }) {
+export default function Closing({
+  nav = NAV,
+  base = "",
+  sign,
+}: {
+  nav?: NavItem[];
+  base?: string;
+  /** what the name of the business is written on; the shop, unless a page brings its own */
+  sign?: (biz: string) => ReactNode;
+}) {
   const [biz, setBiz] = useState("");
   const [wish, setWish] = useState("");
   const message = `היי ליז, יש לי ${biz.trim() || "עסק"}, ואני רוצה ${wish.trim() || "לשמוע מה אפשר לבנות"}.`;
@@ -65,10 +75,10 @@ export default function Closing({ nav = NAV, base = "" }: { nav?: NavItem[]; bas
         className="grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] items-end gap-x-[4vw] gap-y-8 px-[clamp(18px,4vw,64px)] pt-[clamp(70px,8vw,120px)] mobile:grid-cols-1"
       >
         <div className="pb-[clamp(30px,7vw,100px)] mobile:pb-0">
-          <h2 id="contact-title" className="font-heading text-[length:clamp(1.8rem,2.6vw,2.5rem)] font-black">
+          <h2 id="contact-title" className="font-heading text-[length:clamp(1.4rem,1.9vw,2rem)] font-black">
             ספרו לי על העסק
           </h2>
-          <div className="mt-[clamp(24px,3.4vw,52px)] grid grid-cols-[minmax(0,1fr)] gap-[0.15em] font-heading text-[length:clamp(1.85rem,3.5vw,3.7rem)] leading-[1.25] font-black mobile:gap-[0.7em]">
+          <div className="mt-[clamp(24px,3.4vw,52px)] grid grid-cols-[minmax(0,1fr)] gap-[0.15em] font-heading text-[length:clamp(1.45rem,2.6vw,2.8rem)] leading-[1.25] font-black mobile:gap-[0.7em]">
             <div className="flex flex-wrap items-start gap-x-[0.28em]">
               <label htmlFor="biz">יש לי</label>
               <Blank id="biz" value={biz} onChange={setBiz} hint="איזה עסק?" max={120} />
@@ -80,25 +90,14 @@ export default function Closing({ nav = NAV, base = "" }: { nav?: NavItem[]; bas
           </div>
           <div role="group" aria-label="הצעות להשלמת המשפט" className="mt-8 flex flex-wrap gap-2.5">
             {WISHES.map((w) => (
-              <button
-                key={w}
-                type="button"
-                aria-pressed={wish === w}
-                onClick={() => setWish(w)}
-                className="min-h-[46px] rounded-[12px] px-4 py-2 text-[1.05rem] font-bold shadow-[inset_0_0_0_2px_#8a7566] [transition:background_0.2s,color_0.2s] hover:shadow-[inset_0_0_0_2px_#1d1a20] aria-pressed:bg-lamp aria-pressed:text-navy aria-pressed:shadow-none"
-              >
+              <button key={w} type="button" aria-pressed={wish === w} onClick={() => setWish(w)} className={chip}>
                 {w}
               </button>
             ))}
           </div>
           <div className="mt-[clamp(32px,4vw,60px)] flex flex-wrap items-center gap-x-8 gap-y-5">
-            <a
-              className="btn btn-wa min-h-[64px] rounded-[14px] px-8 text-[1.25rem]"
-              href={whatsappLink(message)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <WhatsAppIcon size={26} /> לפתוח בוואטסאפ
+            <a className="btn btn-wa" href={whatsappLink(message)} target="_blank" rel="noreferrer">
+              <WhatsAppIcon size={22} /> לפתוח בוואטסאפ
             </a>
             <a
               className="inline-flex min-h-[44px] items-center border-b-2 border-current text-[1.15rem] font-bold"
@@ -114,7 +113,9 @@ export default function Closing({ nav = NAV, base = "" }: { nav?: NavItem[]; bas
           </div>
         </div>
         {/* the shop from the process, and now it is theirs */}
-        <Shop stage={3} sign={biz.trim() || "העסק שלכם"} className="w-full mobile:order-first mobile:max-w-[270px]" />
+        {sign?.(biz) ?? (
+          <Shop stage={3} sign={biz.trim() || "העסק שלכם"} className="w-full mobile:order-first mobile:max-w-[270px]" />
+        )}
       </section>
 
       {/* the day ends where the page began */}
