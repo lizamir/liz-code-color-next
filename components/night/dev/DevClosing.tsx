@@ -17,7 +17,7 @@ export default function DevClosing() {
         <a
           href={`mailto:${SITE.email}`}
           dir="ltr"
-          className="mt-[clamp(28px,4vw,60px)] block w-fit max-w-full border-b-[4px] border-lamp text-[length:clamp(1.5rem,5vw,5.2rem)] leading-[1.3] font-bold [transition:color_0.2s] hover:text-lamp mobile:min-h-[48px] mobile:text-[length:7.4vw]"
+          className="mt-[clamp(28px,4vw,60px)] block w-fit max-w-full border-b-2 border-lamp text-[length:clamp(1.4rem,3.6vw,3.9rem)] leading-[1.3] font-bold [transition:color_0.2s] hover:text-lamp mobile:min-h-[48px] mobile:text-[length:7.4vw]"
         >
           {SITE.email}
         </a>

@@ -87,7 +87,7 @@ export default function ProjectList() {
               <Name
                 p={p}
                 className={
-                  i === 0 ? "text-[length:clamp(2.4rem,5.4vw,5.6rem)]" : "text-[length:clamp(1.65rem,3vw,3.1rem)]"
+                  i === 0 ? "text-[length:clamp(2rem,3.8vw,4rem)]" : "text-[length:clamp(1.5rem,2.4vw,2.6rem)]"
                 }
               />
               <p className="mt-3 text-[1.2rem] leading-[1.45] font-bold">{p.kicker}</p>
@@ -99,11 +99,11 @@ export default function ProjectList() {
           </li>
         ))}
       </ul>
-      <ul className="m-0 mt-[clamp(56px,7vw,110px)] grid list-none border-b-2 border-line p-0">
+      <ul className="m-0 mt-[clamp(56px,7vw,110px)] grid list-none border-b border-line p-0">
         {rows.map((p) => (
           <li
             key={p.slug}
-            className="group/row relative grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] items-center gap-x-[clamp(14px,2vw,30px)] gap-y-1 border-t-2 border-line py-[clamp(16px,1.6vw,26px)] [transition:background_0.25s] hover:bg-paper-2 mobile:grid-cols-[minmax(0,1fr)_auto]"
+            className="group/row relative grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] items-center gap-x-[clamp(14px,2vw,30px)] gap-y-1 border-t border-line py-[clamp(16px,1.6vw,26px)] [transition:background_0.25s] hover:bg-paper-2 mobile:grid-cols-[minmax(0,1fr)_auto]"
           >
             <Name p={p} inline className="text-[length:clamp(1.3rem,1.9vw,1.9rem)]" />
             <div className="mobile:col-start-1 mobile:row-start-2">

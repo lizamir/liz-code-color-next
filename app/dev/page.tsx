@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Reveal from "@/components/motion/Reveal";
 import NavPill from "@/components/night/NavPill";
-import NightLoader from "@/components/night/NightLoader";
-import Sky from "@/components/night/Sky";
 import WhatsAppFloat from "@/components/night/WhatsAppFloat";
 import DevClosing from "@/components/night/dev/DevClosing";
 import DevOpening from "@/components/night/dev/DevOpening";
@@ -12,6 +10,8 @@ import LeadProject from "@/components/night/dev/LeadProject";
 import Path from "@/components/night/dev/Path";
 import ProjectList from "@/components/night/dev/ProjectList";
 import Toolbox from "@/components/night/dev/Toolbox";
+import Loader from "@/components/thread/Loader";
+import Strand from "@/components/thread/Strand";
 import { DEV_NAV } from "@/content";
 import { pageMeta } from "@/lib/siteHead";
 
@@ -25,17 +25,16 @@ export const metadata: Metadata = pageMeta(TITLE, DESCRIPTION, "/dev/");
 export default function DevPage() {
   return (
     <>
-      <NightLoader />
+      <Loader />
       <div data-hour="night">
         <Header nav={DEV_NAV} other={{ href: "/", label: "לבעלי עסקים" }} themed={false} />
       </div>
       <main id="main" className="dev">
         <DevOpening />
         <LeadProject />
-        <Sky to="sunrise" />
+        <Strand />
         <ProjectList />
         <HowIWork />
-        <Sky to="evening" end="#131217" />
         <Path />
         <Toolbox />
       </main>

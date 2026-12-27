@@ -28,7 +28,7 @@ export default function LeadProject() {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-            <a className="btn bg-white text-navy" href={talk.href} target="_blank" rel="noreferrer">
+            <a className="btn bg-accent text-on-accent" href={talk.href} target="_blank" rel="noreferrer">
               לראות שיחה מוקלטת
             </a>
             <a className={quietLink} href={code.href} target="_blank" rel="noreferrer">
@@ -40,7 +40,7 @@ export default function LeadProject() {
           </div>
         </div>
         <figure className="m-0">
-          <div className="rounded-[18px] bg-device p-[10px] shadow-[0_40px_60px_-26px_#131217] mobile:mx-auto mobile:max-w-[400px]">
+          <div className="rounded-[18px] bg-device p-[10px] shadow-[0_40px_60px_-26px_#000] mobile:mx-auto mobile:max-w-[400px]">
             <Image
               src="/work/moked-booked.webp"
               alt={BOOKED}

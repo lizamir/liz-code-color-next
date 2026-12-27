@@ -6,7 +6,7 @@ import { quietLink } from "@/components/night/look";
 export default function CaseTech({ stack, code }: { stack: string[]; code?: Project["links"][number] }) {
   return (
     <div data-hour="day" className="px-[clamp(18px,4vw,64px)] py-[clamp(60px,8vw,120px)]">
-      <details className="group/t border-y-2 border-line">
+      <details className="group/t border-y border-line">
         <summary className="flex cursor-pointer items-center gap-4 py-7 font-heading text-[length:clamp(1.4rem,2.4vw,2.2rem)] font-black [list-style:none] [&::-webkit-details-marker]:hidden">
           <svg
             aria-hidden="true"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { WISHES } from "@/content";
+import { NAV, WISHES, type NavItem } from "@/content";
 import NightFooter from "@/components/night/NightFooter";
 import { quietLink } from "@/components/night/look";
 import Hang from "@/components/thread/Hang";
@@ -19,7 +19,7 @@ const label = "text-[1.2rem] leading-[1.3]";
  * business on a plate that hangs on the thread, and under it the message as it will be sent. It is sent only from
  * WhatsApp or the mail program.
  */
-export default function ThreadClosing() {
+export default function ThreadClosing({ nav = NAV, base = "" }: { nav?: NavItem[]; base?: string }) {
   const [biz, setBiz] = useState("");
   const [pick, setPick] = useState("");
   const [own, setOwn] = useState("");
@@ -127,7 +127,7 @@ export default function ThreadClosing() {
       </section>
 
       <div data-hour="night">
-        <NightFooter />
+        <NightFooter nav={nav} base={base} />
       </div>
     </>
   );

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { giant, lightButton, mainButton } from "@/components/night/look";
+import { giant, mainButton } from "@/components/night/look";
 import { island } from "@/components/ui/Devices";
 import { useMotionOff } from "@/lib/stores/a11y";
 import { cn } from "@/lib/ui/cn";
@@ -79,7 +79,7 @@ export default function CaseLive({ href, title, mock }: { href: string; title: s
             טלפון
           </button>
         </div>
-        <a className={lightButton} href={href} target="_blank" rel="noreferrer">
+        <a className={mainButton} href={href} target="_blank" rel="noreferrer">
           לפתוח בחלון חדש
         </a>
       </div>

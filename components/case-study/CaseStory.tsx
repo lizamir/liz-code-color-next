@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Project } from "@/content";
 import { edge, giant, itemTitle, room } from "@/components/night/look";
-import Sky from "@/components/night/Sky";
+import Strand from "@/components/thread/Strand";
 import { cn } from "@/lib/ui/cn";
 
 /** The project's story after the intro: the approach, what was built, and screens when there are any.
@@ -24,7 +24,7 @@ export default function CaseStory({ p }: { p: Project }) {
                 aria-hidden="true"
                 className="climb grid w-[clamp(52px,6vw,92px)] place-items-center overflow-hidden"
               >
-                <b className="block font-heading text-[length:clamp(3.2rem,6.2vw,5.8rem)] leading-[1.1] font-black text-accent">
+                <b className="block font-heading text-[length:clamp(2.4rem,4.2vw,4.2rem)] leading-[1.1] font-black text-accent">
                   {i + 1}
                 </b>
               </span>
@@ -34,7 +34,7 @@ export default function CaseStory({ p }: { p: Project }) {
         </ol>
       </section>
 
-      <Sky to="sunrise" start="#131217" end="#f5ebdc" />
+      <Strand />
 
       <section data-hour="mist" className={cn("case-block", room)} aria-labelledby="c-built">
         <h2 id="c-built" className={giant}>
@@ -42,7 +42,7 @@ export default function CaseStory({ p }: { p: Project }) {
         </h2>
         <ul className="m-0 mt-[clamp(36px,5vw,80px)] grid list-none grid-cols-2 gap-x-[6vw] gap-y-[clamp(30px,4vw,60px)] p-0 mobile:grid-cols-1">
           {p.highlights.map((h) => (
-            <li key={h.title} className="border-t-2 border-line pt-5">
+            <li key={h.title} className="border-t border-line pt-5">
               <div>
                 <h3 className={itemTitle}>{h.title}</h3>
                 <p className="mt-2.5 max-w-[44ch] text-[1.15rem] leading-[1.6] text-muted">{h.text}</p>

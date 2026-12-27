@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ShopSign from "@/components/night/ShopSign";
-import { giant, quietLink } from "@/components/night/look";
-import { cn } from "@/lib/ui/cn";
+import { giant, mainButton, quietLink } from "@/components/night/look";
+import Hang from "@/components/thread/Hang";
 
 export const metadata: Metadata = {
   title: "הדף לא נמצא",
@@ -10,21 +9,26 @@ export const metadata: Metadata = {
   alternates: { canonical: null },
 };
 
-/** The 404 page: a closed door in a site that is open. */
+/** The 404 page: a plate on the thread, and the ways back. */
 export default function NotFound() {
   return (
-    <main
-      id="main"
-      data-hour="night"
-      className="grid min-h-svh grid-cols-[minmax(0,1.5fr)_auto] items-center gap-[5vw] px-[clamp(18px,4vw,64px)] py-16 mobile:grid-cols-1 mobile:content-center"
-    >
-      <div>
-        <h1 className={cn(giant, "wide:text-[length:min(7.2vw,16svh)]")}>הדף הזה סגור.</h1>
-        <p className="mt-5 text-[length:clamp(1.2rem,1.8vw,1.7rem)] text-muted">
+    <main id="main" data-hour="night" className="wall overflow-clip">
+      <Hang className="grid min-h-svh content-center justify-items-center px-[clamp(18px,4vw,64px)] py-16 text-center">
+        <div
+          data-hang="0.03,0.97"
+          data-hang-y="0.1"
+          data-drop="80"
+          aria-hidden="true"
+          className="plate w-[min(420px,72vw)]"
+        >
+          <b className="text-[24cqw]">404</b>
+        </div>
+        <h1 className={`${giant} mt-[7svh]`}>הדף הזה לא נמצא</h1>
+        <p className="mt-4 text-[length:clamp(1.15rem,1.5vw,1.4rem)] text-muted">
           אולי הקישור ישן, ואולי נפלה טעות בהקלדה. שאר האתר פתוח.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-          <Link className="btn bg-lamp text-navy" href="/">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+          <Link className={mainButton} href="/">
             לדף הבית
           </Link>
           <Link className={quietLink} href="/#work">
@@ -34,8 +38,7 @@ export default function NotFound() {
             הצהרת נגישות
           </Link>
         </div>
-      </div>
-      <ShopSign title="404" note="הדף לא נמצא" swing className="w-[min(300px,60vw)] mobile:order-first" />
+      </Hang>
     </main>
   );
 }

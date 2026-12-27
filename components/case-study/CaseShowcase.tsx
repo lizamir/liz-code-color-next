@@ -22,7 +22,7 @@ function Phone({ p, i = 0, className }: { p: Project; i?: number; className?: st
 }
 
 /**
- * The project's screens staged in 3D, the way a studio presents its work: a phone leaning on a sunlit wall,
+ * The project's screens staged in 3D, the way a studio presents its work: a phone leaning on the wall,
  * phones lying on a table, a laptop that opens as you scroll and a browser that turns to face you.
  * Everything is built in CSS around the project's real screenshots; the moves read `--p` (lib/scroll-fx/scrub).
  */
@@ -31,7 +31,6 @@ export default function CaseShowcase({ p }: { p: Project }) {
     <section className="cx" data-hour="dawn" aria-label={`המסכים של ${p.title}`}>
       <div className="cx-grid">
         <figure className="cx-tile cx-wall" data-scrub="1 0.2">
-          <div className="cx-light" aria-hidden="true" />
           <div className="cx-lean">
             <Phone p={p} />
           </div>

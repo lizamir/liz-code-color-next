@@ -440,85 +440,6 @@
   border-radius: 10px;
 }
 
-/* ── Five stations, one tower (the path on /dev/) ── */
-.tower-stage {
-  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: 3svh 5vw;
-  padding-bottom: 0;
-}
-.tower {
-  grid-area: 1 / 2 / 3 / 3;
-  display: flex;
-  flex-direction: column-reverse;
-  align-self: end;
-  gap: clamp(6px, 1.2svh, 12px);
-  padding: 0 clamp(10px, 1.4vw, 22px) clamp(14px, 3svh, 30px);
-  border-top: 14px solid #57525f;
-  background: #2a2731;
-}
-[data-hour] .tower button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: min(13.4svh, 124px);
-  padding: 0 clamp(14px, 1.8vw, 28px);
-  overflow: hidden;
-  border: 2px solid #57525f;
-  border-bottom-width: 6px;
-  border-radius: 5px;
-  background: #131217;
-  color: #d2cdc6;
-  font: 900 clamp(1.05rem, 1.7vw, 1.6rem) / 1.2 var(--font-head);
-  text-align: start;
-  cursor: pointer;
-  transition:
-    background 0.5s,
-    color 0.5s,
-    border-color 0.3s;
-}
-[data-hour] .tower button:hover {
-  border-color: #ffc83d;
-}
-[data-hour] .tower [data-lit] {
-  border-color: #ffc83d;
-  color: #ffc83d;
-}
-[data-hour] .tower [aria-pressed="true"] {
-  background: #ffc83d;
-  color: #1d1a20;
-}
-.tower svg {
-  width: auto;
-  height: min(9svh, 84px);
-  flex: none;
-  align-self: end;
-  fill: currentColor;
-}
-.tower-say {
-  display: grid;
-  align-self: center;
-}
-.tower-say > div {
-  grid-area: 1/1;
-  visibility: hidden;
-  opacity: 0;
-  translate: 0 18px;
-  transition:
-    opacity 0.25s,
-    translate 0.25s,
-    visibility 0.25s;
-}
-.tower-say > [data-on] {
-  visibility: visible;
-  opacity: 1;
-  translate: 0 0;
-  transition:
-    opacity 0.5s 0.25s,
-    translate 0.5s 0.25s var(--ease-out),
-    visibility 0s;
-}
-
 /* ── The hour between two parts: houses, the sun, windows ── */
 .sky {
   --p: 0.7;
@@ -717,30 +638,6 @@
     padding: 0 2.7rem 8px 0;
     line-height: 1.4;
   }
-
-  .tower-stage {
-    grid-template: auto auto auto / minmax(0, 1fr);
-    align-content: space-between;
-    gap: 14px;
-  }
-  .tower {
-    grid-area: auto;
-    align-self: end;
-    gap: 5px;
-    padding-bottom: 8px;
-    border-top-width: 8px;
-  }
-  [data-hour] .tower button {
-    min-height: 46px;
-    border-bottom-width: 4px;
-    font-size: 0.95rem;
-    line-height: 1.1;
-    /* the drawings stay clear of the accessibility button */
-    padding-inline-end: 52px;
-  }
-  .tower svg {
-    height: 34px;
-  }
 }
 /* the tablet held upright has room for the names of the floors */
 @media (min-width: 600px) and (max-width: 900px) {
@@ -769,13 +666,13 @@
     position: relative;
   }
   .lift-cab,
-  .tower-say,
+  .path-say,
   .ganli-text {
     display: block;
     height: auto;
   }
   .lift-room,
-  .tower-say > div,
+  .path-say > div,
   .ganli-text p:not([data-on]) {
     visibility: visible;
     opacity: 1;

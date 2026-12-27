@@ -1,5 +1,5 @@
 import type { Project } from "@/content";
-import { giant, lightButton, quietLink, room } from "@/components/night/look";
+import { giant, mainButton, quietLink, room } from "@/components/night/look";
 import { cn } from "@/lib/ui/cn";
 
 /** Right under the stage: what the project is in a few lines, and the way to the live work. */
@@ -14,7 +14,7 @@ export default function CaseIntro({ p, links }: { p: Project; links: Project["li
         הסיפור בקצרה.
       </h2>
       <div className="self-end">
-        <p className="text-[length:clamp(1.35rem,2.1vw,2rem)] leading-[1.45] font-bold">{p.summary}</p>
+        <p className="text-[length:clamp(1.25rem,1.8vw,1.75rem)] leading-[1.5]">{p.summary}</p>
         <p className="mt-6 max-w-[58ch] text-[1.15rem] leading-[1.65] text-muted">{p.challenge}</p>
         {p.soon && <p className="mt-8 flex items-center gap-3 text-[1.15rem] font-bold">{p.soon}</p>}
         {links.length > 0 && (
@@ -22,7 +22,7 @@ export default function CaseIntro({ p, links }: { p: Project; links: Project["li
             {links.map((l, k) => (
               <a
                 key={l.href}
-                className={k === 0 ? lightButton : quietLink}
+                className={k === 0 ? mainButton : quietLink}
                 href={l.href}
                 {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
               >

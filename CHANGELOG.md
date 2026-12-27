@@ -3,6 +3,17 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com), and versions follow [SemVer](https://semver.org).
 
+## [2.5.0] - 2026-12-27
+
+### Added
+
+- The flagship shows a neglected kitchen turning into a new one, whose parts then open one after the other.
+
+### Changed
+
+- The recruiters page, project pages, CV, accessibility statement and 404 page share the thread look of the homepage.
+- The high contrast mode reaches every page, and the CV always prints dark on white.
+
 ## [2.2.1] - 2026-12-25
 
 ### Added

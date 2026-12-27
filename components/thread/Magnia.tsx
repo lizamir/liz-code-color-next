@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MAGNIA } from "@/content";
 import { CheckIcon, MailIcon } from "@/components/thread/magniaIcons";
 import { useScrollSteps } from "@/lib/hooks/useScrollSteps";
@@ -11,7 +11,7 @@ const SHOW = MAGNIA.steps.findIndex((s) => s.id === "show");
 /**
  * The flagship. One request travels down one thread: every step ties another knot, and the kitchen of the customer
  * shows what happened. In the third step the thread hangs over the picture itself, and pulling it sideways turns the
- * old kitchen into the new one.
+ * old kitchen into the new one, and then everything in it opens, one part after the other.
  */
 export default function Magnia() {
   const { step, go, motionOff, scene, stage } = useScrollSteps(MAGNIA.steps.length, 0.7);
@@ -19,6 +19,14 @@ export default function Magnia() {
   const photo = useRef<HTMLDivElement>(null);
   /** the visitor has the thread in hand: from now on it stays where it was left */
   const held = useRef(false);
+  /** what the visitor asked of the drawers; until then they open by themselves */
+  const [asked, setAsked] = useState<boolean | null>(null);
+  const [was, setWas] = useState(step);
+  if (was !== step) {
+    setWas(step);
+    if (step < SHOW) setAsked(null);
+  }
+  const open = asked ?? step >= SHOW;
 
   const put = (v: number) => {
     photo.current?.style.setProperty("--cut", `${v}%`);
@@ -29,15 +37,15 @@ export default function Magnia() {
     if (!el) return;
     if (step !== SHOW) held.current = false;
     const from = Number(el.value);
-    const to = step < SHOW ? 0 : step === SHOW ? 56 : 100;
+    const to = step < SHOW ? 0 : 100;
     if (held.current) return;
     if (motionOff) return put(to);
     let raf = 0;
     const t0 = performance.now();
     const run = (t: number) => {
       if (held.current) return;
-      const k = Math.min(1, Math.max(0, (t - t0) / 1100));
-      put(from + (to - from) * (1 - (1 - k) ** 3));
+      const k = Math.min(1, Math.max(0, (t - t0) / 1700));
+      put(from + (to - from) * (k < 0.5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2));
       if (k < 1) raf = requestAnimationFrame(run);
     };
     raf = requestAnimationFrame(run);
@@ -67,15 +75,31 @@ export default function Magnia() {
 
         <figure className="flag-show">
           <div ref={photo} className="flag-photo" data-step={MAGNIA.steps[step].id}>
-            <Image src="/thread/kitchen-before.webp" alt="מטבח ישן בצבע שמנת" width={1200} height={905} sizes="760px" />
             <Image
-              src="/thread/kitchen-after.webp"
-              alt="אותו מטבח עם חזיתות ירוקות וידיות פליז"
-              width={1200}
-              height={905}
+              src="/thread/kitchen-old.webp"
+              alt="מטבח ישן עם ארונות פורמייקה, מקרר קטן והרבה מקום מבוזבז"
+              width={1400}
+              height={1050}
               sizes="760px"
-              className="flag-after"
             />
+            <div className="flag-after" data-open={open ? "" : undefined} data-self={asked === null ? "" : undefined}>
+              <Image
+                src="/thread/kitchen-new.webp"
+                alt="אותו חדר עם מטבח חדש עד התקרה, בגרפיט ובאגוז, שכל פינה בו נפתחת לאחסון"
+                width={1400}
+                height={1050}
+                sizes="760px"
+              />
+              {MAGNIA.parts.map((p) => (
+                <span key={p.id} data-part={p.id} aria-hidden="true" />
+              ))}
+              <span data-part="all" aria-hidden="true" />
+              {MAGNIA.parts.map((p) => (
+                <b key={p.id} data-name={p.id} aria-hidden="true">
+                  {p.name}
+                </b>
+              ))}
+            </div>
             <span className="flag-thread" aria-hidden="true">
               <i />
             </span>
@@ -94,6 +118,11 @@ export default function Magnia() {
                 photo.current?.style.setProperty("--cut", `${e.currentTarget.value}%`);
               }}
             />
+            {step === SHOW && (
+              <button type="button" className="flag-open" onClick={() => setAsked(!open)}>
+                {open ? MAGNIA.close : MAGNIA.open}
+              </button>
+            )}
             <Image src="/thread/magnia.svg" alt="Magnia" width={655} height={216} unoptimized className="flag-logo" />
 
             <div className="flag-card flag-chat" aria-hidden={step !== 0}>

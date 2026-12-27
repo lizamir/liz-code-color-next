@@ -12,11 +12,11 @@ export default function Toolbox() {
         {STACK.map((g) => (
           <div
             key={g.group}
-            className="grid grid-cols-[minmax(0,1fr)_minmax(0,3.4fr)] items-baseline gap-x-[4vw] gap-y-2 border-t-2 border-line py-[clamp(18px,2vw,32px)] mobile:grid-cols-1"
+            className="grid grid-cols-[minmax(0,1fr)_minmax(0,3.4fr)] items-baseline gap-x-[4vw] gap-y-2 border-t border-line py-[clamp(18px,2vw,32px)] mobile:grid-cols-1"
           >
-            <dt className="text-[1.15rem] font-bold text-accent">{g.group}</dt>
+            <dt className="text-[1.15rem] font-bold text-accent-ink">{g.group}</dt>
             <dd className="m-0">
-              <ul className="m-0 flex list-none flex-wrap gap-x-[1.1em] gap-y-1 p-0 text-[length:clamp(1.3rem,2.5vw,2.5rem)] leading-[1.35] font-bold">
+              <ul className="m-0 flex list-none flex-wrap gap-x-[1.1em] gap-y-1 p-0 text-[length:clamp(1.2rem,1.9vw,2rem)] leading-[1.45]">
                 {g.items.map((it) => (
                   <li key={it}>
                     <bdi>{it}</bdi>

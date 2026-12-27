@@ -31,7 +31,9 @@ html.a11y-contrast {
   --deep: #12070c;
   --on-deep-2: #ffffff;
 }
-html.a11y-contrast[data-mode="night"] {
+html.a11y-contrast[data-mode="night"],
+html.a11y-contrast [data-world],
+html.a11y-contrast [data-world] [data-hour]:not(.cv) {
   --paper: #000;
   --paper-2: #111;
   --card: #000;
@@ -39,7 +41,7 @@ html.a11y-contrast[data-mode="night"] {
   --ink-2: #fff;
   --on-ink: #000;
   --muted: #f0f0f0;
-  --accent-ink: #ffd1df;
+  --accent-ink: #ffd9c9;
   --deep: #000;
 }
 html.a11y-contrast [data-hour] {

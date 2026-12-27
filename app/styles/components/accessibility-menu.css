@@ -41,9 +41,9 @@
 /* the panel is always a light card, whatever the hour or mode of the page behind it */
 html .a11y-panel.a11y-panel {
   color-scheme: light;
-  --ink: #1d1a20;
-  --paper-2: #f3e9da;
-  --accent-ink: #1d1a20;
+  --ink: #1a1a1d;
+  --paper-2: #f2f1ef;
+  --accent-ink: #1a1a1d;
 }
 html.a11y-contrast .a11y-panel.a11y-panel {
   --ink: #000;

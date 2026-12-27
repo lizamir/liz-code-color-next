@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta, projectLd } from "@/lib/siteHead";
 import { notFound } from "next/navigation";
 import Header from "@/components/layout/Header";
-import Closing from "@/components/night/Closing";
-import Sky from "@/components/night/Sky";
+import Closing from "@/components/thread/Closing";
 import WhatsAppFloat from "@/components/night/WhatsAppFloat";
 import Reveal from "@/components/motion/Reveal";
 import { PROJECTS, SHOWCASE } from "@/content";
@@ -74,7 +73,6 @@ export default async function CaseStudy({ params }: Props) {
           </div>
         )}
         <CaseTech stack={p.stack} code={code} />
-        <Sky to="evening" start="#fbf7ef" end="#131217" />
         <CaseNext prev={prev} next={next} />
       </main>
       <Closing base="/" />
