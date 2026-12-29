@@ -2,8 +2,8 @@ import { PROJECTS, SITE, STACK } from "@/content";
 import { bareUrl } from "@/lib/format";
 import { cvItem, cvItemHead, cvItemMeta, cvItemText, cvItemTitle, cvList } from "./cvClasses";
 
-// kept off the CV so it prints on two pages; both still have their own page on the site
-const OFF_CV = ["community-os", "signature-engine"];
+// kept off the CV so it prints on two pages; each still has its own page on the site
+const OFF_CV = ["magnia", "community-os", "signature-engine"];
 
 /** Selected projects and the tools list of the CV. */
 export default function ResumeProjects() {

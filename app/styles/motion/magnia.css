@@ -1,0 +1,401 @@
+/* ───────────── The flagship: behind the front ─────────────
+   components/thread/Magnia.tsx writes four numbers on .mag-view, all 0 to 1:
+   --in    the kitchen fills the page (0) or is a site on a screen (1)
+   --hand  the customer's phone comes in
+   --door  the front of the screen slides aside, and the management system is behind it
+   --lit   the request runs along the thread, from the phone to the system */
+.mag-stage {
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  overflow: clip;
+}
+.mag-view {
+  --in: 0;
+  --hand: 0;
+  --door: 0;
+  --lit: 0;
+  /* the resting place of the screen, as large as the height allows */
+  --top: 34px;
+  --high: calc(100% - var(--top) - 14px);
+  --wide: min(66vw, 100svh * 1.06);
+  --phone: min(17.4vw, 29svh);
+  --gap: clamp(36px, 4.4vw, 74px);
+  /* the screen and the phone together stand in the middle of the page */
+  --left: calc((100% - var(--wide) - var(--gap) - var(--phone)) / 2);
+  position: relative;
+  min-height: 0;
+  /* the phone rises from behind the floor of the words, never through them */
+  clip-path: inset(-100px -100vw 0);
+}
+.mag-win {
+  position: absolute;
+  top: calc(var(--top) * var(--in));
+  left: calc(var(--left) * var(--in));
+  display: grid;
+  grid-template-rows: calc(38px * var(--in)) minmax(0, 1fr);
+  width: calc(100% + (var(--wide) - 100%) * var(--in));
+  height: calc(100% + (var(--high) - 100%) * var(--in));
+  overflow: hidden;
+  border-radius: calc(18px * var(--in));
+  background: #26262b;
+  box-shadow:
+    0 0 0 1px rgb(247 245 243 / calc(0.16 * var(--in))),
+    0 40px 80px -30px rgb(0 0 0 / calc(0.9 * var(--in)));
+}
+.mag-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 0;
+  padding-inline: 16px;
+  overflow: hidden;
+  opacity: var(--in);
+  color: var(--muted);
+  font-size: 0.95rem;
+  direction: ltr;
+}
+.mag-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #5a5a61;
+}
+.mag-bar span {
+  margin-inline: auto;
+  translate: -25px 0;
+  direction: rtl;
+}
+.mag-body {
+  position: relative;
+  overflow: hidden;
+  background: #efefed;
+}
+.mag-back,
+.mag-door,
+.mag-body :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mag-body :is(img, canvas) {
+  object-fit: cover;
+  /* the menu of the system is on the right: when something has to go, it is the empty left */
+  object-position: 100% 0;
+}
+/* a cabinet front on a rail: it leaves to the left, and its edge is seen on the way */
+.mag-door {
+  translate: calc(-101% * var(--door)) 0;
+  background: #1c100a;
+  box-shadow: 14px 0 34px rgb(0 0 0 / calc(1.8 * var(--door) * (1 - var(--door))));
+}
+.mag-door::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 7px;
+  background: #ff7a52;
+  opacity: calc(4 * var(--door) * (1 - var(--door)));
+}
+/* what is behind the front comes a little closer when it opens */
+.mag-back {
+  scale: calc(0.96 + 0.04 * var(--door));
+}
+.mag-body img[data-shot="edit"] {
+  object-position: 50% 100%;
+}
+.mag-door > :is(.mag-first, canvas) {
+  object-position: 50% 60%;
+}
+.mag-door canvas {
+  opacity: 0;
+}
+.mag-door canvas[data-on] {
+  opacity: 1;
+}
+.mag-view picture {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.mag-view picture[data-on] {
+  opacity: 1;
+}
+
+.mag-hand {
+  --side: calc(100% - var(--left) - var(--phone));
+  position: absolute;
+  bottom: 14px;
+  left: var(--side);
+  width: var(--phone);
+  aspect-ratio: 390/844;
+  padding: 7px;
+  border-radius: 30px;
+  background: #0b0b0c;
+  box-shadow:
+    0 0 0 1.5px #55555c,
+    0 34px 60px -24px #000;
+  opacity: var(--hand);
+  translate: 0 calc((1 - var(--hand)) * 60%);
+}
+.mag-hand > div {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 23px;
+  background: #f7f3ec;
+}
+.mag-hand img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.mag-hand img[data-on] {
+  opacity: 1;
+}
+/* the thread between the customer and the business */
+.mag-line {
+  position: absolute;
+  bottom: 24%;
+  left: calc(var(--left) + var(--wide) - 2px);
+  width: calc(var(--gap) + 4px);
+  height: 70px;
+  overflow: visible;
+  opacity: var(--hand);
+}
+.mag-line path {
+  fill: none;
+  stroke: #8f3a3c;
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.mag-line path:last-child {
+  stroke: #ff7a52;
+  stroke-width: 4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--lit));
+  opacity: min(1, var(--lit) * 20);
+}
+
+/* the words never touch the pictures: they have a floor of their own */
+.mag-words {
+  display: grid;
+  grid-template: auto auto / minmax(0, 0.92fr) minmax(0, 1.25fr) auto;
+  align-items: start;
+  gap: 1.4svh clamp(24px, 3.4vw, 60px);
+  padding: 2.6svh clamp(18px, 4vw, 64px) 2.2svh;
+}
+.mag-title {
+  margin: 0;
+  font:
+    400 min(2.35vw, 4.5svh) / 1.2 var(--font-ribua-fine),
+    var(--font-head);
+}
+.mag-who {
+  margin: 1svh 0 0;
+  max-width: 40ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+.mag-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: 0;
+  padding: 0 0 3.6em;
+  list-style: none;
+}
+.mag-steps button {
+  position: relative;
+  width: 100%;
+  min-height: 52px;
+  padding: 26px 2px 0;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.2;
+  text-align: center;
+  transition: color 0.3s;
+}
+.mag-steps button:hover,
+.mag-steps li[data-on] button {
+  color: var(--ink);
+}
+.mag-steps button::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 0;
+  width: 100%;
+  height: 3px;
+  background: #5b2a2c;
+  transition: background 0.4s;
+}
+.mag-steps li:first-child button::before {
+  right: 50%;
+  width: 50%;
+  translate: 50% 0;
+  transform-origin: left;
+}
+.mag-steps li:first-child button::before {
+  right: 50%;
+  translate: none;
+}
+.mag-steps li:last-child button::before {
+  width: 50%;
+}
+.mag-steps button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 11.5px);
+  box-sizing: border-box;
+  width: 23px;
+  height: 23px;
+  border: 3px solid #a8474a;
+  border-radius: 50%;
+  background: #141416;
+  transition:
+    background 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.mag-steps button:hover::after {
+  border-color: #ff7a52;
+}
+.mag-steps li:is([data-on], [data-past]) button::before {
+  background: #ff7a52;
+}
+.mag-steps li:is([data-on], [data-past]) button::after {
+  border-color: #ff7a52;
+  background: #ff7a52;
+}
+.mag-steps li[data-on] button::after {
+  box-shadow: 0 0 0 5px #ff7a5233;
+}
+.mag-steps p {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  height: 3em;
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  visibility: hidden;
+}
+.mag-steps li[data-on] p {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s;
+}
+.mag-go {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.mag-note {
+  grid-column: 1/-1;
+  margin: 0;
+  /* the round buttons of the page stand in this corner */
+  padding-inline-end: 60px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  /* one screen, and it shows the site and the system as they look on a phone */
+  .mag-view {
+    --top: 14px;
+    --high: calc(100% - 22px);
+    --wide: min(100% - 36px, 62svh);
+    --left: calc((100% - var(--wide)) / 2);
+    min-height: 210px;
+  }
+  .mag-hand,
+  .mag-line {
+    display: none;
+  }
+  .mag-win {
+    grid-template-rows: calc(30px * var(--in)) minmax(0, 1fr);
+  }
+  .mag-bar {
+    font-size: 0.9rem;
+  }
+  .mag-body img[data-shot][data-shot] {
+    object-position: 50% var(--from, 0%);
+  }
+  [data-shot^="k"] {
+    --from: 47%;
+  }
+  [data-shot="c1"],
+  [data-shot="c2"] {
+    --from: 46%;
+  }
+  [data-shot="file"] {
+    --from: 42%;
+  }
+  [data-shot="edit"] {
+    --from: 68%;
+  }
+  .mag-words {
+    grid-template: none / minmax(0, 1fr);
+    gap: 1.3svh;
+    padding: 1.6svh 18px 1.4svh;
+  }
+  .mag-title {
+    font-size: min(6.6vw, 3.7svh);
+  }
+  .mag-who {
+    margin-top: 4px;
+    font-size: 1.02rem;
+    line-height: 1.4;
+  }
+  .mag-steps {
+    padding-bottom: 3.5em;
+  }
+  .mag-steps button {
+    min-height: 46px;
+    padding-top: 24px;
+    font-size: 0.95rem;
+  }
+  .mag-steps p {
+    height: 3.2em;
+    font-size: 1.05rem;
+  }
+  .mag-go {
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: center;
+    gap: 22px;
+  }
+  .mag-note {
+    padding-inline-end: 54px;
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+}
+@media (max-width: 900px) and (max-height: 720px) {
+  .mag-who {
+    display: none;
+  }
+  .mag-words {
+    gap: 6px;
+    padding-block: 8px;
+  }
+  .mag-go .btn {
+    min-height: 46px;
+  }
+}

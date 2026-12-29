@@ -3,6 +3,21 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com), and versions follow [SemVer](https://semver.org).
 
+## [2.6.0] - 2026-12-29
+
+### Added
+
+- The flagship on the home page is the whole Magnia project: the page walks into the kitchen, the kitchen becomes a site on
+  a screen, and the front slides aside like a cabinet door to show the management system behind it (`Magnia.tsx`,
+  `app/styles/motion/magnia.css`).
+- A project page, `/work/magnia/`, with real screens, one request from the first message to a ready file, and a map of the
+  ten n8n workflows with the state of each (`MagniaFlows.tsx`).
+
+### Changed
+
+- The before-and-after kitchen moved from the home page to `/work/magnia/` (`MagniaRequest.tsx`).
+- Magnia is first in the project list and on `/dev/`. The CV keeps its projects and its two pages.
+
 ## [2.5.4] - 2026-12-27
 
 ### Changed

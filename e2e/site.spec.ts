@@ -23,7 +23,7 @@ test("the brief writes a ready message", async ({ page }) => {
 test("recruiters see the lead project, every project and the code", async ({ page }) => {
   await page.goto("/dev/");
   await expect(page.getByRole("heading", { name: /מוקד/ })).toBeVisible();
-  await expect(page.locator("#dev-projects li")).toHaveCount(7);
+  await expect(page.locator("#dev-projects li")).toHaveCount(8);
   await expect(page.locator("#dev-projects").getByRole("link", { name: /לקוד של ADIDA/ })).toHaveAttribute(
     "href",
     /github\.com\/lizamir\/adida/,
@@ -195,10 +195,20 @@ test("on phones with the browser's bars open every scene still moves with the sc
       "aria-pressed",
       "true",
     );
-    const cut = () => page.locator(".flag-range").evaluate((el: HTMLInputElement) => Number(el.value));
+    const door = () =>
+      page.locator(".mag-view").evaluate((e) => parseFloat(getComputedStyle(e).getPropertyValue("--door")));
     await to("#agent", 0.3);
+    await expect.poll(door).toBe(0);
+    await to("#agent", 0.6);
+    await expect.poll(door).toBe(1);
+    // the same request on the project's own page
+    await page.goto("/work/magnia/");
+    await page.waitForTimeout(600);
+    await expect(page.locator(".scene[data-flat]"), `${width}x${height}, project page`).toHaveCount(0);
+    const cut = () => page.locator(".flag-range").evaluate((el: HTMLInputElement) => Number(el.value));
+    await to("#request", 0.3);
     await expect.poll(cut).toBe(0);
-    await to("#agent", 0.52);
+    await to("#request", 0.52);
     await expect.poll(cut).toBe(100);
     await page.close();
   }
@@ -232,13 +242,50 @@ test("the site stays on the glass of the laptop in a window of any shape", async
   }
 });
 
-test("the flagship follows one request, and the thread opens the new kitchen", async ({ page }) => {
+test("the front of the flagship slides aside and shows the system behind it", async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
-  await page.goto("/");
-  const flag = page.locator("#agent");
-  await expect(flag).toContainText("בבנייה");
-  await expect(flag).toContainText("חנות לדוגמה");
-  await ride(page, "#agent", 2, 0.7);
+  for (const [width, height] of [
+    [1440, 900],
+    [1280, 680],
+    [390, 844],
+    [375, 547],
+    [360, 560],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const flag = page.locator("#agent");
+    await expect(flag).toContainText("חנות לדוגמה");
+    // pinned at every size, or scrolling would not move it
+    await expect(flag).not.toHaveAttribute("data-flat");
+    const door = () =>
+      flag.locator(".mag-view").evaluate((e) => parseFloat(getComputedStyle(e).getPropertyValue("--door")));
+    await flag.getByRole("button", { name: "מעצבים" }).click();
+    await expect.poll(door).toBe(0);
+    await flag.getByRole("button", { name: "מטפלים" }).click();
+    await expect.poll(door).toBe(1);
+    await expect(flag.locator(".mag-back picture[data-on] img")).toHaveAttribute("data-shot", "file");
+    await flag.getByRole("button", { name: "עורכים" }).click();
+    await expect.poll(door).toBe(0);
+    // the words have a floor of their own, under the screen
+    const gap = await flag.evaluate(
+      (e) =>
+        e.querySelector(".mag-words")!.getBoundingClientRect().top -
+        e.querySelector(".mag-win")!.getBoundingClientRect().bottom,
+    );
+    expect(gap).toBeGreaterThanOrEqual(0);
+  }
+  await expect(page.locator("#agent").getByRole("link", { name: "איך זה בנוי" })).toHaveAttribute(
+    "href",
+    "/work/magnia/",
+  );
+});
+
+test("one request of the flagship, and the thread opens the new kitchen", async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem("liz-intro", "1"));
+  await page.goto("/work/magnia/");
+  const flag = page.locator("#request");
+  await expect(flag).toContainText("נוצרו ב־AI");
+  await ride(page, "#request", 2, 0.7);
   const thread = flag.getByRole("slider");
   await expect(thread).toBeEnabled();
   await thread.focus();
@@ -458,9 +505,10 @@ test("on phones no words lie on the film's screens or on the kitchen, and the ba
       });
     await expect.poll(gap).toBeGreaterThan(-4);
 
+    await page.goto("/work/magnia/");
     for (const part of [0.1, 0.3, 0.7, 0.95]) {
       await page.evaluate((part) => {
-        const el = document.querySelector<HTMLElement>("#agent")!;
+        const el = document.querySelector<HTMLElement>("#request")!;
         const run = el.offsetHeight - el.querySelector<HTMLElement>(".scene-stage")!.offsetHeight;
         scrollTo({ top: el.getBoundingClientRect().top + scrollY + run * part, behavior: "instant" });
       }, part);

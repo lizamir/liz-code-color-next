@@ -2077,6 +2077,8 @@ html:has([data-world="thread"]) {
   }
   .flag-steps li p {
     height: 2.8em;
+    /* the page's round buttons stand in this corner */
+    padding-inline-end: 54px;
   }
   .pull-title {
     font-size: min(4.6vw, 1.4rem);

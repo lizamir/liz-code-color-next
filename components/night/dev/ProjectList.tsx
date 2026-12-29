@@ -4,8 +4,8 @@ import { PROJECTS, type Project } from "@/content";
 import { giant, quietLink, room } from "@/components/night/look";
 import { cn } from "@/lib/ui/cn";
 
-// The three that say most to a team: a whole system, a pipeline of AI steps, and a brand site. The rest follow in rows.
-const BIG = ["ganli", "content-engine", "adida"];
+// The three that say most to a team: the flagship, a system for a real client, and a pipeline of AI steps. The rest follow in rows.
+const BIG = ["magnia", "ganli", "content-engine"];
 const big = BIG.map((slug) => PROJECTS.find((p) => p.slug === slug)!);
 // everything but the lead project, plus the clinic's agent that the homepage shows
 const rows = PROJECTS.filter((p) => !p.cv && !BIG.includes(p.slug) && (!p.archived || p.slug === "telegram-bot"));

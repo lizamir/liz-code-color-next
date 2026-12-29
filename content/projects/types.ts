@@ -54,7 +54,7 @@ export type Project = {
     sides: string;
   };
   /** A project-specific section on its page (components/features/<showcase>). */
-  showcase?: "content-engine";
+  showcase?: "content-engine" | "magnia";
   /** When set, the project opens the CV as a highlighted lead project. */
   cv?: { headline: string; bullets: string[] };
 };

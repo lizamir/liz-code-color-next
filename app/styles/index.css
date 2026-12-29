@@ -49,5 +49,6 @@
 @import "./motion/scenes.css" layer(components);
 @import "./motion/intro.css" layer(components);
 @import "./motion/thread.css" layer(components);
+@import "./motion/magnia.css" layer(components);
 
 @import "./accessibility-modes.css" layer(a11y);

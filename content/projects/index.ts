@@ -1,6 +1,7 @@
 // All projects, in the order they appear on the site. Each one lives in its own file.
 
 import type { Category, Project } from "./types";
+import { magnia } from "./magnia";
 import { adida } from "./adida";
 import { moked } from "./moked";
 import { maagalStudio } from "./maagal-studio";
@@ -22,6 +23,7 @@ export const CATEGORIES: { id: "all" | Category; label: string }[] = [
 ];
 
 export const PROJECTS: Project[] = [
+  magnia,
   adida,
   maagalStudio,
   ganli,

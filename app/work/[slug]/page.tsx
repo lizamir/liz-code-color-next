@@ -15,6 +15,8 @@ import ScrollFx from "@/components/motion/ScrollFx";
 import CaseNext from "@/components/case-study/CaseNext";
 import CaseStory from "@/components/case-study/CaseStory";
 import CaseTech from "@/components/case-study/CaseTech";
+import MagniaFlows from "@/components/case-study/MagniaFlows";
+import MagniaRequest from "@/components/thread/MagniaRequest";
 import ContentEngine from "@/components/features/content-engine/ContentEngine";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -64,8 +66,10 @@ export default async function CaseStudy({ params }: Props) {
         <CaseStage p={p} />
         <CaseIntro p={p} links={links} />
         {p.demo && <CaseDemo demo={p.demo} />}
+        {p.showcase === "magnia" && <MagniaRequest />}
         <CaseShowcase p={p} />
         {live && <CaseLive href={live.href} title={p.title} mock={p.mock} />}
+        {p.showcase === "magnia" && <MagniaFlows />}
         <CaseStory p={p} />
         {p.showcase === "content-engine" && (
           <div data-hour="day" className="flow-root pb-[clamp(60px,8vw,120px)]">

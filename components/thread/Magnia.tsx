@@ -1,220 +1,228 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { MAGNIA } from "@/content";
-import { CheckIcon, MailIcon } from "@/components/thread/magniaIcons";
-import { useScrollSteps } from "@/lib/hooks/useScrollSteps";
-import { useSlide } from "@/lib/hooks/useSlide";
+import { quietLink } from "@/components/night/look";
+import { pastOf, useScrollSteps } from "@/lib/hooks/useScrollSteps";
 import { onScrollFrame } from "@/lib/scroll-fx/loop";
+import { playReel, thrift } from "@/lib/thread/frames";
 
-const SHOW = MAGNIA.steps.findIndex((s) => s.id === "show");
+const COUNT = MAGNIA.steps.length;
+const DIR = "/thread/magnia";
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+/** 0 before `a`, 1 after `b`, and soft in between */
+const ease = (v: number, a: number, b: number) => {
+  const k = clamp((v - a) / (b - a));
+  return k * k * (3 - 2 * k);
+};
+
+/** The site's screens, and how many steps were scrolled when each one comes up. */
+const FRONT = [
+  { id: "k1", at: 0.92, alt: "מעצבים את המטבח בתלת־ממד: דלתות אלון, משטח ומטבח עם אי" },
+  { id: "k2", at: 1.36, alt: "אותו מטבח אחרי שהדלתות הוחלפו לירוק מרווה" },
+  { id: "k3", at: 1.66, alt: "אותו מטבח עם דלתות אלון ומשטח אפור" },
+  { id: "c1", at: 1.96, alt: "שיחה עם העוזר באתר: מה עושים, ומה מפריע היום" },
+  { id: "c2", at: 2.42, alt: "סוף השיחה: התיק של נויה דוגמה נפתח" },
+  { id: "edit", at: 4.5, alt: "עריכה על האתר עצמו: הכותרת מסומנת, והסמן בתוכה" },
+] as const;
+const BACK = [
+  { id: "file", at: 0, alt: "מערכת הניהול: התיק של נויה דוגמה, עם מייל שמחכה לאישור המזכירה" },
+  { id: "auto", at: 3.96, alt: "מערכת הניהול: רשימת האוטומציות ומה מצב כל אחת" },
+] as const;
+/** The customer's phone, next to the business's screen. */
+const HAND = [
+  { id: "k3", at: 0 },
+  { id: "c1", at: 1.96 },
+  { id: "c2", at: 2.42 },
+  { id: "auto", at: 3.96 },
+  { id: "edit", at: 4.96 },
+] as const;
+
+/** A computer screen, and on a phone the same page as it looks on a phone. */
+function Shot({ id, alt, from }: { id: string; alt: string; from: number }) {
+  return (
+    <picture data-at={from}>
+      <source srcSet={`${DIR}/${id}-m.webp`} media="(max-width: 900px)" width={780} height={1688} />
+      {}
+      <img src={`${DIR}/${id}.webp`} alt={alt} width={1600} height={1000} loading="lazy" data-shot={id} />
+    </picture>
+  );
+}
 
 /**
- * The flagship. One request travels down one thread: every step ties another knot, and the kitchen of the customer
- * shows what happened. In the third step the thread hangs over the picture itself: scrolling (or a finger anywhere on
- * the picture) carries it across, the old kitchen becomes the new one, and then everything in it opens.
+ * The flagship. The page walks into a kitchen, the kitchen turns out to be a site on a screen, and then the front of
+ * the screen slides aside like a cabinet door: behind it is the management system, with the same client. All of it
+ * follows the scrolling; the six names on the thread do the same by a press.
  */
 export default function Magnia() {
-  const { step, go, flat, motionOff, scene, stage, within } = useScrollSteps(MAGNIA.steps.length, 0.7);
-  const range = useRef<HTMLInputElement>(null);
-  const photo = useRef<HTMLDivElement>(null);
-  /** the visitor has the thread in hand: from now on it stays where it was left */
-  const held = useRef(false);
-  /** what the visitor asked of the drawers; until then they open by themselves */
-  const [asked, setAsked] = useState<boolean | null>(null);
-  const [was, setWas] = useState(step);
-  if (was !== step) {
-    setWas(step);
-    if (step < SHOW) setAsked(null);
-  }
-  /** the thread has crossed the whole room */
-  const [across, setAcross] = useState(false);
-  const open = asked ?? across;
-
-  const cut = useRef(0);
-  const put = useCallback((v: number) => {
-    cut.current = v;
-    photo.current?.style.setProperty("--cut", `${v.toFixed(2)}%`);
-    if (range.current) range.current.value = String(v);
-    setAcross((was) => (v > 97 ? true : v < 50 ? false : was));
-  }, []);
+  const { step, go, flat, motionOff, scene, stage } = useScrollSteps(COUNT, 0.85);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const now = useRef({ step, at: -1, wake: () => {} });
 
   useEffect(() => {
-    if (step !== SHOW) held.current = false;
-    if (motionOff) {
-      if (!held.current) put(step < SHOW ? 0 : 100);
-      return;
-    }
+    now.current.step = step;
+    now.current.wake();
+  }, [step]);
+
+  // the film arrives only when the visitor is near
+  const reel = useRef<ReturnType<typeof playReel> | null>(null);
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el || motionOff) return;
+    const watch = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        watch.disconnect();
+        const small = matchMedia("(max-width: 900px)").matches;
+        reel.current = playReel(
+          el,
+          small ? { dir: "magnia/m", count: 34, every: thrift() } : { dir: "magnia/d", count: 67, every: thrift() },
+          () => {
+            el.dataset.on = "";
+            now.current.wake();
+          },
+        );
+      },
+      { rootMargin: "120% 0px" },
+    );
+    watch.observe(el.parentElement!);
+    return () => {
+      watch.disconnect();
+      reel.current?.stop();
+      reel.current = null;
+    };
+  }, [motionOff]);
+
+  useEffect(() => {
+    const st = stage.current;
+    const sec = st?.closest("section");
+    if (!st || !sec) return;
+    const n = now.current;
+    const view = st.querySelector<HTMLElement>(".mag-view")!;
+    const shots = [...view.querySelectorAll<HTMLElement>("[data-at]")];
+    const groups = new Map<Element, HTMLElement[]>();
+    for (const s of shots) groups.set(s.parentElement!, [...(groups.get(s.parentElement!) ?? []), s]);
     let raf = 0;
-    let last = 0;
-    let goal = step < SHOW ? 0 : 100;
-    const run = (t: number) => {
+    const paint = () => {
       raf = 0;
-      if (held.current) return;
-      const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016;
-      last = t;
-      const left = goal - cut.current;
-      if (Math.abs(left) < 0.3) {
-        last = 0;
-        return put(goal);
+      // with nothing pinned every step rests near its end, where its last picture is up
+      const goal = flat ? n.step + 0.8 : pastOf(sec, st, COUNT);
+      n.at = n.at < 0 || motionOff ? goal : n.at + (goal - n.at) * 0.2;
+      if (Math.abs(goal - n.at) < 0.001) n.at = goal;
+      const p = n.at;
+      reel.current?.seek((p + 0.55) / 1.25);
+      const set = (k: string, v: number) => view.style.setProperty(k, v.toFixed(4));
+      set("--in", flat ? 1 : ease(p, 0.42, 0.94));
+      set("--hand", flat ? 1 : ease(p, 0.72, 1.1));
+      set("--door", ease(p, 2.8, 3.24) - ease(p, 4.76, 5.14));
+      set("--lit", ease(p, 2.5, 3));
+      for (const [, list] of groups) {
+        let top = -1;
+        list.forEach((s, i) => {
+          if (p >= Number(s.dataset.at)) top = i;
+        });
+        list.forEach((s, i) => s.toggleAttribute("data-on", i === top));
       }
-      // it follows the scrolling, but never crosses faster than the eye
-      put(cut.current + Math.max(-75 * dt, Math.min(75 * dt, left * Math.min(1, dt * 9))));
-      raf = requestAnimationFrame(run);
+      if (n.at !== goal) wake();
     };
-    const to = (v: number) => {
-      goal = v;
-      raf ||= requestAnimationFrame(run);
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
     };
-    if (step !== SHOW || flat) {
-      to(goal);
-      return () => cancelAnimationFrame(raf);
-    }
-    let idle: ReturnType<typeof setTimeout>;
-    const read = () => {
-      const k = Math.min(1, Math.max(0, (within(SHOW) - 0.06) / 0.42));
-      to(k * 100);
-      clearTimeout(idle);
-      // the page stopped half way: the thread finishes by itself
-      if (k > 0 && k < 1) idle = setTimeout(() => to(k < 0.3 ? 0 : 100), 500);
-    };
-    read();
-    const off = onScrollFrame(read);
+    n.wake = wake;
+    wake();
+    const off = onScrollFrame(wake);
     return () => {
       off();
-      clearTimeout(idle);
       cancelAnimationFrame(raf);
+      n.wake = () => {};
     };
-  }, [step, flat, motionOff, put, within]);
+  }, [flat, motionOff, stage]);
 
-  const slide = useSlide({
-    off: step !== SHOW,
-    move: (x) => {
-      const r = photo.current!.getBoundingClientRect();
-      held.current = true;
-      put(Math.min(100, Math.max(0, ((x - r.left) / r.width) * 100)));
-    },
-  });
-
+  const behind = MAGNIA.steps[step].side === "panel";
   return (
     <section id="agent" data-hour="night" aria-labelledby="agent-title" className="scene" {...scene}>
-      <div ref={stage} className="scene-stage flag-stage">
-        <div className="flag-head">
-          <h2 id="agent-title" className="flag-title">
-            <span className="block">{MAGNIA.title[0]}</span> <span className="block">{MAGNIA.title[1]}</span>
-          </h2>
-          <Image src="/thread/magnia.svg" alt="Magnia" width={655} height={216} unoptimized className="flag-logo" />
-          <p className="flag-who">{MAGNIA.who}</p>
-        </div>
-
-        <ol className="flag-steps" style={{ ["--at" as string]: step }}>
-          {MAGNIA.steps.map((s, i) => (
-            <li key={s.id} data-on={i === step ? "" : undefined} data-past={i < step ? "" : undefined}>
-              <button type="button" aria-current={i === step ? "step" : undefined} onClick={() => go(i)}>
-                {s.name}
-              </button>
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ol>
-
-        <figure className="flag-show">
-          {/* the photo and what the agent did, one under the other: nothing written ever lies on the kitchen */}
-          <div className="flag-frame">
-            <div ref={photo} className="flag-photo" data-step={MAGNIA.steps[step].id} {...slide}>
-              <Image
-                src="/thread/kitchen-old.webp"
-                alt="מטבח ישן עם ארונות פורמייקה, מקרר קטן והרבה מקום מבוזבז"
-                width={1400}
-                height={1050}
-                sizes="760px"
-              />
-              <div className="flag-after" data-open={open ? "" : undefined}>
-                <Image
-                  src="/thread/kitchen-new.webp"
-                  alt="אותו חדר עם מטבח חדש עד התקרה, בגרפיט ובאגוז, שכל פינה בו נפתחת לאחסון"
-                  width={1400}
-                  height={1050}
-                  sizes="760px"
-                />
-                {MAGNIA.parts.map((p) => (
-                  <span key={p.id} data-part={p.id} aria-hidden="true" />
-                ))}
-                <span data-part="all" aria-hidden="true" />
-                {MAGNIA.parts.map((p) => (
-                  <b key={p.id} data-name={p.id} aria-hidden="true">
-                    {p.name}
-                  </b>
+      <div ref={stage} className="scene-stage mag-stage">
+        <div className="mag-view" data-side={behind ? "panel" : "site"}>
+          <div className="mag-win">
+            <div className="mag-bar" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <span>{behind ? MAGNIA.panel : MAGNIA.site}</span>
+            </div>
+            <div className="mag-body">
+              <div className="mag-back" aria-hidden={!behind}>
+                {BACK.map((s) => (
+                  <Shot key={s.id} id={s.id} alt={s.alt} from={s.at} />
                 ))}
               </div>
-              <span className="flag-thread" aria-hidden="true">
-                <i />
-              </span>
-              <input
-                ref={range}
-                type="range"
-                min={0}
-                max={100}
-                defaultValue={0}
-                dir="ltr"
-                aria-label={MAGNIA.slide}
-                disabled={step !== SHOW}
-                className="flag-range"
-                onInput={(e) => {
-                  held.current = true;
-                  put(Number(e.currentTarget.value));
-                }}
-              />
-              {step === SHOW && (
-                <button type="button" className="flag-open" onClick={() => setAsked(!open)}>
-                  {open ? MAGNIA.close : MAGNIA.open}
-                </button>
-              )}
-            </div>
-            <div className="flag-card flag-chat" aria-hidden={step !== 0}>
-              <b className="tabular-nums">{MAGNIA.chat.time}</b>
-              {MAGNIA.chat.lines.map((l) => (
-                <p key={l.text} data-me={l.me ? "" : undefined}>
-                  {l.text}
-                </p>
-              ))}
-            </div>
-            <dl className="flag-card flag-asked" aria-hidden={step !== 1}>
-              {MAGNIA.answers.map(([q, a]) => (
-                <div key={q}>
-                  <dt>{q}</dt>
-                  <dd>{a}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="flag-card flag-mail" aria-hidden={step !== 3}>
-              <span>
-                <MailIcon /> {MAGNIA.mail.to}
-              </span>
-              <b>{MAGNIA.mail.title}</b>
-              <p>{MAGNIA.mail.text}</p>
-              <em>{MAGNIA.mail.ok}</em>
-            </div>
-            <div className="flag-card flag-file" aria-hidden={step !== 4}>
-              <b>{MAGNIA.file.title}</b>
-              <ul>
-                {MAGNIA.file.rows.map((r) => (
-                  <li key={r}>
-                    <CheckIcon /> {r}
-                  </li>
+              <div className="mag-door" aria-hidden={behind}>
+                <Image
+                  src={`${DIR}/d/000.webp`}
+                  alt="מטבח אגוז בערב, עם משטח שיש ירוק ומנורה דולקת"
+                  width={1440}
+                  height={810}
+                  loading="eager"
+                  fetchPriority="low"
+                  className="mag-first"
+                />
+                <canvas ref={canvas} aria-hidden="true" />
+                {FRONT.map((s) => (
+                  <Shot key={s.id} id={s.id} alt={s.alt} from={s.at} />
                 ))}
-              </ul>
+              </div>
             </div>
           </div>
-          <figcaption>{MAGNIA.note}</figcaption>
-        </figure>
+          <svg className="mag-line" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M100 12C74 58 30 58 0 26" pathLength={1} />
+            <path d="M100 12C74 58 30 58 0 26" pathLength={1} />
+          </svg>
+          <div className="mag-hand" aria-hidden="true">
+            <div>
+              {HAND.map((s) => (
+                // eslint-disable-next-line @next/next/no-img-element -- hidden on phones, where it is never fetched
+                <img
+                  key={s.id}
+                  data-at={s.at}
+                  src={`${DIR}/${s.id}-m.webp`}
+                  alt=""
+                  width={780}
+                  height={1688}
+                  loading="lazy"
+                />
+              ))}
+            </div>
+          </div>
+        </div>
 
-        <div className="flag-end">
-          <p>{MAGNIA.more}</p>
-          <a className="btn btn-accent" href="#contact">
-            {MAGNIA.cta}
-          </a>
+        <div className="mag-words">
+          <div className="mag-head">
+            <h2 id="agent-title" className="mag-title">
+              <span className="block">{MAGNIA.title[0]}</span> <span className="block">{MAGNIA.title[1]}</span>
+            </h2>
+            <p className="mag-who">{MAGNIA.who}</p>
+          </div>
+          <ol className="mag-steps">
+            {MAGNIA.steps.map((s, i) => (
+              <li key={s.id} data-on={i === step ? "" : undefined} data-past={i < step ? "" : undefined}>
+                <button type="button" aria-current={i === step ? "step" : undefined} onClick={() => go(i)}>
+                  {s.name}
+                </button>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mag-go">
+            <a className="btn btn-accent" href={MAGNIA.live} target="_blank" rel="noreferrer">
+              {MAGNIA.enter}
+            </a>
+            <Link className={quietLink} href="/work/magnia/">
+              {MAGNIA.story}
+            </Link>
+          </div>
+          <p className="mag-note">{MAGNIA.note}</p>
         </div>
       </div>
     </section>
